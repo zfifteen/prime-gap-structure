@@ -15,3 +15,5 @@ The Lean source makes several analytic closure assumptions explicit. We left the
 Next time, formalize the smaller Gap Winner Rule closure, then look for a real global constraint on the first interior prime square at the growing cutoff. We should not repeat the disproved local one-prime/one-row argument.
 
 [Read the detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-18.md) and [run the exact audit script](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_18.py).
+
+After inspecting the published preview, we made a formatting-only correction to keep inequality signs and multiplication visible and added a direct link to the script. The mathematical conclusions and test inputs are unchanged.

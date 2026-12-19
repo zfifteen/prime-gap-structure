@@ -17,3 +17,17 @@ Next time, formalize the smaller Gap Winner Rule closure, then look for a real g
 [Read the detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-18.md) and [run the exact audit script](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_18.py).
 
 After inspecting the published preview, we made a formatting-only correction to keep inequality signs and multiplication visible and added a direct link to the script. The mathematical conclusions and test inputs are unchanged.
+
+## December 19, 2026
+
+Today we picked up from [the revised source snapshot](https://github.com/zfifteen/prime-gap-structure/commit/717112d2de1c4746428b48f48563bcc2b280f2b7). The intervening commit removed the finite-base requirement from the Gap Winner Rule, explicitly reopened the two witness-position bounds, and certified the fixed-window counterexample at position 134. We independently replayed the arithmetic certificate and all three finite residual checks. We did not edit the canonical proof.
+
+We made two substantial deductions. First, using a published theorem of Matomäki, we showed that the proposed growing compression cutoff can fail in at most an order of X/log(X)^3 prime gaps starting below X. This is a mathematical density result, not a proof that there are no exceptions. Second, using Heath-Brown's large-gap estimate and fixed-modulus prime distribution, we showed that almost every prime square is the unique square in its gap, and almost every such square has no prime within any prescribed fixed distance on either side. The square-winning branch is itself vanishingly rare among all prime gaps. These two facts explain why high aggregate coverage cannot settle the square branch.
+
+The fixed-window obstruction now extends beyond the earlier r=83 local example. For every fixed M, there are infinitely many actual first-square winners with all M odd rows activated and a rough first row. The exact small control r=4909 has a square offset of 72, so all 32 fixed rows are activated. It still satisfies the growing cutoff. The missing condition is a quantitative argument at M growing with r, not another count of fixed local placements.
+
+We also sharpened the GWR score margin and proved an exact divisor-count descent for a truncated interval under unitary division. The descent does not preserve full prime-gap endpoints; a small exact counterexample shows why. No global PSP proof or endpoint-recovery algorithm survived. No Lean build or program-scale 10^18 run occurred.
+
+Next time, formalize the new GWR analytic proof, then attack the exceptional prefixes rather than the density-one bulk. Use dedicated square-root strata for PSP, and investigate which endpoint state is lost in the exact truncated descent.
+
+[Read today's detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-19.md) and [run the exact audit](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_19.py).

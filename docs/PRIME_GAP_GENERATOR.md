@@ -72,17 +72,15 @@ That is the operational form of the same reversal introduced in the README: the 
 
 ## Structural Foundation
 
-The generator contract is `p -> q` from exact divisor counts. Universal bounded
-compression is proved in [PROOF.md](PROOF.md) (2026-07-05): the GWR-selected
-witness appears within `max(64, ceil(0.5 * log(q)^2))` of the left endpoint.
-The Prime-Square Proximity Theorem closes the square branch at Cramér scale.
-
-This is a proved structural bound on the selected-witness offset. Validation
-surfaces below confirm implementation fidelity; they are not theorem boundaries.
+The [exact successor rule](../PROOF.md#the-algorithm) uses divisor counts.
+The score maximizer is determined on the full interior. Universal bounded
+compression and Prime-Square Proximity remain open. A fixed prefix alone
+has no proved guarantee of finding the winner. The position of the winner
+also does not bound the suffix up to `q`.
 
 ## Current Validation Surfaces
 
-The following surfaces validate the bounded production implementation. They are not theorem boundaries. The exact divisor-count next-prime theorem and universal bounded compression are proved in [PROOF.md](PROOF.md).
+These runs measure the bounded implementation over the indicated ranges.
 
 On the current production generator surface, exact output is preserved and the PGS selection rule applies exact divisor-count GWR/NLSC search-interval-reset state:
 

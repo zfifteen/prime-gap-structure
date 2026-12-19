@@ -1,5 +1,9 @@
 # Execution Plan: Square-Branch Bounded Compression Theorem
 
+Proof status: archived
+
+The historical plan below is superseded by the [current placement targets](../PROOF.md#witness-placement).
+
 ## Objective
 Deterministically prove that for every consecutive prime gap whose first interior prime square is $r^2$, the distance from the preceding prime $p$ to $r^2$ satisfies:
 $$ r^2 - p \le \max\left(64, \left\lceil 0.5 \log^2(r^2) \right\rceil\right) $$

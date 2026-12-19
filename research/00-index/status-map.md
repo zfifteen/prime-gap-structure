@@ -73,12 +73,9 @@ generator evidence and GWR/DNI evidence without moving `src/`, `tests/`, or
 
 Status: complete.
 
-The chapter homes now preserve **universal bounded compression as proved**
-(`PROOF.md`, 2026-07-05: selected-witness offset `w - p`, not raw gap size
-`q - p`, not RH/PNT), the fixed-cutoff invalidation, square-branch audit
-corroboration surfaces, and the measured `d4_count` state-budget carrier.
-Audit tables and falsification sweeps remain implementation evidence; they do
-not bound the universal theorem.
+Universal bounded compression and Prime-Square Proximity remain open.
+The chapter preserves the finite checks and fixed-window counterexamples.
+The `d4_count` measurements are separate from the placement conjectures.
 
 ## Phase 5 Cryptology And RSA
 

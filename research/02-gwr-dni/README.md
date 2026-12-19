@@ -28,9 +28,10 @@ Every prime has `Z = 1`, and composites fall below that value.
 
 ## Proof Status
 
-`PROOF.md` proves the direct deterministic next-prime theorem and the prime-gap maximizer theorem.
-The finite audit surfaces certify implementations and measured regimes; they
-do not bound the universal theorem.
+[PROOF.md](../../PROOF.md) proves the direct deterministic next-prime theorem
+and the prime-gap maximizer theorem. The latter extends to any nonempty
+finite interval of consecutive composites with no finite base. Universal
+bounded compression and Prime-Square Proximity remain open.
 
 ## Measured Evidence
 

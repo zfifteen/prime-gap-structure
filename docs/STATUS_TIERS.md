@@ -8,7 +8,7 @@ what is a finite measurement, and what is still a probe.
 
 | Tier | In one sentence |
 | --- | --- |
-| **1 Proved** | Local integer theorems in `PROOF.md`, including universal bounded compression and Prime-Square Proximity. |
+| **1 Proved** | Direct next-prime rule, interval maximizer and modular zero lemma. |
 | **2 Measured** | Finite executed surfaces, including No-Later-Simpler-Composite zero violations through `10^18`. Not an infinite proof. |
 | **3 Experimental** | RSA endpoint probes, Mersenne exponent-wall work, and the DNI-to-zeta / RH reading path. No RSA-scale resolver theorem. RH is not proved. |
 
@@ -25,32 +25,30 @@ raw consecutive-prime gap size `q - p`.
 
 | Result | Statement | Pointer |
 | --- | --- | --- |
-| Next-prime rule | Given a prime `p`, the next prime is `q = min{ n > p : tau(n) = 2 }`. | `PROOF.md` Headline 1, The Algorithm, Why The Algorithm Returns The Next Prime |
-| Gap Winner Rule (interior maximizer) | Inside a nonempty gap, the leftmost min-`tau` integer `w` is the unique maximizer of `F(n) = (1 - tau(n)/2) log n` (equivalently the leftmost min of `E(n)` / maximizer of raw `Z`). | `PROOF.md` Headline 2, Interior Maximizer Theorem, Ordered Comparison Lemma |
+| Next-prime rule | `q = min{ n > p : tau(n) = 2 }` for prime `p`. | [Algorithm](../PROOF.md#the-algorithm) |
+| Gap Winner Rule | The first minimum of `tau` in any interval of consecutive composites uniquely maximizes the log score. | [Interval theorem](../PROOF.md#interior-maximizer-theorem) |
 | Modular zero lemma on `M_v1` | On the fixed remainder vector modulo `(2, 3, 5, 7, 30, 210, 2310)`, four or more zeros occur if and only if `30` divides `w`. Modular fact only. Not a gap-size lock. | `PROOF.md` Modular zero lemma on remainder vector `M_v1` |
-| Universal bounded compression | For every consecutive prime gap with nonempty interior, the GWR-selected witness satisfies `w - p <= max(64, ceil(0.5 * log(q)^2))`. This bounds the **selected-witness offset**, not `q - p`. | `PROOF.md` Headline 3, Document Status |
-| Prime-Square Proximity Theorem (2026-07-05) | On the square branch `tau(w) = 3`, `r^2 - p <= max(64, ceil(0.5 * log(r^2)^2))`. Closes the square branch of UBC. | `PROOF.md` Prime-Square Proximity Theorem |
 
 No-Later-Simpler-Composite, as "no later interior integer has strictly smaller
 `tau` than `w`", is an immediate corollary of leftmost min-`tau` selection.
 That corollary sits with GWR. The separate `10^18` zero-violation sweep is
 Tier 2.
 
-### Dependencies (state these; do not hide them)
+### Proof dependencies
 
-Not "basic divisor arithmetic only."
+Bertrand's postulate, counting divisor pairs and a strict logarithmic
+inequality give the [earlier comparison](../PROOF.md#earlier-integers).
+This argument has no finite base. The [Lean mirror](proof-enhancements/lean-readiness.md)
+still takes the earlier comparison as a hypothesis.
 
-- Exact `tau` arithmetic and the ordered gap interior.
-- Named finite premises, packaged in Lean and pinned in `PROOF.md`:
-  `gwr_finite_base_v1`, `bounded_compression_base_v1`, `residual_k128_v1`.
-- Classical imports used in the prose spine: Bertrand (CL-001),
-  divisor-pair bound (CL-002), `tau(r^2) = 3` (CL-003).
-- Lean is a downstream audit mirror. It does not rerun the exhaustions.
-  The only core-path axiom is `tau_prime_square_eq_three` (CL-003).
-  See [lean-4/SORRY_AXIOM_INVENTORY.md](../lean-4/SORRY_AXIOM_INVENTORY.md).
+### Open and refuted claims
 
-Do not rewrite these theorems as "only verified up to `10^18`."
-Finite premises complete the stated proofs. They are not the theorem bound.
+Universal bounded compression and Prime-Square Proximity remain open.
+The two proposed cutoffs use `q` and `r^2` respectively. See the
+[placement cases](../PROOF.md#witness-placement). The global `K=128`
+window for minimum 4 is [false](../PROOF.md#a-counterexample-to-the-fixed-window).
+The three finite residual eliminations and the small-gap enumeration can be
+[replayed independently](proof-enhancements/scripts/verify_k128.py).
 
 ---
 

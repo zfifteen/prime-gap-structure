@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What is proved · Prime Gap Structure</title>
-  <meta name="description" content="Three universal pillars of Prime Gap Structure with visual plates.">
+  <meta name="description" content="The successor rule, the interval maximizer and open bounds on witness position.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@
     <div class="page-hero wrap">
       <p class="kicker">03 · Laws</p>
       <h1>What is proved</h1>
-      <p class="lead">Three universal pillars stand in the formal proof reference. This page states them in public language. None is a heuristic, a benchmark slogan, or a probability claim.</p>
+      <p class="lead">Divisor counts identify the next prime and the unique score maximizer. How early the maximizer must occur remains open.</p>
     </div>
     <section class="section wrap">
       
@@ -50,7 +50,7 @@
   </div>
   <figcaption class="figure-caption">
     <span class="figure-id">Fig. 03.01</span>
-    Three-law constellation: the exhibition’s formal core rendered as linked structural nodes.
+    Two theorems and a question about position.
   </figcaption>
 </figure>
 
@@ -84,7 +84,7 @@
   </div>
   <figcaption class="figure-caption">
     <span class="figure-id">Fig. 03.04</span>
-    Pillar III plate: bounded compression interval.
+    Proposed interval for bounded compression.
   </figcaption>
 </figure>
 
@@ -109,7 +109,7 @@
       <div class="prose">
         <h2>Pillar II · The interior maximizer</h2>
         <hr class="gold-rule">
-        <p>Inside a nonempty gap, the leftmost minimum-divisor interior integer uniquely maximizes the comparison score.</p>
+        <p>On any nonempty finite interval of consecutive composites, the first integer with the fewest divisors uniquely maximizes the score. The <a href="https://github.com/zfifteen/prime-gap-structure/blob/main/PROOF.md#earlier-integers">proof</a> counts divisor pairs to compare every earlier integer. It needs no finite base.</p>
       </div>
       
 <figure class="figure figure-wide">
@@ -123,12 +123,12 @@
 </figure>
 
       <div class="prose">
-        <h2>Pillar III · Universal bounded compression</h2>
+        <h2>Open question · Bounded compression</h2>
         <hr class="gold-rule">
-        <p>The selected witness offset from the left prime is bounded by a dynamic cutoff at logarithmic-square scale.</p>
+        <p>Write <code>C(x) = max(64, ceil(log(x)² / 2))</code>. Must the winner always satisfy <code>w − p ≤ C(q)</code>? Prime-Square Proximity asks for the stronger threshold <code>C(r²)</code> when the winner is a prime square. Both questions remain open.</p>
         <div class="callout callout-boundary">
-          <div class="callout-title">Boundary · read carefully</div>
-          <p>This bounds the selected-witness offset <code>w − p</code>. It does not by itself prove RH, PNT, or every classical formulation of Cramér’s conjecture for raw gap size <code>q − p</code>.</p>
+          <div class="callout-title">Why a fixed window fails</div>
+          <p>In a <a href="https://github.com/zfifteen/prime-gap-structure/blob/main/PROOF.md#a-counterexample-to-the-fixed-window">gap of 176</a> containing no square, the first four-divisor integer occurs at position 134. This exceeds 128 and is within the proposed limit of 1589. The proposed bound concerns the distance to the winner only.</p>
         </div>
       </div>
       <div class="figure-tile-grid cols-2">
@@ -139,7 +139,7 @@
   </div>
   <figcaption class="figure-caption">
     <span class="figure-id">Fig. 03.07</span>
-    Compression law as a short gold measure from the left wall.
+    A proposed bound on distance from the left prime.
   </figcaption>
 </figure>
 
@@ -150,7 +150,7 @@
   </div>
   <figcaption class="figure-caption">
     <span class="figure-id">Fig. 03.08</span>
-    Square-branch closure as nested seals at the same scale language.
+    The square case requires its own proof.
   </figcaption>
 </figure>
 
@@ -183,7 +183,7 @@
   </div>
   <figcaption class="figure-caption">
     <span class="figure-id">Fig. 03.11</span>
-    Three seals: formal completeness of the local pillar set.
+    Separate the two proven rules from the position conjecture.
   </figcaption>
 </figure>
 
@@ -216,7 +216,7 @@
   </div>
   <figcaption class="figure-caption">
     <span class="figure-id">Fig. 03.14</span>
-    Recap chain of the three pillars.
+    Finding the next prime, identifying the winner and bounding its position.
   </figcaption>
 </figure>
 

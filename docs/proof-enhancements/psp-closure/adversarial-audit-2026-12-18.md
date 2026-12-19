@@ -1,5 +1,7 @@
 # PGS adversarial research: December 18, 2026
 
+Proof status: non-authoritative research note
+
 **Scope:** proof-support and adversarial audit, not a theorem-status amendment. Source snapshot: [de69d812f1ebac9f36b137f0ccd9189ebee61aeb](https://github.com/zfifteen/prime-gap-structure/commit/de69d812f1ebac9f36b137f0ccd9189ebee61aeb). The canonical status in PROOF.md is unchanged. Internal mathematical review is not external peer review or formal certification.
 
 ## What changed today

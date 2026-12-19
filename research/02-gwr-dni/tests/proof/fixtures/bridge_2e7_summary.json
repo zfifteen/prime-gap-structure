@@ -1,0 +1,29 @@
+{
+  "interval": {
+    "lo": 2,
+    "hi": 20000001
+  },
+  "gap_count": 1163198,
+  "earlier_candidate_count": 3349874,
+  "bridge_failure_count": 0,
+  "max_bridge_load": 0.05664166714743768,
+  "max_bridge_load_case": {
+    "left_prime": 7,
+    "right_prime": 11,
+    "gap": 4,
+    "winner_value": 9,
+    "winner_divisor_count": 3,
+    "winner_offset": 2,
+    "earlier_value": 8,
+    "earlier_divisor_count": 4,
+    "earlier_offset": 1,
+    "delta": 1,
+    "critical_ratio": 2.0,
+    "actual_log_ratio": 1.0566416671474377,
+    "critical_ratio_margin": 0.9433583328525623,
+    "critical_excess": 1.0,
+    "actual_excess": 0.05664166714743768,
+    "bridge_load": 0.05664166714743768,
+    "log_score_margin": 0.980829253011726
+  }
+}

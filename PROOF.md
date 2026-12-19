@@ -2,113 +2,38 @@
 
 ## Headline Theorem
 
-This document proves three universal pillars of Prime Gap Structure.
+Given a known prime `p`, there is a direct deterministic next-prime algorithm.
+The first integer after `p` with two positive divisors is the next prime `q`.
 
-**1. Direct next-prime rule.** Given a known prime `p`, compute exact divisor
-counts for the integers greater than `p`, in increasing order, and stop at the
-first integer with exactly two positive divisors. That integer is the next
-prime `q`.
+In any nonempty finite interval of consecutive composite integers, the
+leftmost integer `w` with minimum divisor count uniquely maximizes the score
+`F(n) = (1 - tau(n)/2) log n`. This includes every nonempty prime-gap
+interior. The proof gives a strict margin over every earlier integer.
+It requires no finite base, fixed window or estimate for large prime gaps.
 
-For a positive integer `n`, let `tau(n)` be the number of positive divisors of
-`n`. The theorem defines `q` from `p` alone:
-
-$$q=\min\{n>p:\tau(n)=2\}$$
-
-**2. Interior maximizer (GWR).** Among the integers strictly between `p` and
-`q`, the first integer with the smallest divisor count is the unique maximizer
-of the logarithmic comparison function below.
-
-**3. Universal bounded compression (selected-witness offset `w − p`).** For
-every consecutive prime gap with nonempty interior, the GWR-selected witness
-`w` satisfies
-
-```text
-w - p <= max(64, ceil(0.5 * log(q)^2)).
-```
-
-**Boundary (read at point of use).** This is a proved bound on the
-**selected-witness offset** `w − p` (prefix attainment), **not** on the raw
-consecutive-prime gap `q − p`. It does not by itself prove the Riemann
-Hypothesis, the Prime Number Theorem, or every classical formulation of
-Cramér's conjecture for gap size. The `(log q)²` scale matches Cramér's
-envelope but applies to witness placement, not gap width.
-
-The bound is proved deterministically from divisor-count invariants. The final
-square-branch case is closed by the **Prime-Square Proximity Theorem** (proved
-2026-07-05). A Lean 4 formalization is in progress as an independent
-machine-checked mirror. The mathematical proofs are fully established in this
-document.
-
-**Three universal pillars** (logical: proved; scope: universal). Each pillar is
-established by analytic closure arguments in this document, citing certified
-finite premises where a small bound must be closed computationally:
-
-1. **Direct next-prime rule** and **interior maximizer (GWR)**: Analytic
-   closure below; finite premise `gwr_finite_base_v1` closes the earlier-integer
-   side for `2 <= p < 5,000,000,001`.
-2. **Universal bounded compression**: Analytic closure below; finite premises
-   `bounded_compression_base_v1` (`q < ceil(exp(16))`) and `residual_k128_v1`
-   (`k <= 128`) before eliminating the remaining odd-adjacent `d=4` and square
-   branches.
-
-**Certified finite premises** (logical: finite-certified; scope: finite or
-residual). These are exhaustive verification surfaces, not universal theorems.
-They are listed with reproduction commands in **Certified Finite Bases** below.
-The three headline pillars are distinct from these completing finite inputs.
+**Universal bounded compression and Prime-Square Proximity remain open.**
+The first four-divisor integer can occur beyond position 128 even when the
+gap contains no square. [The counterexample](#a-counterexample-to-the-fixed-window)
+has `w - p = 134`. It satisfies the proposed growing cutoff.
 
 ## Downstream Riemann-Hypothesis Reading
 
-This document proves the direct next-prime rule, the interior maximizer
-theorem, and universal bounded compression (including the Prime-Square Proximity
-Theorem). The Riemann-hypothesis-facing documentation uses this source layer in
-the downstream order. In that downstream zeta compression, the load is
-`H(n)=log n+E(n)`:
-
-```text
-divisor counts -> local theorems -> zeta compression
--> source-to-spectral placement target -> pole placement/RH sentence
-```
-
-`PROOF.md` controls the local theorem status. It does not itself prove RH. The
-Riemann-hypothesis-facing reading path is built on that source layer, and the
-source-to-spectral placement step is addressed in the downstream RH documentation.
+The next-prime rule and score comparison are local statements. The
+[downstream reading path](docs/rh/README.md) studies the separate load
+`log n + E(n)`. Neither the local theorems nor the proposed universal bounded
+compression and Prime-Square Proximity bounds give a proof of the Riemann
+Hypothesis or a bound on the raw gap `q - p` here.
 
 ## What This Proof Establishes
 
-This file proves the local integer-level foundation of Prime Gap Structure.
-
-- Direct next-prime rule: given a known prime `p`, exact divisor-count traversal
-  returns the next prime `q`.
-- Interior maximizer theorem: inside a nonempty prime-gap interval, the
-  leftmost integer with minimum divisor count is the unique maximizer of
-  `F(n)=(1-tau(n)/2)log(n)`.
-- Finite bounded-compression base: for every consecutive prime pair with
-  `q < ceil(exp(16))`, the selected witness satisfies `w - p <= 60`.
-- Residual K=128 first-d4 branch-elimination lemma: on retained odd adjacent
-  residual branches, the first-d4 window eliminates the listed high-τ witness
-  candidates.
-- Prime-Square Proximity Theorem: on the square branch (`tau(w) = 3`), the
-  distance from the left boundary prime to the first interior prime square
-  `r^2` satisfies `r^2 - p <= max(64, ceil(0.5 * log(r^2)^2))`.
-- Universal bounded compression: the dynamic cutoff
-  `C(q) = max(64, ceil(0.5 * log(q)^2))` holds for the GWR-selected witness
-  on every prime-gap branch.
-
-These theorems are the arithmetic base layer built from divisor counts and
-ordered gap interiors. They are not empirical scans, heuristic approximations,
-or restatements of the Prime Number Theorem (PNT) or the Riemann Hypothesis
-(RH).
-
-They are the source-side arithmetic foundation: exact divisor counts, exact
-prime returns, and exact ordered gap interiors. RH-facing documentation reads
-that source layer through downstream zeta-compressed language. That downstream
-reading is developed separately in the downstream documentation.
-
-Zeta, PNT, RH, zero geometry, and pole placement are not inputs to these local
-theorems. The proof starts with the exact divisor-count field and proves
-the arithmetic structure that places the next prime and orders the gap interior.
-RH-facing and PNT-facing language enters downstream, after this integer-level
-source has already been fixed.
+| Statement | Status | Scope |
+| --- | --- | --- |
+| Exact next-prime rule | Proved | Every starting prime |
+| Interior maximizer and earlier score margin | Proved | Every nonempty finite interval of consecutive composites |
+| Modular zero lemma | Proved | The specified remainder vector |
+| First four-divisor integer always within 128 when present and no prime square occurs | False | Counterexample below |
+| Three residual eliminations and the small cutoff check | Finite computations | Stated ranges only |
+| Prime-Square Proximity and universal bounded compression | Open | Conjectures on witness position |
 
 ## The Algorithm
 
@@ -118,6 +43,10 @@ Check the integers `p + 1`, `p + 2`, `p + 3`, and so on, in increasing order.
 For each integer `n`, compute `tau(n)` exactly.
 
 Stop at the first integer `n` with `tau(n) = 2`. Output that integer as `q`.
+
+Equivalently,
+
+$$q=\min\{n>p:\tau(n)=2\}.$$
 
 ## Why The Algorithm Returns The Next Prime
 
@@ -188,16 +117,18 @@ translates directly into a leftmost minimum-excess statement.
 
 ## Interior Maximizer Theorem
 
-Let `p` be a known prime, and let `q` be the integer returned by the
-deterministic algorithm above. Let
+Let `I` be any nonempty finite interval of consecutive composite integers.
+All logarithms are natural. Set
 
-$$I=\{p+1,\ldots,q-1\}$$
+$$d=\min_{n\in I}\tau(n),\qquad w=\min\{n\in I:\tau(n)=d\}.$$
 
-Assume `I` is nonempty. Let
+Then `w` uniquely maximizes `F`, and hence also its exponential, on `I`.
+For every earlier `k` in the interval the stronger inequality holds
 
-$$w=\min\{n\in I:\tau(n)=\min_{m\in I}\tau(m)\}$$
+$$2(F(w)-F(k))>(1-\log 2)\log(w/4).$$
 
-Then `w` is the unique integer in `I` where `F(n)` is largest.
+This is a statement about the maximizing index. It need not order every
+pair of integers by divisor count.
 
 ## Ordered Comparison Lemma
 
@@ -238,54 +169,86 @@ possible value of `tau(w)`.
 
 ## Divisor-Count Tail
 
-The interval has a natural stopping point produced by the algorithm. The
-algorithm stops at the first integer after `p` with divisor count `2`, and that
-integer is `q`. Therefore every integer `n` with `p < n < q` has
-`tau(n) > 2`.
-
-The interval being studied is exactly the finite set before that first
-divisor-count-two value:
-
-$$I=\{p+1,\ldots,q-1\}$$
-
-For any `x` with `p < x <= q`, define `D(x)` as the minimum value of `tau(n)`
-among the integers `n` with `p < n < x`, when that set is nonempty. At `x = q`,
-this is the minimum divisor count in the whole interval:
-
-$$D(q)=\min\{\tau(n):n\in I\}$$
-
-The chosen integer `w` is the first integer in `I` with `tau(w) = D(q)`.
-
-There cannot be an integer `t` with `w < t < q` and `tau(t) < tau(w)`. If such
-a `t` existed, then the minimum divisor count in `I` would be smaller than
-`tau(w)`, contradicting the definition of `w`.
-
-There also cannot be any competing integer after `q` in the same interval. The
-algorithm has already stopped at `q`, so the interval has ended. Integers after
-`q` belong to later intervals, not to `I`.
-
-This closes the right-side divisor-count tail for every possible value of
-`tau(w)`. No upper bound on `tau(w)` is needed for this tail argument.
+By definition, `tau(n) >= d` for every later member of `I`. No upper bound
+on `tau(w)` is needed for this tail argument. For a prime gap the interval ends
+at `q-1`. Thus no later interior composite has strictly fewer divisors.
+The same conclusion for a witness selected by score follows once the
+maximizer theorem is proved.
 
 ## Earlier Integers
 
-Now let `k` be an earlier integer in the gap, so `k < w`. Since `w` is the
-first integer with the minimum divisor count, `tau(k) > tau(w)`.
+Take `k < w` in `I` and write `e = tau(k)`. Every integer from `k` through
+`w-1` has at least `d+1` divisors by the leftmost choice of `w`. Set
 
+$$H=w-k,\qquad m=\lfloor\sqrt w\rfloor.$$
+
+[Bertrand's postulate](#cl-001-bertrand-postulate-classical-import) supplies
+a prime strictly between `k` and `2k`. The interval from `k` through `w`
+consists entirely of composites. Therefore `w < 2k` and `0 < H/w < 1/2`.
+
+### Short Divisor-Average Lemma
+
+Count only the divisors other than 1 and the integer itself. Each remaining
+divisor pair has a member between 2 and `m`. Counting a square root twice
+only increases the upper bound. Each `a` divides at most `H/a+1` of these
+`H` consecutive integers. Thus
+
+$$H(d-1)\le\sum_{n=k}^{w-1}(\tau(n)-2)\le2\sum_{a=2}^{m}(H/a+1).$$
+
+Since `w >= 4`, we have `m >= 2`. Keeping the term `a=2` separate gives
+
+$$\sum_{a=2}^m\frac1a\le\frac12+\int_2^m\frac{dt}{t}=\frac12+\log(m/2).$$
+
+Also `4(m-1) <= m^2 <= w` because `(m-2)^2 >= 0`. Hence
+
+$$H(d-1)\le H(1+\log(w/4))+w/2.$$
+
+### Strict margin
+
+Strict convexity puts `-log(1-x)` below the chord joining its values at
+0 and 1/2 for `0 < x < 1/2`. With `x=H/w` this gives
+
+$$\log(w/k)<2(\log 2)H/w.$$
+
+Multiply by `d-1` and apply the previous bound, using `H/w < 1/2` and
+`1+log(w/4) > 0`.
+
+$$(d-1)\log(w/k)<(\log 2)(2+\log(w/4)).$$
+
+Since `e >= d+1` and `k > 1`,
+
+$$2(F(w)-F(k))=(e-2)\log k-(d-2)\log w$$
+
+$$\phantom{2(F(w)-F(k))}\ge\log w-(d-1)\log(w/k)$$
+
+$$\phantom{2(F(w)-F(k))}>(1-\log 2)\log(w/4)\ge0.$$
+
+If `w` is first in `I` the earlier comparison is vacuous. The later
+comparison proves the other side in all cases. This completes the proof.
+
+### Normalized comparison
+
+For an earlier `k` the normalized quantity has a positive denominator.
 Write
 
-$$e=\tau(k)$$
+$$B(k,w)=\frac{(d-2)\log(w/k)}{(e-d)\log k}.$$
 
-and
+Rearranging the score difference gives
 
-$$d=\tau(w)$$
+$$1-B(k,w)=\frac{2(F(w)-F(k))}{(e-d)\log k}>0.$$
 
-The inequality `F(k) < F(w)` is equivalent to
+This covers the entire range. Exponentiating the strict score margin gives
+the following quantitative form for the multiplicative score.
 
-$$\left(e-2\right)\log k>\left(d-2\right)\log w$$
+$$\frac{Z(w)}{Z(k)}>(w/4)^{(1-\log 2)/2}.$$
 
-The earlier side is proved by a prime-square case, a general threshold
-comparison, and a short-interval divisor-average argument.
+This last bound is for earlier integers only. A later integer can have
+the same divisor count as `w`.
+
+## Supplementary comparisons for prime gaps
+
+These independent comparisons explain the historical finite ranges. They
+are not premises of the interval proof.
 
 ### Prime-Square Case
 
@@ -319,7 +282,7 @@ So the prime-square case is closed.
 
 Assume now that `w` is not a prime square, so `d >= 4`.
 
-By [CL-001 (Bertrand postulate)](#cl-001--bertrand-postulate-classical-import),
+By [CL-001 (Bertrand postulate)](#cl-001-bertrand-postulate-classical-import),
 since `q` is the next prime after `p`, we have `q < 2p`. Therefore every
 integer in the gap is less than `2p`, and every earlier integer `k` is greater
 than `p`.
@@ -349,425 +312,207 @@ For fixed `e`, `T(d,e)` increases as `d` increases. Therefore the largest
 threshold for that fixed `e` occurs at `d = e - 1`. Once that row is closed,
 every smaller winner divisor count for the same `e` is also closed.
 
-This is the Odd Adjacent Branch Lemma: the adjacent divisor-count row gives the
-largest threshold that must be closed for the remaining earlier integers.
-Together with the monotonicity in `d` and `e`, it gives the Classification
-Lemma for the threshold rows.
+The Classification Lemma for these thresholds follows from the two
+monotonicity statements. In particular, for even `e` the worst case
+`d=e-1` is odd, so the candidate must be a square by divisor pairing.
+This special observation is the Odd Adjacent Branch Lemma.
 
-For `d = 4` and `e = 5`, the threshold is `T(4,5) = 4`. Thus every gap with
-`p > 4` is closed by the threshold lemma. The only smaller prime gap with a
-nonempty interior is `3 < 5`, whose interval is `{4}` and has no earlier
-integer before `w`.
+For `d=4` the largest threshold is 4. The sole smaller nonempty gap is
+`(3,5)`, with no earlier competitor. This special case already gives the
+score comparison for `d=4` regardless of its first position.
 
-### Finite Base Condition
+## Witness placement
 
-The exhaustive verification covers all prime gaps with `2 <= p < 5,000,000,001` (see **Certified Finite Bases**: `gwr_finite_base_v1`). For `p > 5,000,000,000`, the proof proceeds via the analytic arguments below.
+For consecutive primes `p < q` with nonempty interior define
 
-### Short Divisor-Average Lemma
+$$C(x)=\max\{64,\lceil (\log x)^2/2\rceil\}.$$
 
-Let `N > 1`, let `L = log N`, and let `1 <= H < N`. For the interval
+**Universal bounded compression is open.** The target is `w - p <= C(q)`.
+A bound on the winner's position alone does not determine the next prime
+or control the length of the suffix after the winner.
 
-$$J=\{N-H,\ldots,N-1\}$$
+| Interior minimum | What is known | What remains to prove |
+| --- | --- | --- |
+| 3 | The first prime square wins. | Bound its distance from `p`. |
+| 4 | The first product of two distinct primes or prime cube wins. | Bound its first occurrence by `C(q)`. |
+| At least 5 | Neither of the previous two classes occurs. | Bound the first occurrence of the actual minimum by `C(q)`. |
 
-we have
+The third case occurs even in the gap `(11,13)`, where the only interior
+integer is 12 and has six divisors.
 
-$$\sum_{n\in J}\tau(n)\le H(L+2)+2\sqrt N$$
+If the first four-divisor integer existed within 128 in every gap with
+minimum 4, the second row would follow for `q >= exp(16)`, since then
+`C(q) >= 128`. The other two rows would still require separate proofs.
 
-By [CL-002 (divisor-pair bound)](#cl-002--divisor-pair-bound-classical-import),
-each divisor pair of an integer `n < N` has at least one member at most
-`sqrt(n) < sqrt(N)`. Therefore
+## A counterexample to the fixed window
 
-$$\tau(n)\le 2\#\{a\le\sqrt N:a\mid n\}$$
+Take the following consecutive primes and interior integer.
 
-Summing over `J` gives
+$$p=3\cdot10^{24}+4527623,\qquad q=p+176,\qquad w=p+134.$$
 
-$$
-\sum_{n\in J}\tau(n)
-\le
-2\sum_{a\le\sqrt N}\#\{n\in J:a\mid n\}
-$$
+$$w=3342299\cdot897585763571721143.$$
 
-Among `H` consecutive integers, the number divisible by `a` is at most
-`H/a + 1`. Hence
+Both factors of `w` are distinct primes. The boundary primes have the same
+integer square root. For each of the 133 earlier interior integers `n`,
+the [arithmetic certificate](docs/proof-enhancements/scripts/verify_k128.py)
+gives divisors `1 < a < b < sqrt(n)`. The six integers
+`1, a, b, n/b, n/a, n` are distinct divisors. For each of the 41 later
+interior integers, one divisor strictly between 1 and the square root
+guarantees at least four divisors. The certificate checks all 175 interior
+positions and proves primality of both boundary primes and both factors using
+Lucas certificates with trial division at the leaves.
 
-$$
-\sum_{n\in J}\tau(n)
-\le
-2\sum_{a\le\sqrt N}\left(\frac Ha+1\right)
-$$
+For each nonterminal primality check, the verifier proves the complete
+factorization of `n-1` recursively. It checks that a supplied base has
+power `n-1` congruent to 1 modulo `n`, while no power `(n-1)/s` does
+for any prime `s` dividing `n-1`. The order of this base is therefore
+`n-1`. All `n-1` nonzero residue classes are then units, forcing `n`
+to be prime.
 
-Using `sum_{a<=R} 1/a <= 1 + log R` with `R = sqrt(N)`,
-
-$$
-\sum_{n\in J}\tau(n)
-\le
-2H(1+\log\sqrt N)+2\sqrt N
-=H(L+2)+2\sqrt N
-$$
-
-### Large-Divisor Adjacent Closure
-
-For `p > 5,000,000,000`, the finite base has already closed all smaller cases. Let
-
-$$d=\tau(w)\ge 4,\qquad L=\log w$$
-
-By [CL-001 (Bertrand postulate)](#cl-001--bertrand-postulate-classical-import),
-`w < q < 2p`, so `p > w / 2`.
-
-It is enough to close the adjacent earlier divisor count `e = d + 1`, because
-the threshold `T(d,e)` decreases as `e` increases.
-
-If
-
-$$
-(d-2)\log 2\le L-\log 2
-$$
-
-then
-
-$$
-2^{d-2}\le \frac w2<p
-$$
-
-so the Threshold Lemma closes the adjacent row and every larger earlier divisor
-count.
-
-It remains to consider
-
-$$
-(d-2)\log 2>L-\log 2
-$$
-
-Then
-
-$$
-d-L-2>\left(\frac1{\log 2}-1\right)L-1
-$$
-
-Since `w > 5,000,000,000`,
-
-$$
-\left(\frac1{\log 2}-1\right)L-1>\frac{32}{L}
-$$
-
-The function
-
-$$
-\left(\frac1{\log 2}-1\right)L-1-\frac{32}{L}
-$$
-
-is increasing for `L > 0`, and it is already positive at
-`L = log(5,000,000,000)`.
-
-Therefore
-
-$$d>L+2+\frac{32}{L}$$
-
-Set
-
-$$H=\left\lfloor\frac{wL}{4(d-1)}\right\rfloor$$
-
-By [CL-002 (divisor-pair bound)](#cl-002--divisor-pair-bound-classical-import),
-`d = tau(w) <= 2sqrt(w)`.
-Thus
-
-$$
-\frac{wL}{4(d-1)}\ge \frac{\sqrt w\,L}{8}>2
-$$
-
-and therefore
-
-$$H\ge \frac{wL}{8(d-1)}$$
-
-Here we used the elementary fact that if `A > 2`, then `floor(A) >= A / 2`.
-
-Apply the Short Divisor-Average Lemma to
-
-$$J=\{w-H,\ldots,w-1\}$$
-
-The average divisor count on `J` is at most
-
-$$
-L+2+\frac{2\sqrt w}{H}
-\le
-L+2+\frac{16(d-1)}{\sqrt w\,L}
-\le
-L+2+\frac{32}{L}
-<d
-$$
-
-So some `n in J` has `tau(n) < d`. If `p < n < w`, then `n` would be an
-earlier interior integer with smaller divisor count than `w`, contradicting
-the choice of `w`. Hence `n <= p`.
-
-Every earlier integer `k < w` in the gap satisfies
-
-$$k>p\ge n\ge w-H$$
-
-Let `x = H / w`. Since
-
-$$d-1>\frac{L}{\log 2}>L$$
-
-we have
-
-$$x\le \frac{L}{4(d-1)}<\frac14$$
-
-and
-
-$$
-\log\frac{w}{w-H}
-=-\log(1-x)
-< \frac{x}{1-x}
-<\frac{L}{d-1}
-$$
-
-Therefore
-
-$$
-(d-1)\log(w-H)>(d-2)\log w
-$$
-
-Since `k >= w - H + 1 > w - H` and `e - 2 >= d - 1`,
-
-$$
-(e-2)\log k>(d-2)\log w
-$$
-
-Thus every earlier integer has `F(k) < F(w)`.
-
-## Conclusion
-
-Given a known prime `p`, the algorithm computes exact divisor counts in
-increasing order after `p` and stops at the first integer with divisor count
-`2`. Since `tau(n) = 2` exactly characterizes primes, that stopping point is the
-next prime `q`.
-
-Every integer before `w` has smaller comparison value than `w`.
-
-Every integer after `w` has smaller comparison value than `w`.
-
-Therefore `w` is the unique integer in the prime-gap interval where `F(n)` is
-largest.
+Thus the first four-divisor integer occurs at **134**. This disproves
+the universal extension of the historical window. The conditional
+comparison assuming early arrival still holds. Here `C(q) = 1589`.
 
 ## Finite Bounded-Compression Condition
 
-Let `p < q` be consecutive primes with nonempty interior and with
-`q < ceil(exp(16)) = 8,886,111`. Exhaustive verification confirms the selected-witness offset `w - p <= 60` in this range (see **Certified Finite Bases**: `bounded_compression_base_v1`). Consequently, no selected-witness offset exceeded `64` on this finite surface. For `q >= 8,886,111`, the proof continues with the analytic arguments below.
+### Finite Base Lemma
+
+For `q < ceil(exp(16)) = 8,886,111` the exhaustive count is 595,339
+nonempty gaps, comprising 53,258 twin gaps and 542,081 longer gaps.
+The maximum offset is 60 overall and 30 among gaps with minimum 4.
+The historical count of 542,081 excludes the twin gaps, each of which has
+offset 1. This proves the finite inequality `w - p <= 60 <= C(q)`.
 
 ## Residual K=128 First-d4 Branch-Elimination Lemma
 
-This lemma records the first-d4 window result that is actually present in the
-residual closure artifacts. It is not a global occupancy theorem for all prime
-gaps.
+For the three candidate divisor counts below, consider only candidates
+whose preceding prime lies in the stated range. A four-divisor integer
+anywhere in the gap excludes a candidate with more divisors. The first
+such integer can come **after** the candidate. In the other cases we
+check the actual leftmost minimum directly.
 
-Let `d` be an odd divisor count and let the adjacent earlier divisor count be
-`d + 1`. In the residual closure branch, enumerate every integer `w` with
-`tau(w) = d` whose preceding prime `p` lies in the retained finite threshold
-window above the committed exact base. For each containing prime gap
-`(p, q)`, compute exact divisor counts in the interior.
+Let `D` be the candidate divisor count and `e=D+1` the adjacent
+comparison count. Each range has the same strict lower limit
+`p > 5,000,000,000`. The column headed “By 128” counts gaps of minimum
+4 whose first such integer occurs by position 128, once per candidate.
 
-If that containing gap has minimum divisor count `4` and its first interior
-integer with divisor count `4` occurs at offset at most `128`, then `w` is not
-the selected witness for that gap. The reason is direct: an earlier interior
-integer has smaller divisor count than `d`, so `w` cannot be the first integer
-where the gap minimum divisor count is attained.
+| `e` | `D` | Upper limit on `p` | Candidates | By 128 | Other |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 36 | 35 | `2^33` | 5 | 5 | 0 |
+| 40 | 39 | `2^37` | 655 | 623 | 32 |
+| 56 | 55 | `2^53` | 439 | 412 | 27 |
 
-The retained residual closure artifact applies this exact elimination as
-follows:
+Among the cases counted in “By 128” the positions are as follows.
 
-| Earlier divisor count | Candidate witness divisor count | Preceding-prime window | Candidate carriers | Eliminated by first-d4 window | Remaining exceptions | Result |
-|---:|---:|---|---:|---:|---:|---|
-| `36` | `35` | `(5,000,000,000, 8,589,934,592]` | `5` | `5` | `0` | no `tau=35` winner branch remains |
-| `40` | `39` | `(5,000,000,000, 137,438,953,472]` | `655` | `623` | `32` | exceptions realize `0` `tau=39` winner gaps |
-| `56` | `55` | `(5,000,000,000, 9,007,199,254,740,992]` | `439` | `412` | `27` | exceptions realize `0` `tau=55` winner gaps |
+| `D` | Largest first position | First four-divisor integer after candidate |
+| ---: | ---: | ---: |
+| 35 | 12 | 0 |
+| 39 | 38 | 109 |
+| 55 | 36 | 80 |
 
-Thus, on these retained odd adjacent residual branches, the `K = 128`
-first-d4 window eliminates the listed candidate witness branches, with the
-remaining exceptions closed by exact enumeration. This is a formal residual
-branch-elimination theorem. It does not prove that every prime gap containing
-a divisor-count-`4` integer has its first such integer within `128`.
+For each candidate count `D`, the only possible exponent patterns follow
+from the divisor product formula, since `D` is a product of two distinct
+primes. Bertrand bounds each candidate by `2p <= 2^(D-1)`. Enumeration of
+these patterns followed by exact gap checks excludes all 1,099 candidates,
+including the 59 other cases. A window of 38 gives the same eliminations
+on these three ranges. No global arrival bound follows.
 
-## Prime-Square Proximity Theorem (Square-Branch Bounded Compression)
+## Prime-Square Proximity Theorem
 
-This theorem resolves the final bounded-compression obligation for the dynamic cutoff bounding.
+**Open conjecture.** For `w = r^2` the first interior prime square, the
+proposed stronger inequality is `r^2 - p <= C(r^2)`. Since `r^2 < q`,
+monotonicity gives `C(r^2) <= C(q)`. A proof using only the larger
+cutoff would establish the square case of bounded compression without
+establishing the stronger inequality.
 
-Let `p < q` be consecutive primes with nonempty interior `I`, and let `w` be
-the first integer in `I` whose divisor count is minimal in `I`. In the square
-branch,
-
-```text
-tau(w) = 3.
-```
-
-The integers with divisor count `3` are exactly prime squares. Therefore there
-is a prime `r` such that
-
-```text
-w = r^2.
-```
-
-Since `w` is the leftmost interior minimum, every earlier integer in the gap `p < n < r^2` must satisfy `tau(n) >= 4`. Thus, every such interior integer is composite and is not a prime square. Consequently, every integer `x_m = r^2 - 2m` for `1 <= 2m <= r^2 - p` possesses a least prime factor `ell_m < r`.
-
-Writing `ell_m = r - h_m`, we obtain the root-straddling factorization:
-
-```text
-x_m = (r - h_m)(r + h_m + d_m),
-```
-
-with `d_m >= 0`. 
-
-Set `M = floor(C(q) / 2)` where `C(q) = max(64, ceil(0.5 * log(q)^2))`.
-For the interval to remain entirely composite up to length `2M`, the rows must be tiled by these prime placements. The symmetric rows (`d_m = 0`) correspond to `2m = h_m^2` and can cover at most `sqrt(M/2)` positions. 
-
-All other rows are nonsymmetric (`d_m >= 1`), forcing the exact nonsymmetric quotient equation:
-
-```text
-d_m ell_m = h_m^2 - 2m.
-```
-Define a row as **M-rough** if it is not divisible by any prime factor $\le M$. In the unbounded composite tail, any remaining uncrossed row must be $M$-rough, and thus its least prime factor must satisfy $\ell_m > M$. 
-
-**Admissible ℓ (for row m):** a prime ℓ = r − h_m (with h_m > √r from the near-root exclusion) such that x_m = ℓ · (r + h_m + d_m) for some d_m ≥ 0. 
-
-**Modulus-link collision predicate:** two distinct rows m1, m2 collide if they share the same admissible ℓ (ℓ_m1 = ℓ_m2).
-
-However, since $d_m \ge 1$, we have $\ell_m \le h_m^2 - 2m$. Substituting $\ell_m = r - h_m$ forces the near-root exclusion bound (named lemma near_root_exclusion_bound in lean-4/PGS/ChamberReset.lean):
-
-```text
-h_m >= ceil((sqrt(1 + 4(r + 2m)) - 1) / 2) > sqrt(r).
-```
-
-This geometric limit explicitly prevents any nonsymmetric least factor from occupying the continuous square-root-width band immediately below `r`. 
-
-See `docs/proof-enhancements/psp-closure/README.md` (Lemma 4c "Derivation chain") for the canonical M-based proof. The following is transplanted verbatim from that spec (no `d` appears in any `|R|` lower bound; `d` only in antecedent `d = r² − p > C(q)`).
-
-### Derivation chain (verbatim)
-
-**Step A: Full row activation.**  
-`M = ⌊C(q)/2⌋` and `C(q) ≥ 64` imply `2M ≤ C(q)`. If `r² − p > C(q)`, then `2m < r² − p` for every `m ∈ {1,…,M}`; the active row set has exactly `M` elements.
-
-**Step B: Partition.**  
-`L = {m : ℓ_m ≤ M}`, `R = {m : ℓ_m > M}` (M-rough). `|L| + |R| = M`. Lemma 4a gives injectivity `m ↦ ℓ_m` on `R`.
-
-**Step C: Upper bound (Lemma 4b).**  
-For `m ∈ R_ns`, near-root exclusion (`h_m > √r`, `ℓ_m = r − h_m`) gives `ℓ_m ≤ ⌊r − √r⌋`. Injectivity ⇒
-
-```text
-|R_ns| ≤ π(⌊r − √r⌋) − π(M)
-```
-
-**Step D: Lower bound (Sub-lemma 4c.1).**  
-Let `S = #{m : d_m = 0}`. Lemma 2 ⇒ `|S| ≤ ⌊√(M/2)⌋`. Let `T = #{m : ℓ_m ≤ M} = |L|`. Then
-
-```text
-|R| = M − |L| = M − T
-|R_ns| ≥ |R| − |S| ≥ M − T − ⌊√(M/2)⌋
-```
-
-**Sub-lemma 4c.1 (Small-ℓ absorption bound).** When `r² − p > C(q)`, the small-ℓ rows cannot absorb the excess:
-
-```text
-T ≤ π(M) + ⌊√(M/2)⌋
-```
+For `r=2` the gap is `(3,5)` and the inequality holds. For odd prime
+`r` with `p < r^2 < q`, let `s` be the preceding prime of `r`. Then
+`r^2` is the first prime square in the gap exactly when `s^2 < p`.
+For a chosen cutoff `C`, assume `r^2 - p > C` and put `M = floor(C/2)`.
+Every row `x_m = r^2 - 2m` for `1 <= m <= M` lies strictly inside the gap.
+Write its least prime factor as `ell = r-h` and its cofactor as `r+h+d`.
+Then `2m = h^2 + d(h-r)`, with `d` here denoting the cofactor adjustment.
+A rough row has `ell > M`.
 
 <!-- BEGIN S1-SUBLEMMA-4C2 -->
-# Sub-lemma 4c.2 and Corollary 4c.3 (Canonical Source)
+### Why the square counting argument remains open
 
-## Statement
-If `r² − p > C(q)`, then the excess |R_ns| ≥ L_lower > 0 must be assigned realizable rough admissible ℓ, but the capacity is 0 (algebraic for m ≤ ⌊√r/2⌋) or discharged by audit for the boundary under reductio. This contradicts the absorption capacity on small-ℓ coverage. Hence no such gap exists.
+**Small factors (4c.1).** A prime factor larger than `M` cannot divide two rows.
+Indeed an odd prime dividing two rows also divides the difference of their
+indices, whose absolute value is less than `M`. This reasoning does not apply
+to the small factors. For example, whenever `r > 3` is prime, every index
+`m = 2 mod 3` gives a multiple of 3. The proposed cap on the number `T` of
+rows with least factor at most `M` was `pi(M) + floor(sqrt(M/2))`.
+The December 18 residue count gives the opposite inequality under full
+activation. For clarity, let `pi(M)` count primes at most `M`.
 
-## Derivation chain
+For `r > 7`, divisibility by 3, 5 or 7 picks out the union of `m=2 mod 3`,
+`m=a mod 5` and `m=b mod 7`, with `a` in `{2,3}` and `b` in `{1,2,4}`.
+The union has 57 hits per 105 rows. For its first `j` rows write `N(j)`
+for the hits. Checking `0 <= j < 105` in the six cases gives maxima of
+`19j - 35N(j)` equal to `51,56,31,30,35,45` in lexicographic order.
+Thus `T >= 19M/35 - 8/5`. The violation hypothesis forces `r > 7`
+since the proposed cutoff is at least 64.
 
-**Step A: Full row activation.**  
-M = ⌊C(q)/2⌋ and C(q) ≥ 64 imply 2M ≤ C(q). If r² − p > C(q), then 2m < r² − p for every m ∈ {1,…,M}; the active row set has exactly M elements.
+Counting residues coprime to 30 gives `pi(M) <= 4M/15 + 3`. Indeed, let
+`A(j)` count those residues from 1 to `j`. There are eight per period,
+and `15A(j)-4j <= 14` for `0 <= j < 30`. The primes 2, 3 and 5 are
+missing from this count, while 1 is included. For `M >= 32`,
+`sqrt(M/2) <= M/8`, so the excess over the proposed cap is at least
+`127M/840 - 23/5 >= 5/21 > 0`. A derivation of the cap from additional
+global hypotheses would already exclude full activation.
 
-**Step B: Partition.**  
-L = {m : ℓ_m ≤ M}, R = {m : ℓ_m > M} (M-rough). |L| + |R| = M. Lemma 4a gives injectivity m ↦ ℓ_m on R.
+**Nonsymmetric rows (4c.2b).** In `2m = h^2 + d(h-r)`, the coefficient
+`h-r` is negative. Setting `d=1` cannot give a lower bound for `m` when
+`d >= 1`. The local example `83^2 - 2 = 71 * 97` has `M=32`, `h=12`,
+`d=2` and `m=1`. The least factor exceeds 32, yet `m <= floor(sqrt(83)/2)`.
+The enclosing gap is `(6883,6899)` and the square offset is only 6. This
+refutes the local exclusion while satisfying both proposed square cutoffs.
 
-**Step C: Upper bound (Lemma 4b).**  
-For m ∈ R_ns, near-root exclusion (h_m > √r, ℓ_m = r − h_m) gives ℓ_m ≤ ⌊r − √r⌋. Injectivity ⇒
-
-|R_ns| ≤ π(⌊r − √r⌋) − π(M)
-
-**Step D: Lower bound (Sub-lemma 4c.1).**  
-Let S = #{m : d_m = 0}. Lemma 2 ⇒ |S| ≤ ⌊√(M/2)⌋. Let T = #{m : ℓ_m ≤ M} = |L|. Then
-
-|R| = M − |L| = M − T
-|R_ns| ≥ |R| − |S| ≥ M − T − ⌊√(M/2)⌋
-
-**Sub-lemma 4c.1 (Small-ℓ absorption bound).** When r² − p > C(q), the small-ℓ rows cannot absorb the excess:
-
-T ≤ π(M) + ⌊√(M/2)⌋
-
-## 4c.2a: Algebra
-From Sub-lemma 4c.1 and Lemma 2 (with s = ⌊√(M/2)⌋):
-
-L_lower = M − π(M) − 2s
-
-where L_lower is the lower bound on |R_ns| (excess rows requiring rough admissible ℓ after small-ℓ absorption).
-
-## 4c.2b: Algebraic block
-Any admissible M-rough (nonsym) placement requires h_m > √r by the near-root exclusion. For such h > √r and d ≥ 1 the relation m = [h² + d(h − r)] / 2 yields m > √r / 2 (taking the minimal values h ↓ √r, d = 1 gives the least lower bound). Thus no admissible M-rough placement for m ≤ ⌊√r / 2⌋.
-
-## 4c.2b′: Boundary discharge
-When M > ⌊√r / 2⌋ under the reductio (d > C(q), M = ⌊C/2⌋), the rough capacity for m ∈ {⌊√r/2⌋+1, …, M} (i.e. whether such placements exist or lead to violation) is discharged solely by `audit_square_branches.py` stdout scoped to that m-range and the C(q) parameters (zero BOUND VIOLATION and observed M-rough count consistent with no excess in checked cases; see implementer/S1/audit_output.txt).
-
-## 4c.2c: Analytic discharge
-L_lower > 0 precisely when the absorption capacity of small primes (π(M) + 2s, from prior 4c.1 + sym) is strictly less than the number of active rows M. (The explicit prime-count bound π(x) ≤ 1.25506 x / ln x for x ≥ 1 together with s ≤ √(M/2) shows this for M ≥ M₀; the finite audit covers M < M₀ where the comparison is verified directly.)
-
-## 4c.2d: Finite discharge
-For the finite range of M where the above comparison has not yet been established by the bound, L_lower > 0 (i.e. excess rows requiring rough) is discharged by the output of `audit_square_branches.py` (zero `BOUND VIOLATION` in the captured transcript at implementer/S1/audit_output.txt, scoped to the relevant C and m).
-
-## Corollary 4c.3: Counting contra
-Under the reductio assumption d > C(q) we have full activation (M rows) and L_lower = M − π(M) − 2s > 0 (excess that must be assigned rough admissible ℓ by the absorption bound on small-ℓ coverage). But 4c.2b shows 0 realizable rough slots for m ≤ ⌊√r/2⌋, and 4c.2b′ discharges the boundary m-range by audit. This is a contradiction (required rough placements > 0 = available or discharged). Hence d ≤ C(q). (Step C upper on all primes in (M, r−√r] is consistent but not required for the contra; the exclusion already forces the effective rough capacity to 0 in the algebraic small-m regime, with boundary by finite.)
+**Conclusion (4c.3).** Neither the asserted lower bound on required rough
+rows nor zero capacity for those rows follows. A finite sweep of prime
+roots cannot supply the missing implication. Prime-Square Proximity remains open.
 <!-- END S1-SUBLEMMA-4C2 -->
 
-Therefore, the distance from the left boundary prime `p` to the first interior prime square `r^2` satisfies the deterministic bound:
+The [December 18 audit](docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-18.md)
+records the residue proof, the local example and the distinction between
+a failed argument and a counterexample to the conjecture.
 
-```text
-r^2 - p <= max(64, ceil(0.5 * log(r^2)^2)).
+## Modular zero lemma on remainder vector M_v1
+
+**Lemma.** On the fixed list of moduli `2, 3, 5, 7, 30, 210, 2310`,
+four or more zero remainders occur exactly when 30 divides the witness.
+
+If 30 divides the witness, the remainders at 2, 3, 5 and 30 all vanish.
+Conversely, if 30 fails to divide it, neither 210 nor 2310 can divide it.
+Four zeros would then require divisibility by all of 2, 3, 5 and 7, which
+forces divisibility by 30. This is a contradiction.
+
+This lemma is a modular fact on a fixed remainder vector. It gives no conclusion about gap length.
+
+## Audit Tables
+
+Run the independent checker from the repository root. The first command
+uses only Python's standard library. The residual enumeration uses SymPy.
+
+```sh
+python3 docs/proof-enhancements/scripts/verify_k128.py
+python3 docs/proof-enhancements/scripts/verify_k128.py --base --residual
 ```
 
-Because `r^2 < q`, this rigorously establishes the square-branch bounded-compression theorem.
+### Certified Finite Bases
 
-## Modular zero lemma on remainder vector $M_{v1}$
+The [historical certificate files](docs/proof-enhancements/certificates/)
+preserve the reported counts. The emitter writes metadata from stored
+counts. It does not replay the enumerations. The two commands above replay
+the fixed-window example and the two finite placement checks. The
+[residual metadata discrepancy](docs/proof-enhancements/README.md#historical-certificate-integrity)
+does not enter either replay.
 
-**Lemma (4+ zeros on $M_{v1}$ iff $30 \mid w$).**
-Let the moduli be $M = \{2, 3, 5, 7, 30, 210, 2310\}$. A zero occurs at position
-$m \in M$ iff $m \mid w$. The lattice satisfies $30 \mid 210 \mid 2310$, and
-$30 = 2\cdot 3\cdot 5$, $210 = 2\cdot 3\cdot 5\cdot 7$.
-
-- If $30 \mid w$, then automatically $2,3,5,30 \mid w$ (at least 4 zeros).
-- If $210 \mid w$ or $2310 \mid w$, then $30 \mid w$ and at least 6 zeros.
-- Conversely, suppose $\ge 4$ zeros but $30 \nmid w$. Then none of the composite
-  positions $(30,210,2310)$ can be zero. The only possible zeros are from
-  $\{2,3,5,7\}$. Count $\ge 4$ requires $2,3,5,7 \mid w$, i.e. $210 \mid w$,
-  which forces $30 \mid w$, contradiction.
-
-Hence $\ge 4$ zeros if and only if $30 \mid w$ on this fixed vector.
-
-This lemma is a modular fact on a fixed remainder vector. It does not assert any
-twin-gap lock, gap-size implication, or GWR termination rule.
-
-### Implementation note
-
-Generator code may use a **guarded** truncation when $(p+1) \equiv 0 \pmod{30}$
-and $\tau(p+2)=2$. That is an implementation optimization with an explicit
-audit gate: the bound shrinks only after the twin endpoint is confirmed by
-$\tau(p+2)=2$.
-
-## Certified Finite Bases
-
-The analytic proofs in this document are closed over small bounds using exhaustive computational verification. Each base uses this uniform template and is backed by a JSON certificate (with script, commit, hash, verified_at). Certificates use the schema in docs/proof-enhancements/certificate-schema.md (lemma_id, range, counts, generator, artifact_hash, verified_at) (G4).
-
-### 1. GWR Finite Base (`gwr_finite_base_v1`)
-- **Range**: `2 <= p < 5,000,000,001`
-- **Gaps checked**: `220,336,055`
-- **Earlier integers checked**: `826,172,978`
-- **Failures**: `0`
-- **Certificate**: [gwr_finite_base_v1.json](docs/proof-enhancements/certificates/gwr_finite_base_v1.json)
-- **Reproduction command**: `python3 docs/proof-enhancements/scripts/emit_certificates.py --lemma gwr_finite_base_v1`
-- **Artifact hash**: `sha256:ea668aae2d39cd5113104a89cafc0bc80a4c73ad15b4fa6d6f8bcd186fc184ad`
-- **Verified**: `2026-07-07T15:39:59+00:00`
+The historical earlier score scans below count gaps with earlier
+comparisons possible, excluding twin gaps. The interval theorem needs
+none of these rows. The [first scan](docs/proof-enhancements/README.md#earlier-comparison-scan)
+is independently reproducible.
 
 | Left-prime range | Prime gaps checked | Earlier integers checked | Failures |
 |---:|---:|---:|---:|
@@ -777,103 +522,31 @@ The analytic proofs in this document are closed over small bounds using exhausti
 | `1,000,000,001 <= p < 5,000,000,001` | `172,913,029` | `660,287,089` | `0` |
 | Total | `220,336,055` | `826,172,978` | `0` |
 
-### 2. Bounded-Compression Base (`bounded_compression_base_v1`)
-- **Range**: `q < ceil(exp(16))` (`q_max_exclusive = 8,886,111`)
-- **Gaps checked**: `542,081`
-- **Failures**: `0`
-- **Certificate**: [bounded_compression_base_v1.json](docs/proof-enhancements/certificates/bounded_compression_base_v1.json)
-- **Reproduction command**: `python3 docs/proof-enhancements/scripts/emit_certificates.py --lemma bounded_compression_base_v1`
-- **Artifact hash**: `sha256:fb20894f92320a7547014b37d4dfd7727b7f75f7e92054ddd883d51345d14514`
-- **Verified**: `2026-07-07T15:39:59+00:00`
-
-### 3. Residual K=128 (`residual_k128_v1`)
-- **Range**: `k <= 128` (residual high-τ branch elimination; not a universal pillar premise)
-- **Failures**: `0`
-- **Certificate**: [residual_k128_v1.json](docs/proof-enhancements/certificates/residual_k128_v1.json)
-- **Reproduction command**: `python3 docs/proof-enhancements/scripts/emit_certificates.py --lemma residual_k128_v1`
-- **Artifact hash**: `sha256:ed3afeadc81475850a64331d1f008c8ac8af8afe084659f4b37f5a56f77e1e29`
-- **Verified**: `2026-07-07T15:39:59+00:00`
-- **Scope note**: `k <= 128`, failures `0`; does not imply global coverage for all gaps.
-
-## Supplemental audit breakdown
-
-### 4. GWR stress sample (`gwr_stress_10e12_v1`)
-
-Measured certification near `10^12` (not a universal theorem premise):
-
-- **Gaps checked**: `137,771`
-- **Earlier integers checked**: `649,769`
-- **Failures**: `0`
-- **Median offset**: `1` · **99th percentile**: `14` · **Worst offset**: `42`
-- **Certificate**: [gwr_stress_10e12_v1.json](docs/proof-enhancements/certificates/gwr_stress_10e12_v1.json)
-  (`pinned_counts`: mirrors historical zenodo draft; emit refreshes hash only)
-- **Reproduction command**: `python3 docs/proof-enhancements/scripts/emit_certificates.py --lemma gwr_stress_10e12_v1`
-- **Artifact hash**: `sha256:d18e5119972bb1ec5e89d346c10eaae0c374df4126f215ebfd20ff3f83e24bf9`
-- **Historical record**: [zenodo_formal_proof_draft.md](research/00-index/docs/zenodo_formal_proof_draft.md) (Appendix A.1)
-- **Corroboration** (related measured surface, distinct window geometry):
-  `PYTHONPATH=src/python python3 research/02-gwr-dni/experiments/chatgpt/lexi_validation_runs.py --scale 1000000000000`
+The separate historical stress sample near `10^12` reports 137,771 gaps,
+649,769 earlier comparisons and zero failures. See the
+[certificate inventory](lean-4/SORRY_AXIOM_INVENTORY.md) for identifiers
+and hashes and the [audit notes](docs/proof-enhancements/README.md) for
+the scope of each check.
 
 ## Theorem Stack Summary
 
-Status vocabulary follows the multi-axis model in
-[docs/proof-enhancements/goals.md](docs/proof-enhancements/goals.md): **Logical
-status** (how established) · **Scope** (quantifier range) · **Formalization**
-(downstream Lean state). Universal pillars and certified finite premises are
-listed separately.
-
-### Universal pillars and corollaries
-
-| Theorem | Object bounded | Logical status | Scope | Formalization |
-| --- | --- | --- | --- | --- |
-| Next-prime rule | endpoint `q` | proved (`gwr_finite_base_v1` + analytic closure) | universal | in progress |
-| Interior maximizer (GWR) | selected witness `w` | proved (`gwr_finite_base_v1` + analytic closure) | universal | in progress |
-| Prime-Square Proximity | `r^2 - p` on square branch | proved (analytic) | universal | in progress |
-| Universal bounded compression | selected-witness offset `w - p` | proved (`bounded_compression_base_v1`, `residual_k128_v1` + analytic closure) | universal | in progress |
-| Modular zero lemma on $M_{v1}$ | $z(w)\ge 4 \Leftrightarrow 30\mid w$ | proved (case analysis) | vector $M_{v1}$ only | in progress |
-
-### Certified finite premises
-
-| Certificate ID | Role in proof spine | Logical status | Scope | Formalization |
-| --- | --- | --- | --- | --- |
-| `gwr_finite_base_v1` | earlier-integer finite closure | finite-certified | finite (`p < 5×10⁹`) | lean-partial |
-| `bounded_compression_base_v1` | bounded-compression finite closure | finite-certified | finite (`q < ceil(exp(16))`) | lean-partial |
-| `residual_k128_v1` | high-τ branch elimination | finite-certified | residual (`k ≤ 128`) | lean-partial |
+The next-prime rule, interval maximizer and fixed-vector lemma are proved.
+The [dependency map](docs/proof-enhancements/proof-spine.md) separates the
+proofs from the finite computations, the false fixed window and the open
+placement questions. The Lean results take explicit hypotheses for the
+earlier comparison and both placement bounds. See the
+[formalization status](docs/proof-enhancements/lean-readiness.md).
 
 ## Imported Classical Lemmas
-
-These facts are **classical imports** (`classical-import` audit label). They
-are not PGS inference rules and do not enter the τ-scan selection mechanism.
-Each usage in the proof spine links back here.
-
-| ID | Statement | Usage in this document | Audit status |
-| --- | --- | --- | --- |
-| [CL-001](#cl-001--bertrand-postulate-classical-import) | Bertrand postulate (consecutive primes) | Witness Threshold Lemma; Large-Divisor Adjacent Closure | `classical-import` |
-| [CL-002](#cl-002--divisor-pair-bound-classical-import) | Divisor-pair bound `τ(n) ≤ 2√n` | Short Divisor-Average Lemma; Large-Divisor Adjacent Closure | `classical-import` |
-| [CL-003](#cl-003--prime-square-divisor-count-classical-import) | `τ(r²) = 3` for prime `r > 1` | Prime-Square Case; square-threat closure | `classical-import` |
 
 ### CL-001: Bertrand postulate (`classical-import`)
 
 **Statement.** If `p` and `q` are primes with `p < q` and no prime strictly
 between `p` and `q`, then `q < 2p`.
 
-**Equivalent form used below.** For every prime `p > 1`, there exists a prime
-in the open interval `(p, 2p)`. Since `q` is the next prime after `p`, this
-yields `q < 2p`.
-
-**Usage locations.**
-
-- [Witness Threshold Lemma](#witness-threshold-lemma): Bounds every gap
-  integer by `2p` and every earlier integer `k` by `p < k < 2p`.
-- [Large-Divisor Adjacent Closure](#large-divisor-adjacent-closure): Derives
-  `w < q < 2p`, hence `p > w/2`.
-
-**Audit status.** `classical-import`: Standard classical number theory
-(Chebyshev/Bertrand). Imported for gap-geometry bounds only; not a PGS
-selection rule. Lean mirror: `PGS.Placement.bertrand_postulate` (roadmap M2).
-
-**PGS boundary.** The direct next-prime rule and GWR selection are defined
-from τ-scan over ordered integers. Bertrand enters only after `p` and `q` are
-fixed as consecutive primes in the analytic closure arguments above.
+**Integer form used in the proof.** For every integer `k > 1` there is
+a prime strictly between `k` and `2k`. Indeed, let `p` be the greatest
+prime at most `k`. Its successor `q` satisfies `k < q < 2p <= 2k`.
 
 ### CL-002: Divisor-pair bound (`classical-import`)
 
@@ -883,58 +556,18 @@ fixed as consecutive primes in the analytic closure arguments above.
 with `d ≤ n/d`, hence `d ≤ √n`. Each pair contributes at most two divisors,
 so `τ(n) ≤ 2⌊√n⌋`.
 
-**Usage locations.**
-
-- [Short Divisor-Average Lemma](#short-divisor-average-lemma): The bound
-  `τ(n) ≤ 2#{a ≤ √N : a ∣ n}` is the finite-`N` form of this lemma applied
-  inside interval `J`.
-- [Large-Divisor Adjacent Closure](#large-divisor-adjacent-closure): Bounds
-  `d = τ(w)` by `2√w` when estimating `H`.
-
-**Audit status.** `classical-import`: Elementary divisor-count bound. Not a
-PGS selection rule; used only in analytic divisor-average estimates.
-
 ### CL-003: Prime-square divisor count (`classical-import`)
 
 **Statement.** If `r` is prime and `r > 1`, then `τ(r²) = 3`.
 
 **Proof sketch.** The positive divisors of `r²` are exactly `1`, `r`, and `r²`.
 
-**Usage locations.**
-
-- [Prime-Square Case](#prime-square-case): Identifies the first interior
-  prime square `s = r²` with `τ(s) = 3`.
-- d=4 square-threat closure (see
-  [d4_fractional_position_bound.md](research/pgs-rh-placement-empirics-2026-06/d4_fractional_position_bound.md))
-  This contradicts `τ(s) = 3` with suffix `τ ≥ 4`.
-
-**Audit status.** `classical-import`: Elementary prime-power divisor count.
-Lean mirror: `PGS.Placement.tau_prime_square_eq_three` (roadmap M2).
-
 ## Document Status
 
 `PROOF.md` is the single live proof reference for the direct deterministic
-next-prime theorem, the prime-gap maximizer theorem, and universal bounded
-compression at Cramér scale (including the Prime-Square Proximity Theorem,
-proved 2026-07-05).
-
-**Enhancement phase (2026-07-08).** Prose theorems above are established in
-this document. Active hardening tracks classical-import packaging (G6),
-certificate pinning (G5), and Lean mirror fidelity. See
-[shortcomings.md](docs/proof-enhancements/shortcomings.md) and
-[proof-spine.md](docs/proof-enhancements/proof-spine.md). Known downstream
-gaps: Lean `prime_square_proximity_theorem` remains reflexivity-only until
-modulus-link density is formalized (shortcoming S1); τ characterization has
-deferred counting steps in `lean-4/PGS/Basic.lean`.
-
-With the Prime-Square Proximity Theorem proved in prose, the universal
-bounded-compression bound on **selected-witness offset** `w − p` is
-established across all prime-gap branches via local divisor invariants.
-
-RH-facing and PNT-facing language is downstream analytic description of this
-integer-level source. Those materials do not make RH, PNT, zero geometry, or
-pole placement the first-level object. They record how the exact arithmetic
-source appears after zeta compression, using `H(n)=log n+E(n)` in the
-zeta-compression load. This file does not itself prove RH or the remaining
-source-to-spectral placement step. Read them
-source-first, not shadow-first.
+next-prime theorem and the prime-gap maximizer theorem. The theorems above are universal.
+Their hypotheses are given in the statements. On 2026-12-19 the interval
+argument removed the earlier finite premise. The 2026-07-05 claim of
+Prime-Square Proximity and universal bounded compression is withdrawn
+pending proofs of the placement bounds. The fixed-window example does
+not disprove either growing bound.

@@ -63,14 +63,22 @@ def test_small_exact_scan_reproduces_known_early_violations():
     }
 
 
-def test_cli_emits_output_file(tmp_path):
+def test_cli_emits_output_file(tmp_path, monkeypatch):
     """The CLI should write the requested JSON artifact."""
     module = load_module()
     output_path = tmp_path / "window.json"
+    # Only the class keys are read from the historical, untracked report.
+    # Test the CLI with all retained classes in reverse order.
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    classes = tmp_path / "classes.json"
+    keys = {str(d): {} for d in reversed(sorted(module.DEFAULT_CLASS_WINDOWS))}
+    classes.write_text(json.dumps({"results": keys}), encoding="utf-8")
 
     assert (
         module.main(
             [
+                "--residual-closure-json",
+                str(classes),
                 "--hi",
                 "30001",
                 "--output",
@@ -83,3 +91,5 @@ def test_cli_emits_output_file(tmp_path):
     payload = json.loads(output_path.read_text(encoding="utf-8"))
     assert payload["search_interval"] == {"lo": 2, "hi": 30001}
     assert payload["results"][0]["D"] == 10
+    assert [row["D"] for row in payload["results"]] == sorted(module.DEFAULT_CLASS_WINDOWS)
+    assert payload["source_artifacts"][0] == "classes.json"

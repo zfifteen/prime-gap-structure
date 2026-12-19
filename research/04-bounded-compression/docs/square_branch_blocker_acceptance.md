@@ -1,14 +1,10 @@
 # Square Branch Blocker And Acceptance Criteria
 
-## Status: RESOLVED 2026-07-05
-
-The square branch is **proved**. The Prime-Square Proximity Theorem in
-[PROOF.md](../../../PROOF.md) satisfies the acceptance criteria below. Universal
-bounded compression is established across all prime-gap branches per `PROOF.md`
-Document Status.
-
-The sections below record the historical acceptance boundary that guided the
-proof closure.
+Universal bounded compression and Prime-Square Proximity remain open.
+[PROOF.md](../../../PROOF.md#witness-placement) separates the maximizer
+theorem from the proposed bounds on the winner's position. The
+[counterexample at position 134](../../../PROOF.md#a-counterexample-to-the-fixed-window)
+rules out a universal `K=128` for minimum 4 and satisfies `C(q)=1589`.
 
 ## PGS Objects
 
@@ -200,15 +196,12 @@ The following do not close the theorem:
 - the Interior Maximizer Theorem alone;
 - a `d = 4` window theorem, because `d = 4` cannot undercut a prime square.
 
-## Current Result (2026-07-05)
+## Current result
 
-The finite base `q < exp(16)` is proved in `PROOF.md`.
-
-The residual `K = 128` first-d4 branch-elimination theorem is proved in
-`PROOF.md` under its stated finite residual hypotheses.
-
-The Prime-Square Proximity Theorem is proved in `PROOF.md`. The square branch
-is closed. Universal bounded compression holds at Cramér scale.
+The finite base and three bounded residual checks are reproducible.
+They leave the square tail open. In particular the small-prime count
+and the proposed nonsymmetric exclusion in the July proof fail the
+[December audit](../../../docs/proof-enhancements/psp-closure/README.md).
 
 ## External Reference Points
 

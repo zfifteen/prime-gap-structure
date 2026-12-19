@@ -7,10 +7,10 @@ this walk note alone.
 The predictor line has two distinct layers:
 
 - an unbounded DNI/GWR next-gap oracle that is exact by construction;
-- a bounded dynamic cutoff walker that compresses the oracle to a finite scan
-  using the proved cutoff `C(q) = max(64, ceil(0.5 * log(q)^2))` on the
-  GWR-selected witness offset `w - p` (see `PROOF.md`; not a raw gap bound
-  `q - p`, not an RH claim).
+- a bounded walker that tests the proposed position bound
+  `w - p <= C(q) = max(64, ceil(0.5 * log(q)^2))`.
+  Universal bounded compression and Prime-Square Proximity remain open.
+  See [witness placement](../../../PROOF.md#witness-placement).
 
 The result is implemented in:
 
@@ -368,17 +368,15 @@ The remaining extremal case is narrower:
 The new counterexample scan is therefore the canonical theorem test:
 
 - the unbounded transition is the exact reference,
-- the bounded rule uses the proved dynamic cutoff from `PROOF.md`,
-- the scan is audit corroboration on finite surfaces, not the theorem boundary.
+- the bounded rule uses a proposed dynamic cutoff,
+- the scan can refute the proposal or establish agreement on its finite range.
 
 ## 8. What This Does and Does Not Claim
 
 This note supports the following claims:
 
 - there is an exact deterministic DNI/GWR next-prime oracle in the repository;
-- universal bounded compression of the GWR-selected witness offset is proved in
-  `PROOF.md` (2026-07-05), with square branch closed by the Prime-Square
-  Proximity Theorem;
+- the [position bound](../../../PROOF.md#witness-placement) remains open,
 - the bounded walker is certified on the committed exact surface through
   `q <= 10^7` as measured implementation evidence;
 - there is a built-in compare mode that can falsify a candidate compression
@@ -395,8 +393,7 @@ So the correct present description is:
 
 - exact deterministic sequential generator on the tested surface;
 - unconditional exact transition mechanism in unbounded form;
-- proved all-scale bound on selected-witness offset `w - p` under
-  `C(q) = max(64, ceil(0.5 * log(q)^2))` in `PROOF.md`;
+- finite tests of `w - p <= C(q)`,
 - dynamic bounded walker certified through the committed exact surface
   `q <= 10^7` (measured);
 - dynamic square-branch audit through `p <= 10^6` with `7,477` archived fixed-

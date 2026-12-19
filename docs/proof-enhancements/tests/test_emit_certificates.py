@@ -30,7 +30,11 @@ def test_emit_certificates_writes_schema_conformant_payloads(tmp_path, monkeypat
     monkeypatch.setattr(module, "git_commit_hash", lambda: "deadbeef" * 5)
 
     paths = module.write_certificates()
-    assert len(paths) == 3
+    assert {path.stem for path in paths} == {
+        "gwr_finite_base_v1", "bounded_compression_base_v1",
+        "residual_k128_v1", "gwr_stress_10e12_v1",
+    }
+    assert len(paths) == 4
 
     for path in paths:
         payload = json.loads(path.read_text(encoding="utf-8"))
@@ -39,3 +43,4 @@ def test_emit_certificates_writes_schema_conformant_payloads(tmp_path, monkeypat
         assert payload["artifact_hash"].startswith("sha256:")
         assert payload["generator"]["commit_hash"] == "deadbeef" * 5
         assert "verified_at" in payload
+        assert module.finalize_certificate(payload.copy())["artifact_hash"] == payload["artifact_hash"]

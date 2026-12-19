@@ -1,23 +1,20 @@
-# Lean Readiness Gate: PROOF.md Sections
+# What the Lean audit establishes
 
-**Status:** Active  
-**Rule:** Lean formalization mirrors the completed proofs in PROOF.md.
+Proof status: non-authoritative research note
 
-| PROOF.md section | Shortcoming IDs | Prose gate | Certificate | Lean status |
-|------------------|-----------------|------------|-------------|-------------|
-| Next-prime algorithm (§Why…) | : | prose complete | complete | formalization in progress |
-| Interior Maximizer | S3 | prose complete | complete | formalization in progress |
-| Ordered Comparison | : | prose complete | complete | formalization in progress |
-| Divisor-count tail | : | prose complete | complete | formalization in progress |
-| Earlier integers / threshold | S5, S6 | prose complete | complete | formalization in progress |
-| Finite Base Lemma | S3, R1 | prose complete | complete | formalization in progress |
-| Short Divisor-Average | : | prose complete | complete | formalization in progress |
-| Large-Divisor Closure | S3 | prose complete | complete | formalization in progress |
-| Finite Bounded-Compression Base | S3, R1 | prose complete | complete | formalization in progress |
-| Residual K=128 | S4, R1 | prose complete | complete | formalization in progress |
-| Prime-Square Proximity | **S1** | prose complete | complete | formalization in progress |
-| Modular zero lemma on $M_{v1}$ | : | case analysis in PROOF.md | proved (scoped) | optional later |
-| Universal bounded compression (composite) | S1, S3, P2 | prose complete | complete | formalization in progress |
-| Weak L_FCL / Rule X replay | : | prose complete | measured | formalization in progress |
+The [July milestone record](../../lean-4/LEAN_PROGRAM_DONE.md) concerns a
+specific build. Compare the actual hypotheses with [PROOF.md](../../PROOF.md).
 
-**Legend:** prose complete · formalization in progress
+| Lean source | What is checked | What remains |
+| --- | --- | --- |
+| [GWR.lean](../../lean-4/PGS/GWR.lean) | Ordered comparison and `leftmost_min_tau_maximizer` assuming `EarlierSideClosed` | Formalize the new [interval proof](../../PROOF.md#earlier-integers) |
+| [ChamberReset.lean](../../lean-4/PGS/ChamberReset.lean) | `near_root_exclusion_bound` gives `h^2+h >= r+2m` under hypotheses | This inequality allows `r=83, h=12, m=1` |
+| [BoundedCompression.lean](../../lean-4/PGS/BoundedCompression.lean) | `prime_square_proximity_theorem` assumes `SquareBranchCapacityContra` | Rule out the alleged violating case at `C(r^2)` |
+| [BoundedCompression.lean](../../lean-4/PGS/BoundedCompression.lean) | `universal_bounded_compression` takes finite data and `AnalyticUBCClosure` for large `q` | Establish the tail at `C(q)` for all three cases |
+| [FiniteBases.lean](../../lean-4/PGS/FiniteBases.lean) | Bundles assumptions, including opaque `ResidualK128Holds` | No replay of finite arithmetic in Lean |
+
+The square premise has the form “a violation implies false.” The analytic
+tail premise already states the desired bound in its range. Absence of
+`sorry` leaves these explicit inputs intact. See the
+[axiom inventory](../../lean-4/SORRY_AXIOM_INVENTORY.md) and the
+[metadata discrepancy](README.md#historical-certificate-integrity).

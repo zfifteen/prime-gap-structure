@@ -31,3 +31,17 @@ We also sharpened the GWR score margin and proved an exact divisor-count descent
 Next time, formalize the new GWR analytic proof, then attack the exceptional prefixes rather than the density-one bulk. Use dedicated square-root strata for PSP, and investigate which endpoint state is lost in the exact truncated descent.
 
 [Read today's detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-19.md) and [run the exact audit](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_19.py).
+
+## December 20, 2026
+
+We continued from [yesterday's source snapshot](https://github.com/zfifteen/prime-gap-structure/commit/eb884bcc184aa8d362f644b4c1dc6e6a03be2482). The main proof and status ledger have not changed.
+
+Today we found a stronger reason not to rely on the old local prime-square argument. Using published uniform sieve estimates and a lower bound for prime roots in residue classes, we proved that infinitely many genuine first-square winners have no prime within a growing almost-logarithmic window on either side. At the same time, the nearest odd row below the square can have its least prime factor above the actual growing PGS threshold, and of order log-squared in the root. That is much stronger than a fixed roughness control. An independent CRT construction also produces genuine square winners with both distances exceeding a fixed positive multiple of the logarithm. Neither construction reaches the proposed log-squared activation window.
+
+We used a different approach for nonsquare gaps, counting where small divisor counts can first appear rather than trying to derive a universal arrival bound from the score theorem. The resulting proof gives infinitely many genuine gaps with minimum divisor count between four and eight whose winner offsets grow without bound. The first unsupported step would be selecting divisor count four specifically, or extending the proof to the log-squared cutoff. The density-one upper bound from yesterday remains consistent with these lower bounds.
+
+The GWR formalization also became simpler. We replaced strict convexity by a two-point logarithm inequality and expressed the divisor average as an injective finite count. A Lean reviewer identified the actual Mathlib interfaces, but no Lean build was available. We replayed the K128 certificate and checked a new exact square-gap fixture above 10^18 with offset 72, a dynamically rough first row, and no cutoff violation. These are local proof-support checks, not a production validation run.
+
+Next time, attack the full growing square prefix at its actual endpoint, and compile the divisor-incidence bridge for GWR. A stronger Rankin-scale first-square construction is worth separately reviewing, but we did not promote a repaired argument today. No canonical theorem status, generator, or cryptographic claim changed.
+
+[Read today's detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-20.md) and [run the exact audit](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_20.py).

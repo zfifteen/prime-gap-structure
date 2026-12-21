@@ -15,7 +15,8 @@ Full narrative: [FINDINGS.md](FINDINGS.md) · claims: [HYPOTHESIS.md](HYPOTHESIS
 | P3 (median flat, \(g\ge 20\)) | **holds** on measured regimes |
 | Dual pin as universal rule | **falsified** |
 | Dual pin as bulk tendency | still true mid-scale |
-| GWR / NLS / left compression | **theorem** |
+| GWR / NLS | **theorem** |
+| Left compression \(w - p \le C(q)\) | **open** (universal bounded compression conjecture) |
 | Program verified / validated | **not claimed** |
 
 Insight parent: `experiments/dual-endpoint-pin-min-tau-level-set-2026-07/`

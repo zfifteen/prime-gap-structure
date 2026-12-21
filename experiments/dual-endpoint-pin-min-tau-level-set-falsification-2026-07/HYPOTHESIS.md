@@ -4,7 +4,7 @@
 
 `experiments/dual-endpoint-pin-min-tau-level-set-2026-07/` (NIE documentation; PR #64 line).
 
-Core claim: when the min-\(\tau\) level set \(L\) has size \(\ge 2\), the rightmost co-minimal \(w_R\) is tightly pinned near \(q\) (small clearance \(q - w_R\)), dual to the proved left pin of \(w = \min L\).
+Core claim: when the min-\(\tau\) level set \(L\) has size \(\ge 2\), the rightmost co-minimal \(w_R\) is tightly pinned near \(q\) (small clearance \(q - w_R\)), dual to the left pin \(w - p \le C(q)\) of \(w = \min L\), which is the open universal bounded compression conjecture.
 
 ## PGS frame
 
@@ -27,7 +27,7 @@ gap (p, q) -> tau field -> L = argmin level set
 
 ## Non-claims
 
-- Left pin \(w - p \le C(q)\): **theorem** (`PROOF.md`).
+- Left pin \(w - p \le C(q)\): **open** (universal bounded compression conjecture, `PROOF.md`).
 - Residual-mean elevation: **already falsified** (valve package).
 - Dual pin as high-probability tendency: separate soft reading; not the hard rule under test.
 - Program verified / validated language: **forbidden** without executed \(10^{18}\) surface.

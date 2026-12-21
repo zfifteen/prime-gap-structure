@@ -18,7 +18,7 @@ From `experiments/dual-endpoint-pin-min-tau-level-set-2026-07/` and [HYPOTHESIS.
 | \(5\cdot 10^6\) | 215,476 | 26 | 0 | out of P1 window | holds | holds (4.0) |
 | \(10^7\) | 414,444 | **34** | **1** | out of P1 window | **falsified** | holds (4.0) |
 
-Bulk at \(p_{\max}=10^7\): mean clearance \(\approx 3.80\), median 3.0, p95 9.0. Left theorem breaks: 0.
+Bulk at \(p_{\max}=10^7\): mean clearance \(\approx 3.80\), median 3.0, p95 9.0. Left compression bound exceedances: 0.
 
 ### Concrete P2 counter-example
 
@@ -46,7 +46,8 @@ Artifacts: `artifacts/results_pmax_*.json`, `artifacts/counterexamples_p1_pmax_1
 | P3 flat median for multi-tie \(g\ge 20\) | **holds** on measured regimes |
 | Dual right-pin as universal certificate rule | **falsified** |
 | Dual right-pin as high-probability tendency | still true on the bulk surface (p95 \(\le 9\)) |
-| GWR / NLS / left compression | **theorem**, untouched |
+| GWR / NLS | **theorem**, untouched |
+| Left compression \(w - p \le C(q)\) | **open** (universal bounded compression conjecture), untouched |
 | Residual-mean elevation | already **falsified** (valve package) |
 
 **Program update:** treat floor-class bridges as a **strong statistical regularity**, not a hard invariant. Truncation after \(w_R\) may remain a heuristic for the majority of multi-tie gaps; it must not be used as a certificate property.

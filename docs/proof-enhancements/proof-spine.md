@@ -1,53 +1,24 @@
-# PROOF.md Proof Spine Map
+# Proof dependencies
 
-**Date:** 2026-07-08  
-**Authority:** `PROOF.md` (theorem status) · [goals.md](goals.md) G7
+Proof status: non-authoritative research note
 
-One-page dependency map: which universal claims depend on analytic closure,
-finite certificates, and classical imports.
+[PROOF.md](../../PROOF.md) gives the statements and proofs.
 
-## Universal pillars
-
-| Claim | PROOF.md anchor | Depends on | Classical imports |
-| --- | --- | --- | --- |
-| Next-prime rule | Headline §1 | τ characterization; chamber scan | : |
-| Interior maximizer (GWR) | Headline §2; §Interior Maximizer | Ordered comparison; earlier integers | : |
-| Universal bounded compression | Headline §3 | GWR; finite bases; square branch | CL-001 (gap bounds) |
-| Prime-Square Proximity | §Prime-Square Proximity | Near-root exclusion; modulus-link | CL-001 |
-
-## Supporting modular lemmas (not headline pillars)
-
-| Claim | PROOF.md anchor | Depends on | Status |
-| --- | --- | --- | --- |
-| Modular zero lemma on $M_{v1}$ | §Modular zero lemma on remainder vector $M_{v1}$ | remainder-vector case analysis | proved; modular fact only |
-
-The modular lemma $z(w)\ge 4 \Leftrightarrow 30\mid w$ on $M_{v1}$ is not a
-premise for the three headline pillars and asserts no gap-size lock.
-
-## Finite-certified premises
-
-| Certificate | Closes | Used by |
+| Result | Inputs | Status |
 | --- | --- | --- |
-| `gwr_finite_base_v1` | earlier-integer side for `p < 5×10⁹` | Pillars 1 to 2; earlier-integer closure |
-| `bounded_compression_base_v1` | small-`q` bounded compression | Pillar 3 |
-| `residual_k128_v1` | high-τ branch elimination | Pillar 3 (odd-adjacent `d=4`) |
-| `gwr_stress_10e12_v1` | measured corroboration only | Supplemental audit (not a premise) |
+| [Successor](../../PROOF.md#the-algorithm) | Two-divisor characterization and existence of a larger prime | Proved |
+| [Later comparison](../../PROOF.md#later-integers) | Minimum divisor count and increasing logarithm | Proved |
+| [Earlier comparison](../../PROOF.md#earlier-integers) | All earlier counts strictly larger, Bertrand, divisor-pair average, strict convexity | Proved |
+| [Interval maximizer](../../PROOF.md#interior-maximizer-theorem) | Both comparisons | Proved without a finite base |
+| No later smaller count | Definition of the minimum, plus the maximizer theorem if selected by score | Proved |
+| [Remainder zeros](../../PROOF.md#modular-zero-lemma-on-remainder-vector-m_v1) | Divisibility on the specified moduli | Proved |
+| [Small and residual checks](../../PROOF.md#finite-bounded-compression-condition) | Enumerations with explicit limits | Finite |
+| [Universal fixed 128 window](../../PROOF.md#a-counterexample-to-the-fixed-window) | Arithmetic certificate for position 134 | Refuted |
+| [Prime-Square Proximity](psp-closure/README.md) | Missing square-tail estimate at `C(r^2)` | Open |
+| [Universal bounded compression](../../PROOF.md#witness-placement) | Position at `C(q)` for minima 3, 4 and at least 5 | Open |
 
-## Classical imports (`PROOF.md` §Imported Classical Lemmas)
-
-| ID | Used in |
-| --- | --- |
-| CL-001 Bertrand | Witness Threshold; Large-Divisor Adjacent Closure |
-| CL-002 divisor-pair bound | Short Divisor-Average; Large-Divisor Adjacent Closure |
-| CL-003 `τ(r²)=3` | Prime-Square Case; Placement.lean (roadmap M2) |
-
-## Lean module mirror (planned)
-
-```text
-PGS/Basic.lean          → τ characterization (M1)
-PGS/Placement.lean      → d=4 placement (RH-080)
-PGS/ChamberReset.lean   → near-root exclusion; PSP (M4)
-PGS/GWR.lean            → interior maximizer (M5)
-```
-
-See [lean-4/PLACEMENT_FORMALIZATION_ROADMAP.md](../../lean-4/PLACEMENT_FORMALIZATION_ROADMAP.md).
+The analytic comparison strengthens the [December 18 argument](psp-closure/adversarial-audit-2026-12-18.md).
+Omitting the trivial divisors, keeping the term for 2 separate, and using
+`4(m-1) <= m^2` remove its small remaining range. The previous threshold
+comparisons are supplementary. The placement conjectures are independent
+obligations and supply no premise to the score proof.

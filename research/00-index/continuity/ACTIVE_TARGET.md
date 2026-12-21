@@ -1,6 +1,6 @@
 # Active Research Target
 
-**Updated:** 2026-08-07  
+**Updated on 2026-12-19**
 **Program center:** Lean 4 core-stack formalization **program DoD met (M0–M5)**; public readability remains second priority.
 
 > **Principal directive (2026-07-18, #Prime-Gap-Structure):**  
@@ -12,18 +12,18 @@
 ## Lean core stack (DONE)
 
 ```text
-Machine-checked Lean 4 mirror of the core stack already proved in PROOF.md:
+The July Lean audit covered the following statements and implications.
 
   - Direct deterministic next-prime (tau-scan) — M2
-  - GWR / Interior Maximizer (leftmost min-divisor) — M3
-  - Universal bounded compression + Prime-Square Proximity — M4
+  - GWR under EarlierSideClosed (M3)
+  - Conditional universal bounded compression and Prime-Square Proximity (M4)
   - Finite-base packages as named hypotheses — M5
   - Classical imports as audit premises only
 ```
 
 | Field | Value |
 | --- | --- |
-| Status of laws in `PROOF.md` | **theorem** (unchanged) |
+| Status of laws in `PROOF.md` | Successor and score proved, position bounds open |
 | Lean track status | **program DoD DONE** (M0–M5); extensions optional under D7.3 |
 | Home | `lean-4/` |
 | Plan | `lean-4/PGS_LEAN_FORMALIZATION_PLAN.md` |
@@ -82,26 +82,20 @@ Rotating queue in `hourly_queue.json`. Cadence and ops:
 `HOURLY_RELAY_CONTRACT.md`. Status class: audit corroboration only — does not
 bound universal theorems.
 
-## Central obligation: CLOSED 2026-07-05 (do not re-litigate)
+## Witness position
 
-The square-branch prime-square proximity theorem is **proved** in
-[PROOF.md](../../../PROOF.md) §Prime-Square Proximity Theorem. Universal bounded
-compression at Cramér scale is established across all prime-gap branches per
-`PROOF.md` Document Status.
+Universal bounded compression and Prime-Square Proximity remain open.
+[PROOF.md](../../../PROOF.md#witness-placement) separates the maximizer
+theorem from the proposed bounds on the winner's position. The
+[counterexample at position 134](../../../PROOF.md#a-counterexample-to-the-fixed-window)
+rules out a universal `K=128` for minimum 4 and satisfies `C(q)=1589`.
 
-```text
-r^2 - p <= max(64, ceil(0.5 * log(r^2)^2))   [PROVED]
-w - p <= max(64, ceil(0.5 * log(q)^2))       [PROVED, all branches]
-```
+## Proved and computed
 
-## Proved (do not re-litigate)
-
-- Direct deterministic next-prime rule (`PROOF.md`)
-- Interior Maximizer Theorem (`PROOF.md`)
-- Finite bounded-compression base (`PROOF.md`)
-- Residual K=128 first-d4 branch-elimination (`PROOF.md`)
-- **Prime-Square Proximity Theorem** (`PROOF.md`, 2026-07-05)
-- **Universal bounded compression** (`PROOF.md`, 2026-07-05)
+- The successor rule and interval maximizer are proved. The new analytic
+  earlier comparison still needs formalization.
+- The finite base and residual checks can be [replayed](../../../docs/proof-enhancements/README.md).
+  The historical square proof has [two gaps](../../../docs/proof-enhancements/psp-closure/README.md).
 
 ## Invalidated (do not revive)
 

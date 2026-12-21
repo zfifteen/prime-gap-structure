@@ -35,7 +35,7 @@ footer { margin-top: 3rem; font-size: 0.85em; color: #8b949e; }
 
 <div class="plain-english">
 <h2>Summary</h2>
-<p>The Lean library is a machine-checked mirror of the core stack already proved in prose: divisor-count (tau) characterization, deterministic next-prime packaging under tau-scan hypotheses, the ordered comparison that makes the leftmost min-tau interior integer maximize the logarithmic score, and selected-witness offset bounds of the form max(64, ceil of half the square of the log).</p>
+<p>The July 2026 audit verified implications. The new <a href="../../PROOF.md#earlier-integers">analytic score proof</a> still needs formalization. Lean takes <code>EarlierSideClosed</code> as an input. Universal bounded compression and Prime-Square Proximity remain open. See the <a href="../proof-enhancements/lean-readiness.md">assumptions</a>.</p>
 <p>Program Definition of Done for this track is <strong class="ok">met at M5</strong>: cold-checkout build and smoke pass; core path has zero <code>sorry</code>; the only core <code>axiom</code> is the labeled audit premise that prime squares have tau equal to three; finite certificates enter as named hypothesis bundles with pinned ids and artifact hashes; the public status page does not rewrite <code>PROOF.md</code>.</p>
 <p>Lean never selects primes and never feeds the generator.</p>
 </div>
@@ -46,8 +46,8 @@ footer { margin-top: 3rem; font-size: 0.85em; color: #8b949e; }
 <tr><td>M0 Inventory</td><td class="ok">Closed</td><td>Living inventory under <code>lean-4/</code>.</td></tr>
 <tr><td>M1 Basic tau</td><td class="ok">Closed</td><td>D4.1; 0 <code>sorry</code>.</td></tr>
 <tr><td>M2 ChamberReset / next-prime</td><td class="ok">Closed</td><td>Replay axioms discharged; weak L_FCL path.</td></tr>
-<tr><td>M3 GWR maximizer</td><td class="ok">Closed</td><td>Ordered Comparison + maximizer packaging.</td></tr>
-<tr><td>M4 UBC / PSP</td><td class="ok">Closed</td><td>Non-vacuous <code>dynamicCutoff</code>; empty shell removed.</td></tr>
+<tr><td>M3 GWR maximizer</td><td>Conditional</td><td>Ordered comparison proved. Earlier comparison assumed.</td></tr>
+<tr><td>M4 UBC / PSP</td><td>Conditional</td><td>Analytic and capacity hypotheses remain open.</td></tr>
 <tr><td>M5 DoD exit</td><td class="ok">Closed</td><td>Finite-base bundles + D1–D7 recorded.</td></tr>
 </table>
 
@@ -71,6 +71,7 @@ footer { margin-top: 3rem; font-size: 0.85em; color: #8b949e; }
 <tr><td><code>bounded_compression_base_v1</code></td><td><code>BoundedCompressionBaseV1</code></td><td><code>q &lt; 8_886_111</code> ⇒ <code>w−p ≤ 60</code></td><td><code>docs/proof-enhancements/certificates/bounded_compression_base_v1.json</code></td></tr>
 <tr><td><code>residual_k128_v1</code></td><td><code>ResidualK128Premise</code></td><td>K=128 residual first-d4 elimination token</td><td><code>docs/proof-enhancements/certificates/residual_k128_v1.json</code></td></tr>
 </table>
+<p>The <a href="../proof-enhancements/README.md#historical-certificate-integrity">historical residual digest</a> differs from the digest of the current JSON payload. Replay the finite check separately.</p>
 <p>Unified carrier: <code>PGS.FiniteBases.FiniteBaseBundle</code>. UBC convenience: <code>universal_bounded_compression_of_bundle</code>.</p>
 
 <h2>Core theorem map (traceability)</h2>
@@ -80,9 +81,9 @@ footer { margin-top: 3rem; font-size: 0.85em; color: #8b949e; }
 <tr><td>Direct next-prime / weak L_FCL</td><td><code>PGS.ChamberReset.weak_lfcl_ruleX_forces_next_prime</code></td><td>proved mirror under hyps</td></tr>
 <tr><td>Ordered Comparison</td><td><code>PGS.GWR.ordered_comparison</code></td><td>proved mirror</td></tr>
 <tr><td>Interior Maximizer</td><td><code>PGS.GWR.leftmost_min_tau_maximizer</code></td><td>proved mirror under <code>EarlierSideClosed</code></td></tr>
-<tr><td>Prime-Square Proximity</td><td><code>PGS.BoundedCompression.prime_square_proximity_theorem</code></td><td>proved assembly under capacity package</td></tr>
-<tr><td>Universal bounded compression</td><td><code>PGS.BoundedCompression.universal_bounded_compression</code></td><td>proved assembly under finite bases</td></tr>
-<tr><td>Near-root exclusion</td><td><code>PGS.ChamberReset.near_root_exclusion_bound</code></td><td>proved mirror (supporting)</td></tr>
+<tr><td>Prime-Square Proximity</td><td><code>PGS.BoundedCompression.prime_square_proximity_theorem</code></td><td>assumes <code>SquareBranchCapacityContra</code></td></tr>
+<tr><td>Universal bounded compression</td><td><code>PGS.BoundedCompression.universal_bounded_compression</code></td><td>assumes finite data and <code>AnalyticUBCClosure</code> in the tail</td></tr>
+<tr><td>Near-root inequality</td><td><code>PGS.ChamberReset.near_root_exclusion_bound</code></td><td>proves <code>h² + h ≥ r + 2m</code> under hypotheses, which allows the row at r = 83</td></tr>
 <tr><td>Bertrand (CL-001)</td><td><code>PGS.Placement.bertrand_postulate</code></td><td>proved mirror (Mathlib)</td></tr>
 <tr><td>Prime-square tau=3 (CL-003)</td><td><code>PGS.Placement.tau_prime_square_eq_three</code></td><td>audit premise (axiom)</td></tr>
 </table>
@@ -96,7 +97,7 @@ rg -n '^\s*axiom ' PGS/*.lean
 </code></pre>
 
 <footer>
-Updated: 2026-07-23 — M5 program DoD exit recorded. Lean does not replace PROOF.md.
+M5 recorded on 2026-07-23. Assumption labels reviewed on 2026-12-19. PROOF.md controls theorem status.
 </footer>
 
 </body>

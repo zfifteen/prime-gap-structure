@@ -114,8 +114,21 @@ def test_cli_writes_artifacts(tmp_path):
 def test_recorded_1e8_frontier_row_reproduces_exact_transition():
     """The retained 1e8 square frontier row should still match the exact oracle."""
     module = load_module()
-    payload = json.loads(ARTIFACT_SUMMARY_PATH.read_text(encoding="utf-8"))
+    # Reproduce the published row even in a clean checkout without output/.
+    # Keep checking the full report when the historical sweep is available.
+    root = 82_357_433
+    _, payload, counterexample = module.run_search(root, root)
+    assert counterexample is None
     row = payload["max_row"]
+    assert row["p"] == root
+    assert row["previous_prime"] == 6_782_746_770_348_949
+    assert row["offset"] == 540
+    assert row["dynamic_cutoff"] == 665
+    if ARTIFACT_SUMMARY_PATH.is_file():
+        report = json.loads(ARTIFACT_SUMMARY_PATH.read_text(encoding="utf-8"))
+        assert report["first_counterexample"] is None
+        for key in ("p", "previous_prime", "offset", "dynamic_cutoff"):
+            assert report["max_row"][key] == row[key]
 
     comparison = module.walk.compare_transition_rules(int(row["previous_prime"]))
 

@@ -141,9 +141,9 @@ The remaining chapter homes are mapped routing surfaces:
 - `research/02-gwr-dni/`: GWR, DNI, recursive walk, and proof/audit surfaces.
 - `research/03-gap-types/`: reduced gap-type model and visual grammar
   surfaces.
-- `research/04-bounded-compression/`: universal bounded compression (proved
-  2026-07-05), Prime-Square Proximity Theorem, fixed-cutoff invalidation, audit
-  corroboration surfaces. PSP 30/30/30 note:
+- `research/04-bounded-compression/` contains open position bounds,
+  fixed-window counterexamples and finite comparisons. The archived
+  July technical note is at
   `research/04-bounded-compression/30-30-30-technical-note/TECHNICAL_NOTE.md`.
 - `research/05-state-budget/`: `d4_count` and state-budget carrier evidence,
   measured only.
@@ -391,76 +391,20 @@ reframe GWR inference.
 
 ## Current Bounded Compression Branch State
 
-As of 2026-07-05, the square-branch bounded compression obligation is formally closed.
+Universal bounded compression and Prime-Square Proximity remain open.
+[PROOF.md](../../../PROOF.md#witness-placement) separates the maximizer
+theorem from the proposed bounds on the winner's position. The
+[counterexample at position 134](../../../PROOF.md#a-counterexample-to-the-fixed-window)
+rules out a universal `K=128` for minimum 4 and satisfies `C(q)=1589`.
 
-The theorem is PROVED via the near-root exclusion bound, mathematically establishing that nonsymmetric M-rough composite rows cannot perfectly tile the gap without occupying the forbidden continuous square-root-width band immediately below `r`. The modulus-link structure must intersect.
+The [interval comparison](../../../PROOF.md#earlier-integers) establishes
+the strict earlier score margin without a finite base. The Lean audit
+still assumes `EarlierSideClosed`. The old square argument does not
+establish `SquareBranchCapacityContra`. See the
+[assumptions](../../../docs/proof-enhancements/lean-readiness.md).
 
-Historical handoff (pre-2026-07-05):
-
-```text
-research/04-bounded-compression/docs/session_handoff_2026-05-09.md
-```
-
-The bounded GWR/DNI compression branch started from:
-
-```text
-research/04-bounded-compression/docs/dynamic_cutoff_conjecture/index.html
-```
-
-Strongest supported frame (2026-07-05):
-
-```text
-The unbounded DNI/GWR transition is exact by construction. Universal bounded
-compression is proved: every selected interior witness occurs before
-C(q) = max(64, ceil(0.5 * log(q)^2)). The Prime-Square Proximity Theorem
-closes the square branch. Authority: PROOF.md.
-```
-
-The branch spine is:
-
-```text
-square exclusion -> first-d=4 arrival -> dynamic cutoff extremal law ->
-bounded recursive prime walk
-```
-
-The first executable artifact for this branch is:
-
-```text
-research/04-bounded-compression/scripts/bounded_compression_falsification_runner.py
-```
-
-Its narrow contract is to compare each exact unbounded GWR/DNI witness against
-`C(q) = max(64, ceil(0.5 * log(q)^2))`, then emit the first failure or the
-finite certified surface with max witness offset, max cutoff utilization,
-extremal `q`, and square obstruction metadata.
-
-Preserve the state separation:
-
-- proved: divisor-count next-prime theorem and GWR selected-integer theorem in
-  `PROOF.md`;
-- proved: finite bounded-compression base below `exp(16)`, with max selected
-  witness offset `60`;
-- proved: residual `K = 128` first-d4 branch-elimination theorem for retained
-  odd adjacent residual classes;
-- proved: square-branch characterization
-  `s^2 < P(r^2) < r^2`;
-- measured: no bounded-vs-unbounded counterexample through `q <= 10^7`;
-- measured: no square dynamic-cutoff counterexample through odd prime-square
-  roots `r <= 100,000,000`;
-- measured: no square dynamic-cutoff counterexample through odd prime-square
-  roots `100,000,001 <= r <= 200,000,000`;
-- invalidated: fixed cutoff map `{2:44, 4:60, 6:60}`;
-- proved: the Prime-Square Proximity Theorem
-  `r^2 - p <= C(q)` (2026-07-05);
-- proved: universal bounded compression at Cramér scale across all branches
-  (`PROOF.md` Document Status); bounds selected-witness offset `w - p`, not RH/PNT
-  or every classical Cramér formulation for raw gap size `q - p`.
-
-PSP three-layer technical note (plain prose, SVG, formal treatment):
-
-```text
-research/04-bounded-compression/30-30-30-technical-note/TECHNICAL_NOTE.md
-```
+The [research chapter](../../04-bounded-compression/README.md) links the
+finite checks, failed fixed cutoffs and three outstanding placement cases.
 
 ## Current State-Budget Hidden-State Branch
 

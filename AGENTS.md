@@ -272,7 +272,7 @@ hypotheses.
 The GWR / leftmost minimum-divisor maximizer theorem is universal under its
 stated hypotheses.
 
-The Prime-Square Proximity Theorem (dynamic cutoff bound) is universal under its stated hypotheses, deterministically bounding the selected-witness offset at Cramér scale.
+Under `PROOF.md`, Prime-Square Proximity and universal bounded compression remain open. The score theorem is independent of these position bounds.
 
 Do not make the user re-establish these results in each new research task.
 

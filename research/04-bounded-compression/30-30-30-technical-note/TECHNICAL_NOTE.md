@@ -1,5 +1,11 @@
 # Prime-Square Proximity Theorem Technical Note
 
+Proof status: archived
+
+> The July proof claim below was withdrawn on 2026-12-19. See the
+> [two failed counting steps](../../../PROOF.md#why-the-square-counting-argument-remains-open).
+> The original argument is retained for comparison.
+
 **Date:** 2026-07-11  
 **Finding / Theorem:** Prime-Square Proximity Theorem (PSP; square-branch bounded compression)  
 **Status:** proved (prose analytic; universal under stated hypotheses)  

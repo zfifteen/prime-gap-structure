@@ -1,12 +1,14 @@
 # PGS Lean 4 Formalization
 
-**✅ Status: Program DoD met (M0–M5, 2026-07-23). Build green and smoke test passing.**
+**Scope of the July 2026 audit.** M0 through M5 record the build and
+smoke tests at that time. See [the peer record](peer/M5_DOD_ACCEPT.md)
+and [current theorem status](../PROOF.md).
 
-`lake build` succeeds; `lake env lean smoke-test.lean` passes. Core path has 0 `sorry`. Finite bases live in `PGS/FiniteBases.lean`. Peer accept: `peer/M5_DOD_ACCEPT.md`. Mathlib `v4.30.0` pin.
-
-This directory contains the machine-checked Lean 4 formalization of the core Prime Gap Structure (PGS) theorems from `PROOF.md`.
-
-**Audit-only scope.** This directory is a PGS-first machine-checked mirror of statements already proved in `PROOF.md`. It is not a self-contained replacement for the prose proofs. Finite premises `gwr_finite_base_v1`, `bounded_compression_base_v1`, and `residual_k128_v1` enter as named hypothesis bundles with pinned certificate paths and hashes. Lean does not rerun those exhaustions. The only core-path axiom is `tau_prime_square_eq_three` (CL-003). Core `sorry` count is zero. Inventory: [SORRY_AXIOM_INVENTORY.md](SORRY_AXIOM_INVENTORY.md). Public claim status: [docs/STATUS_TIERS.md](../docs/STATUS_TIERS.md). Binding frame: [LEAN_PGS_VERIFICATION_CONTRACT.md](LEAN_PGS_VERIFICATION_CONTRACT.md).
+The interval argument now proves the earlier comparison in prose.
+`leftmost_min_tau_maximizer` still takes `EarlierSideClosed`. Universal
+bounded compression and Prime-Square Proximity remain open. The Lean
+implications take explicit hypotheses, including `AnalyticUBCClosure`
+and `SquareBranchCapacityContra`. See [the assumption map](../docs/proof-enhancements/lean-readiness.md).
 
 ## Guiding Principle (Non-Negotiable)
 
@@ -14,7 +16,7 @@ This is a **downstream verification and audit layer only**.
 
 - It translates proved statements from `PROOF.md` into dependent type theory for mechanical checking.
 - It **never** generates PGS outputs, selects primes, or participates in the active generator.
-- All work follows PGS-first reasoning and strict state separation per `docs/AGENTS.md` and the continuity contract.
+- All work follows PGS-first reasoning and strict state separation per `../AGENTS.md` and the continuity contract.
 
 ## Current Structure (Verified Working)
 
@@ -23,7 +25,7 @@ This is a **downstream verification and audit layer only**.
 - `PGS/ChamberReset.lean`. Rule X replay types; **L4 audit demotion proved**
 - `PGS/NextPrime.lean`: weak L_FCL exports; **L5 closed** (weak_lfcl_ruleX_forces_next_prime proved as Lean mirror under hypotheses)
 - `PGS/GWR.lean`. **M3 closed** — Ordered Comparison + Interior Maximizer (`leftmost_min_tau_maximizer`); earlier side named hyp / prime-square case discharged
-- `PGS/BoundedCompression.lean`. **M4 closed** — non-vacuous `dynamicCutoff`; UBC + Prime-Square Proximity under named finite-base / capacity premises (empty shell removed)
+- `PGS/BoundedCompression.lean` gives M4 implications under analytic, capacity and finite hypotheses.
 - `PGS/FiniteBases.lean`. **M5 closed** — certificate-aligned finite-base hypothesis bundles (`FiniteBaseBundle`)
 - `smoke-test.lean`. Automated verification that the library loads and basic defs work
 - `peer/M5_DOD_ACCEPT.md`. Program D1–D7 peer accept

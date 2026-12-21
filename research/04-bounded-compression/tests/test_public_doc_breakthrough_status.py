@@ -1,4 +1,4 @@
-"""Public documentation must reflect proved universal bounded compression."""
+"""Regression checks for the proved score rule and open placement bounds."""
 
 from pathlib import Path
 
@@ -9,13 +9,6 @@ TIER1 = [
     REPO_ROOT / "PROOF.md",
     REPO_ROOT / "docs" / "RESULTS.md",
     REPO_ROOT / "docs" / "current_headline_results.md",
-]
-
-STALE_PHRASES = [
-    "bounded compression rule is empirical",
-    "not an unconditional theorem",
-    "all-scale dynamic cutoff theorem remains unresolved",
-    "square branch remains unresolved",
 ]
 
 SCOPED_PUBLIC_DOCS = [
@@ -35,84 +28,59 @@ SCOPED_PUBLIC_DOCS = [
     REPO_ROOT / "research" / "00-index" / "continuity" / "START_HERE.md",
 ]
 
-REQUIRED_IN_PROOF = [
-    "Prime-Square Proximity",
-    "Universal bounded compression",
-    "2026-07-05",
-]
-
-REQUIRED_IN_README = [
-    "Bounded Compression at the Cramér Scale",
-    "Prime-Square Proximity Theorem",
-    "2026-07-05",
-]
+def normalized(path):
+    return " ".join(path.read_text(encoding="utf-8").lower().split())
 
 
-def test_tier1_files_exist():
-    for path in TIER1:
-        assert path.is_file(), f"missing public doc: {path}"
-
-
-def test_proof_headline_lists_bounded_compression():
-    text = (REPO_ROOT / "PROOF.md").read_text(encoding="utf-8")
-    headline = text.split("## Downstream Riemann-Hypothesis Reading", 1)[0]
-    assert "Universal bounded compression" in headline
-    for phrase in REQUIRED_IN_PROOF:
-        assert phrase in text, f"PROOF.md missing: {phrase}"
-
-
-def test_proof_downstream_rh_mentions_bounded_compression():
-    text = (REPO_ROOT / "PROOF.md").read_text(encoding="utf-8")
-    rh_section = text.split("## Downstream Riemann-Hypothesis Reading", 1)[1]
-    rh_section = rh_section.split("## What This Proof Establishes", 1)[0]
-    assert "universal bounded compression" in rh_section.lower()
-    assert "Prime-Square Proximity" in rh_section
-
-
-def test_proof_document_status_lists_all_pillars():
-    text = (REPO_ROOT / "PROOF.md").read_text(encoding="utf-8")
-    doc_status = text.split("## Document Status", 1)[1]
-    normalized = " ".join(doc_status.split())
-    assert "next-prime theorem" in normalized
-    assert "maximizer theorem" in normalized
-    assert "universal bounded compression" in normalized.lower()
-    assert "Prime-Square Proximity" in normalized
-
-
-def test_proof_audit_tables_intro_no_remaining_obligation():
-    text = (REPO_ROOT / "PROOF.md").read_text(encoding="utf-8")
-    audit = text.split("## Audit Tables", 1)[1].split("## Theorem Stack Summary", 1)[0]
-    normalized = " ".join(audit.split())
-    assert "remaining theorem obligation" not in normalized
-    assert "Prime-Square Proximity Theorem closes the square branch" in normalized
-
-
-def test_readme_announces_breakthrough():
-    text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    for phrase in REQUIRED_IN_README:
-        assert phrase in text, f"README.md missing: {phrase}"
-
-
-def test_results_states_proved_not_empirical():
-    text = (REPO_ROOT / "docs" / "RESULTS.md").read_text(encoding="utf-8")
-    assert "## Bounded Compression (Proved)" in text
-    assert "2026-07-05" in text
-    assert "bounded compression rule is empirical" not in text
-
-
-def test_start_here_bounded_compression_frame_proved():
-    text = (REPO_ROOT / "research" / "00-index" / "continuity" / "START_HERE.md").read_text(
-        encoding="utf-8"
-    )
-    section = text.split("## Current Bounded Compression Branch State", 1)[1]
-    section = section.split("## Current State-Budget", 1)[0]
-    assert "unresolved theorem target" not in section.lower()
-    assert "Universal bounded compression is proved" in section or "is PROVED" in section
-
-
-def test_no_stale_language_in_scoped_public_docs():
+def test_status_in_public_documents():
     for path in SCOPED_PUBLIC_DOCS:
-        assert path.is_file(), f"missing scoped doc: {path}"
-        text = path.read_text(encoding="utf-8")
-        for phrase in STALE_PHRASES:
-            assert phrase not in text, f"{path.relative_to(REPO_ROOT)} still contains: {phrase!r}"
+        text = normalized(path).replace("**", "")
+        assert "bounded compression" in text and "prime-square proximity" in text, path
+        assert "remain open" in text, path
+        for phrase in (
+            "universal bounded compression is proved",
+            "universal bounded compression holds",
+            "square branch is proved",
+            "prime-square proximity theorem closes",
+            "the bounded walker is backed by a proved theorem",
+        ):
+            assert phrase not in text, (path, phrase)
+
+
+def test_public_summaries_distinguish_fixed_and_growing_cutoffs():
+    for path in TIER1:
+        text = normalized(path)
+        assert "134" in text and "128" in text, path
+        assert "finite" in text and "c(q)" in text, path
+        assert "maximizer" in text, path
+
+
+def test_proof_dependencies():
+    proof = normalized(REPO_ROOT / "PROOF.md")
+    headline, rest = proof.split("## downstream riemann-hypothesis reading", 1)
+    assert "no finite base" in headline
+    assert "universal bounded compression and prime-square proximity remain open" in headline
+    assert "raw gap" in rest.split("## what this proof establishes", 1)[0]
+    earlier = proof.split("## earlier integers", 1)[1].split("## supplementary comparisons", 1)[0]
+    for phrase in ("short divisor-average lemma", "strict convexity", "1-b(k,w)", "w < 2k"):
+        assert phrase in earlier
+    for phrase in ("595,339", "53,258", "542,081", "1,099", "134", "1589", "83^2 - 2"):
+        assert phrase in proof
+    status = proof.split("## document status", 1)[1]
+    assert "maximizer theorem" in status and "next-prime theorem" in status
+    assert "withdrawn" in status and "prime-square proximity" in status
+
+
+def test_conditional_lean_mirror_is_labeled():
+    notes = normalized(REPO_ROOT / "docs/proof-enhancements/lean-readiness.md")
+    for hypothesis in ("EarlierSideClosed", "SquareBranchCapacityContra",
+                       "AnalyticUBCClosure", "ResidualK128Holds"):
+        assert hypothesis.lower() in notes
+
+
+def test_website_separates_statuses():
+    for name in ("index.html", "about.html", "laws.html", "glossary.html"):
+        page = normalized(REPO_ROOT / "website" / name)
+        assert "bounded compression" in page and "open" in page, name
+        assert "three universal pillars" not in page, name
+        assert "proved bound on selected-witness offset" not in page, name

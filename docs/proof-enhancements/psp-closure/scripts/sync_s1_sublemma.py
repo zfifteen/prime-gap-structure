@@ -1,59 +1,45 @@
 #!/usr/bin/env python3
-"""
-Sync canonical s1-sublemma-4c2.md into PROOF.md and psp-closure/README.md
-between fixed markers. Gate runs this and FAILs on drift.
-"""
-import os
-import sys
-import re
+"""Synchronize both audit excerpts. Exit 2 after edits, 0 if current."""
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
-CANON = os.path.join(REPO, 'docs/proof-enhancements/psp-closure/s1-sublemma-4c2.md')
-PROOF = os.path.join(REPO, 'PROOF.md')
-README = os.path.join(REPO, 'docs/proof-enhancements/psp-closure/README.md')
+HERE = Path(__file__).resolve().parent
+PROOF = HERE.parents[3] / "PROOF.md"
+README = HERE.parent / "README.md"
+CANON = HERE.parent / "s1-sublemma-4c2.md"
+BEGIN = "<!-- BEGIN S1-SUBLEMMA-4C2 -->"
+END = "<!-- END S1-SUBLEMMA-4C2 -->"
 
-BEGIN = '<!-- BEGIN S1-SUBLEMMA-4C2 -->'
-END = '<!-- END S1-SUBLEMMA-4C2 -->'
 
 def load_canon():
-    here = os.path.dirname(os.path.abspath(__file__))
-    candidates = [
-        os.path.join(here, "..", "s1-sublemma-4c2.md"),
-        os.path.join(os.path.abspath(os.path.join(here, "..", "..", "..", "..")), "docs/proof-enhancements/psp-closure/s1-sublemma-4c2.md"),
-    ]
-    for c in candidates:
-        if os.path.exists(c):
-            with open(c) as f: return f.read().strip()
-    raise FileNotFoundError("canonical not found at " + str(candidates))
+    header, separator, content = CANON.read_text(encoding="utf-8").partition("\n\n")
+    if not header.startswith("Proof status:") or not separator or not content.startswith("### "):
+        raise ValueError("Expected a status line and a level-three Markdown heading")
+    return content.strip()
 
-def sync_file(path, content):
-    with open(path) as f:
-        txt = f.read()
-    pat = re.compile(re.escape(BEGIN) + r'.*?' + re.escape(END), re.S)
-    if not pat.search(txt):
-        print(f"FAIL: no markers in {path}")
-        sys.exit(1)
-    new = pat.sub(BEGIN + '\n' + content + '\n' + END, txt)
-    if new == txt:
-        print(f"OK: {path} in sync")
-        return False
-    with open(path, 'w') as f:
-        f.write(new)
-    print(f"UPDATED: {path}")
-    return True
 
-def main():
-    canon = load_canon()
-    changed = False
-    changed |= sync_file(PROOF, canon)
-    changed |= sync_file(README, canon)
-    if changed:
-        print("Changes applied; re-run to verify.")
-        # For gate, we can exit non-zero if we want strict, but here we updated.
-    else:
-        print("All in sync.")
-    sys.exit(0 if not changed else 2)  # 2 to signal updated if gate wants
+def render(text, content):
+    if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(END) < text.index(BEGIN):
+        raise ValueError("Expected exactly one ordered pair of audit markers")
+    return text.split(BEGIN)[0] + BEGIN + "\n" + content + "\n" + END + text.split(END)[1]
+
+
+def changes():
+    """Validate both files before writing either. The verification gate only reads."""
+    content = load_canon()
+    pending = {}
+    for path in (PROOF, README):
+        current = path.read_text(encoding="utf-8")
+        updated = render(current, content)
+        if updated != current:
+            pending[path] = updated
+    return pending
+
 
 if __name__ == "__main__":
-    main()
+    edits = changes()
+    for path, text in edits.items():
+        path.write_text(text, encoding="utf-8")
+        print(f"Updated {path}")
+    if edits:
+        raise SystemExit(2)
+    print("Both square-audit excerpts are in sync.")

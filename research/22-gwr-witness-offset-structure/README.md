@@ -22,7 +22,7 @@ This yields 78 493 gaps.
 - 99 percent of offsets are at most 10.
 - 99.98 percent of offsets are at most 20.
 - Maximum observed offset equals 48.
-- The proved bound max(64, 0.5 (ln q)^2) remains far above all measured points.
+- The proposed cutoff `max(64, ceil(log(q)^2 / 2))` exceeds all points in this sample.
 
 Full numeric summary (from exact GWR selection on the surface):
 
@@ -52,9 +52,8 @@ Full numeric summary (from exact GWR selection on the surface):
 
 ## Relation to Existing Work
 
-This observation sits downstream of the proved universal bounded compression theorem in research/04-bounded-compression and the GWR maximizer theorem.
-
-The plots confirm the theorem holds with large practical margin on the tested range.
+These data use the proved Gap Winner Rule. Universal bounded compression
+and Prime-Square Proximity remain open. See the [current status](../04-bounded-compression/README.md).
 The structure itself supplies new heuristic levers for search and generation.
 
 ## Next Steps

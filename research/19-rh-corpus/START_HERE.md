@@ -29,9 +29,9 @@ the **catalog** of the open downstream RH sentence. That sentence remains
 
 ## Three sentences of program position
 
-1. **Proved:** Given prime `p`, divisor-count traversal finds the next prime;
-   gap interiors have GWR structure; bounded compression holds at Cramér scale
-   (including derived factor ½). See [PROOF.md](../../PROOF.md).
+1. **Proved.** Divisor-count traversal finds the next prime and the Gap
+   Winner Rule identifies the interior maximizer. The [two witness
+   position bounds](../../PROOF.md#witness-placement) remain open.
 
 2. **Exact:** The same divisor field compresses to `ζ(s)²` and
    `R(s) = -ζ'(s)/ζ(s)`. See

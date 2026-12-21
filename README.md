@@ -1,7 +1,7 @@
 # Prime Gap Structure
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--08--13-brightgreen)
+![Last Updated](https://img.shields.io/badge/Last%20Updated-2026--12--19-brightgreen)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Lean 4](https://img.shields.io/badge/Lean%204-audit%20mirror%20M0--M5-success)
 ![Lean](https://img.shields.io/badge/lean--toolchain-v4.30.0-purple)
@@ -9,17 +9,21 @@
 ![Prime Gap Structure hero](visualizations/conceptual/prime-gap-structure-hero.jpg)
 
 **Abstract**  
-Prime Gap Structure studies the ordered divisor-count field inside prime gaps and builds an experimental engine that tries to use that field to walk to the next prime. Local theorems prove how the interior minimum (the Gap Winner) is selected and how the next prime is the first later return of divisor count 2. The same core stack has a completed Lean 4 audit mirror (program Definition of Done M0-M5). That mirror checks logical structure. It does not select primes and it does not rewrite theorem status in `PROOF.md`.
+Prime Gap Structure studies the order of divisor counts between consecutive primes. The Gap Winner Rule identifies the unique score maximizer on every nonempty interval of consecutive composites. The proof works at every scale without a finite base.
+
+The single live proof reference is [PROOF.md](PROOF.md). It separates the direct deterministic next-prime theorem and the maximizer theorem from two open questions about the winner's position.
 
 A 30-second status map lives in [`docs/STATUS_TIERS.md`](docs/STATUS_TIERS.md).
 
 | Tier | Meaning | In this repository |
 | --- | --- | --- |
-| **Proved** | Local integer theorems under `PROOF.md` | Next-prime rule, GWR, modular zero lemma, universal bounded compression, Prime-Square Proximity Theorem |
+| **Proved** | Arithmetic theorems | Next-prime rule, interval Gap Winner Rule, modular zero lemma |
+| **Open** | Bounds on the winner's position | Universal bounded compression and Prime-Square Proximity |
+| **False** | Universal fixed window | The first four-divisor integer can occur at position 134 in a gap containing no square |
 | **Measured** | Finite executed surfaces, including `10^18` | No-Later-Simpler-Composite zero violations, generator decade ladder, RSA endpoint-class ledger |
 | **Experimental** | Hypothesis / probe / reading path | RSA v2/v3 reciprocal closure, Mersenne exponent wall, DNI-to-zeta and `docs/rh/` |
 
-These rows keep ambition. They add precision. They do not demote proved theorems.
+Read the [earlier comparison](PROOF.md#earlier-integers) and the [counterexample](PROOF.md#a-counterexample-to-the-fixed-window). To verify all 175 interior integers with standard Python, run `python3 docs/proof-enhancements/scripts/verify_k128.py`.
 
 ---
 
@@ -126,8 +130,8 @@ These one-line definitions capture the central objects used throughout the repos
 - **Gap Winner Rule (GWR)**: The leftmost composite inside a nonempty prime gap that carries the minimal divisor count is always the raw-Z maximizer and serves as the selected interior witness for the gap's termination.
 - **Divisor Normalization Identity (DNI)**: The coordinate `E(n) = (d(n)/2 − 1) ln n` places every prime greater than 1 exactly at zero excess. Composites sit strictly above this floor. The dual coordinate is `Z(n) = e^{-E(n)}`, with primes at `Z = 1.0`.
 - **Selected interior witness / leftmost min-d(n) carrier**: The first number inside the gap that achieves the lowest divisor count. This is the GWR-selected composite.
-- **Bounded compression**: For every consecutive prime gap with nonempty interior, the GWR-selected witness appears within `max(64, ceil(0.5 * log(q)^2))` of the left endpoint. This bound is proved at Cramér scale from divisor-count structure.
-- **Prime-Square Proximity Theorem** (proved 2026-07-05): When the selected witness is a prime square `r²`, the distance `r² − p` cannot exceed the bounded-compression cutoff without forcing a modulus-link collision.
+- **Bounded compression** asks whether the winner always satisfies `w - p <= C(q)` for `C(x) = max(64, ceil(log(x)^2 / 2))`.
+- **Prime-Square Proximity** asks for the stronger `r^2 - p <= C(r^2)` when the winner is a prime square `r^2`. Both position bounds remain open.
 - **Modular zero lemma on $M_{v1}$**: On the fixed remainder vector modulo $(2,3,5,7,30,210,2310)$, four or more zeros occur if and only if $30 \mid w$. Modular fact only; not a gap-size lock.
 - **No-Later-Simpler-Composite**: Immediate corollary of leftmost min-`d(n)` selection. The committed `10^18` stress surface records zero violations. That sweep is measured, not a separate infinite proof.
 
@@ -141,21 +145,17 @@ The one-page map is [`docs/STATUS_TIERS.md`](docs/STATUS_TIERS.md).
 
 ### 2.1 What Is Proved
 
-> **Proved status (as of July 2026, unchanged by this reframe)**  
-> The following local theorems are formally proved in `PROOF.md`. They stand independently of any conjectures about the Riemann Hypothesis or global prime distribution. They are not bounded by the 10^18 measured sweep.
-
-- **Next-prime rule**: Given a prime *p*, the next prime *q* is the first integer after *p* whose divisor count returns to exactly 2. See `PROOF.md` Headline 1.
-- **Gap Winner Rule (GWR)**: The leftmost min-*d(n)* composite inside the gap is the raw-Z maximizer and the structurally selected interior witness. See `PROOF.md` Headline 2. The No-Later-Simpler-Composite condition (no later interior integer has strictly smaller `tau`) is an immediate corollary of this leftmost selection.
-- **Modular zero lemma on $M_{v1}$**: Four or more remainder zeros on the fixed primorial vector if and only if $30 \mid w$ (proved; modular only). See `PROOF.md` Modular zero lemma.
+- **Next-prime rule.** Starting with a prime `p`, the first integer greater than `p` with exactly two positive divisors is the successor prime `q`.
+- **Gap Winner Rule.** On any nonempty finite interval of consecutive composites, the first integer `w` of minimum divisor count uniquely maximizes `F(n) = log Z_raw(n)`. For every earlier `k`, the [divisor-average argument](PROOF.md#earlier-integers) gives `2(F(w) - F(k)) > (1 - log 2) log(w/4)`. This proves `B(k,w) < 1` without a finite base.
+- **Modular zero lemma.** On [the fixed vector](PROOF.md#modular-zero-lemma-on-remainder-vector-m_v1), at least four remainders vanish exactly when 30 divides the witness.
 
 #### Bounded Compression at the Cramér Scale
 
-- **Universal bounded compression** at Cramér scale: The GWR-selected witness always appears within `max(64, ceil(0.5 * log(q)^2))` of *p*. This is a proved bound on the selected-witness offset `w - p`, not on raw gap size `q - p`. See `PROOF.md` Headline 3.
-- **Prime-Square Proximity Theorem** (proved 2026-07-05): When the witness is a prime square, its offset from *p* is bounded by the same compression limit. This closes the square branch of universal bounded compression.
+**Universal bounded compression and Prime-Square Proximity remain open.** The 2026-07-05 proof claim is withdrawn. The [square argument](PROOF.md#why-the-square-counting-argument-remains-open) allows repeated small factors and uses an inequality in the wrong direction. Neither bound would control the length of the gap after the winner.
 
-These statements are proved from the arithmetic of divisor counts and the ordering inside gaps, together with the named finite premises and classical imports recorded in `PROOF.md`. They do not rely on probabilistic models or unproved global assumptions.
+The [finite checks](PROOF.md#finite-bounded-compression-condition) cover 595,339 nonempty gaps below `q = 8,886,111` and three separate residual ranges. The constant `K=128` works in those residual checks. A [certified gap](PROOF.md#a-counterexample-to-the-fixed-window) has first four-divisor position 134 and `C(q) = 1589`. It disproves the fixed extension while satisfying the growing bound.
 
-See `PROOF.md` for the complete formal stack and supporting lemmas. For the independent Lean 4 audit mirror of that stack (program DoD M0-M5), see [§5](#5-machine-checked-verification-lean-4) and open `docs/lean-pgs-verification/index.html`.
+See the [proof dependencies](docs/proof-enhancements/proof-spine.md) and [Lean assumptions](docs/proof-enhancements/lean-readiness.md).
 
 ### 2.2 What Is Measured
 
@@ -190,7 +190,7 @@ After installation you can import the core modules and begin exploring the order
 
 The repository develops the above results in greater depth.
 
-- `PROOF.md`: The formal proofs of the next-prime rule, GWR, bounded compression, Prime-Square Proximity Theorem, and supporting lemmas.
+- [PROOF.md](PROOF.md) gives the arithmetic proofs, finite checks, counterexample and open questions.
 - `docs/core/LEFTMOST_MINIMUM_DIVISOR_RULE.md`: Detailed exploration of the rule that identifies the special composite inside each gap.
 - `docs/core/DIVISOR_NORMALIZATION_IDENTITY.md`: Full treatment of the zero-excess normalization `E(n)` and its dual `Z(n)`.
 - `docs/core/PRIME_GAP_GENERATIVE_MODEL.md` and `docs/core/RECURSIVE_PRIME_WALK.md`: The broader generative model and recursive behavior.
@@ -202,9 +202,7 @@ Visualizations of the core objects live in `visualizations/`. Prefer the catalog
 
 ## 5. Machine-Checked Verification (Lean 4)
 
-**Status: Lean audit-program DoD met (M0-M5, 2026-07-23).** Lean checks logical structure. Finite premises `gwr_finite_base_v1`, `bounded_compression_base_v1`, and `residual_k128_v1` enter as named hypothesis bundles with pinned certificate paths and hashes. Lean does not rerun those exhaustions. The only core-path axiom is `tau_prime_square_eq_three` (CL-003). Core `sorry` count is zero. See [`lean-4/SORRY_AXIOM_INVENTORY.md`](lean-4/SORRY_AXIOM_INVENTORY.md).
-
-In addition to the prose proofs in `PROOF.md` and large-scale computational surfaces, the repository ships a finished **Lean 4 machine-checked mirror** of the core theorem stack. That layer is a **downstream audit only**: it mechanically checks statements already established in `PROOF.md`. It does not generate primes, feed the generator, or rewrite theorem status.
+The July 2026 Lean audit checks implications under named hypotheses. The new analytic earlier comparison still needs formalization. The placement hypotheses also remain unproved. The audit milestones and certificate inventory describe the scope of the original build.
 
 | What you get | Where |
 | --- | --- |
@@ -220,11 +218,11 @@ In addition to the prose proofs in `PROOF.md` and large-scale computational surf
 | --- | --- | --- |
 | tau / prime characterization (`τ = 2`) | `PGS/Basic.lean` | M1 |
 | Deterministic next-prime / weak L_FCL packaging | `PGS/ChamberReset.lean`, `PGS/NextPrime.lean` | M2 |
-| Ordered Comparison + Interior Maximizer (GWR) | `PGS/GWR.lean` | M3 |
-| Universal bounded compression + Prime-Square Proximity (non-vacuous cutoff `C(n)`) | `PGS/BoundedCompression.lean` | M4 |
+| Ordered comparison and maximizer assuming `EarlierSideClosed` | `PGS/GWR.lean` | M3 |
+| Conditional square and general position bounds | `PGS/BoundedCompression.lean` | M4 |
 | Certified finite bases as named hypothesis bundles | `PGS/FiniteBases.lean` | M5 |
 
-Finite premises (`gwr_finite_base_v1`, `bounded_compression_base_v1`, `residual_k128_v1`) enter Lean as **named packages** with pinned certificate paths and hashes. Lean does not re-run those exhaustions. The only core-path `axiom` is the labeled audit premise `tau_prime_square_eq_three` (CL-003). Core `sorry` count: **zero**.
+Lean packages the historical finite data as hypotheses. It does not replay the enumerations. See [the formalization notes](docs/proof-enhancements/lean-readiness.md) for the precise assumptions.
 
 ### Verify the Lean library locally
 

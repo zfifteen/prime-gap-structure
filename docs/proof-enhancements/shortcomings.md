@@ -1,5 +1,9 @@
 # PROOF.md: Formalization and Presentation Notes
 
+Proof status: archived
+
+For the current assessment see the [proof dependencies](proof-spine.md).
+
 **Audit date:** 2026-07-07  
 **Scope:** Items for Lean mirroring and presentation polish. The mathematical proofs of the universal theorems are complete and exhaustive.  
 **Status key:** Items for Lean formalization or documentation refinement.

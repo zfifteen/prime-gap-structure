@@ -6,7 +6,7 @@ This page is the master navigation hub for the `docs/` folder.
 - [docs/STATUS_TIERS.md](STATUS_TIERS.md): Proved / Measured / Experimental. Read this before treating any public sentence as a theorem, a 10^18 measurement, or an experimental probe.
 
 ## Start Here for Core Theorems
-- [PROOF.md](../PROOF.md): The formal proofs of the direct next-prime rule, Gap Winner Rule (GWR), universal bounded compression, Prime-Square Proximity Theorem, and supporting modular lemmas.
+- [PROOF.md](../PROOF.md) proves the successor rule, Gap Winner Rule and modular zero lemma. It records the counterexample to the universal fixed window and the open position bounds.
 - [docs/core/](core/): Foundational explanations:
   - `LEFTMOST_MINIMUM_DIVISOR_RULE.md`
   - `DIVISOR_NORMALIZATION_IDENTITY.md`

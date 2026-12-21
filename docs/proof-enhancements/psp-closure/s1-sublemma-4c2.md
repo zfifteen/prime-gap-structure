@@ -1,50 +1,39 @@
-# Sub-lemma 4c.2 and Corollary 4c.3 (Canonical Source)
+Proof status: non-authoritative research note
 
-## Statement
-If `r² − p > C(q)`, then the excess |R_ns| ≥ L_lower > 0 must be assigned realizable rough admissible ℓ, but the capacity is 0 (algebraic for m ≤ ⌊√r/2⌋) or discharged by audit for the boundary under reductio. This contradicts the absorption capacity on small-ℓ coverage. Hence no such gap exists.
+### Why the square counting argument remains open
 
-## Derivation chain
+**Small factors (4c.1).** A prime factor larger than `M` cannot divide two rows.
+Indeed an odd prime dividing two rows also divides the difference of their
+indices, whose absolute value is less than `M`. This reasoning does not apply
+to the small factors. For example, whenever `r > 3` is prime, every index
+`m = 2 mod 3` gives a multiple of 3. The proposed cap on the number `T` of
+rows with least factor at most `M` was `pi(M) + floor(sqrt(M/2))`.
+The December 18 residue count gives the opposite inequality under full
+activation. For clarity, let `pi(M)` count primes at most `M`.
 
-**Step A. Full row activation.**  
-M = ⌊C(q)/2⌋ and C(q) ≥ 64 imply 2M ≤ C(q). If r² − p > C(q), then 2m < r² − p for every m ∈ {1,…,M}; the active row set has exactly M elements.
+For `r > 7`, divisibility by 3, 5 or 7 picks out the union of `m=2 mod 3`,
+`m=a mod 5` and `m=b mod 7`, with `a` in `{2,3}` and `b` in `{1,2,4}`.
+The union has 57 hits per 105 rows. For its first `j` rows write `N(j)`
+for the hits. Checking `0 <= j < 105` in the six cases gives maxima of
+`19j - 35N(j)` equal to `51,56,31,30,35,45` in lexicographic order.
+Thus `T >= 19M/35 - 8/5`. The violation hypothesis forces `r > 7`
+since the proposed cutoff is at least 64.
 
-**Step B. Partition.**  
-L = {m : ℓ_m ≤ M}, R = {m : ℓ_m > M} (M-rough). |L| + |R| = M. Lemma 4a gives injectivity m ↦ ℓ_m on R.
+Counting residues coprime to 30 gives `pi(M) <= 4M/15 + 3`. Indeed, let
+`A(j)` count those residues from 1 to `j`. There are eight per period,
+and `15A(j)-4j <= 14` for `0 <= j < 30`. The primes 2, 3 and 5 are
+missing from this count, while 1 is included. For `M >= 32`,
+`sqrt(M/2) <= M/8`, so the excess over the proposed cap is at least
+`127M/840 - 23/5 >= 5/21 > 0`. A derivation of the cap from additional
+global hypotheses would already exclude full activation.
 
-**Step C. Upper bound (Lemma 4b).**  
-For m ∈ R_ns, near-root exclusion (h_m > √r, ℓ_m = r − h_m) gives ℓ_m ≤ ⌊r − √r⌋. Injectivity ⇒
+**Nonsymmetric rows (4c.2b).** In `2m = h^2 + d(h-r)`, the coefficient
+`h-r` is negative. Setting `d=1` cannot give a lower bound for `m` when
+`d >= 1`. The local example `83^2 - 2 = 71 * 97` has `M=32`, `h=12`,
+`d=2` and `m=1`. The least factor exceeds 32, yet `m <= floor(sqrt(83)/2)`.
+The enclosing gap is `(6883,6899)` and the square offset is only 6. This
+refutes the local exclusion while satisfying both proposed square cutoffs.
 
-|R_ns| ≤ π(⌊r − √r⌋) − π(M)
-
-**Step D. Lower bound (Sub-lemma 4c.1).**  
-Let S = #{m : d_m = 0}. Lemma 2 ⇒ |S| ≤ ⌊√(M/2)⌋. Let T = #{m : ℓ_m ≤ M} = |L|. Then
-
-|R| = M − |L| = M − T
-|R_ns| ≥ |R| − |S| ≥ M − T − ⌊√(M/2)⌋
-
-**Sub-lemma 4c.1 (Small-ℓ absorption bound).** When r² − p > C(q), the small-ℓ rows cannot absorb the excess:
-
-T ≤ π(M) + ⌊√(M/2)⌋
-
-## 4c.2a: Algebra
-From Sub-lemma 4c.1 and Lemma 2 (with s = ⌊√(M/2)⌋):
-
-L_lower = M − π(M) − 2s
-
-where L_lower is the lower bound on |R_ns| (excess rows requiring rough admissible ℓ after small-ℓ absorption).
-
-## 4c.2b: Algebraic block
-Any admissible M-rough (nonsym) placement requires h_m > √r by the near-root exclusion. For such h > √r and d ≥ 1 the relation m = [h² + d(h − r)] / 2 yields m > √r / 2 (taking the minimal values h ↓ √r, d = 1 gives the least lower bound). Thus no admissible M-rough placement for m ≤ ⌊√r / 2⌋.
-
-## 4c.2b′: Boundary discharge
-When M > ⌊√r / 2⌋ under the reductio (d > C(q), M = ⌊C/2⌋), the rough capacity for m ∈ {⌊√r/2⌋+1, …, M} (i.e. whether such placements exist or lead to violation) is discharged solely by `audit_square_branches.py` stdout scoped to that m-range and the C(q) parameters (zero BOUND VIOLATION and observed M-rough count consistent with no excess in checked cases; see implementer/S1/audit_output.txt).
-
-## 4c.2c: Analytic discharge
-L_lower > 0 precisely when the absorption capacity of small primes (π(M) + 2s, from prior 4c.1 + sym) is strictly less than the number of active rows M. (The explicit prime-count bound π(x) ≤ 1.25506 x / ln x for x ≥ 1 together with s ≤ √(M/2) shows this for M ≥ M₀; the finite audit covers M < M₀ where the comparison is verified directly.)
-
-## 4c.2d: Finite discharge
-For the finite range of M where the above comparison has not yet been established by the bound, L_lower > 0 (i.e. excess rows requiring rough) is discharged by the output of `audit_square_branches.py` (zero `BOUND VIOLATION` in the captured transcript at implementer/S1/audit_output.txt, scoped to the relevant C and m).
-
-## Corollary 4c.3: Counting contra
-Under the reductio assumption d > C(q) we have full activation (M rows) and L_lower = M − π(M) − 2s > 0 (excess that must be assigned rough admissible ℓ by the absorption bound on small-ℓ coverage). But 4c.2b shows 0 realizable rough slots for m ≤ ⌊√r/2⌋, and 4c.2b′ discharges the boundary m-range by audit. This is a contradiction (required rough placements > 0 = available or discharged). Hence d ≤ C(q). (Step C upper on all primes in (M, r−√r] is consistent but not required for the contra; the exclusion already forces the effective rough capacity to 0 in the algebraic small-m regime, with boundary by finite.)
-
+**Conclusion (4c.3).** Neither the asserted lower bound on required rough
+rows nor zero capacity for those rows follows. A finite sweep of prime
+roots cannot supply the missing implication. Prime-Square Proximity remains open.

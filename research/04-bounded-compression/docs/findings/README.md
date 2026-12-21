@@ -1,15 +1,8 @@
 # Bounded Compression Findings
 
-Universal bounded compression is **proved** in
-[PROOF.md](../../../../PROOF.md) (2026-07-05). The dynamic cutoff
-
-```text
-C(q) = max(64, ceil(0.5 * log(q)^2))
-```
-
-is the proved witness-distance bound for GWR/DNI selected witnesses at Cramér
-scale. The tables below are **audit corroboration** on finite tested regimes,
-not proof boundaries.
+Universal bounded compression and Prime-Square Proximity remain open.
+These finite scans test `w - p <= max(64, ceil(log(q)^2/2))`.
+See [the status by case](../../../../PROOF.md#witness-placement).
 
 ## Falsification Surfaces
 
@@ -34,7 +27,7 @@ cutoff = 78
 utilization = 0.6153846153846154
 ```
 
-These surfaces corroborate the proved dynamic cutoff law on tested regimes.
+These finite comparisons found no violation of the conjectured dynamic cutoff.
 
 ## Square-Envelope Pressure Surface
 

@@ -1,5 +1,7 @@
 # Square-Tail Nonsymmetric Quotient Lemma
 
+Proof status: local theorem, not repo-wide authority
+
 ## Status
 
 Proved lemma. Not a complete square-tail proof.

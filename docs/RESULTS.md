@@ -30,15 +30,15 @@ short rule: `.grok/rules/pgs-10e18-evidence-surface.md`):
 
 ## Proved Theorem Foundation
 
-The formal proof reference is [PROOF.md](PROOF.md).
+The proof reference is [PROOF.md](../PROOF.md).
 
 It states and proves the direct deterministic next-prime theorem: given a known prime `p`, exact divisor counts determine the next prime `q`.
 
 It also proves the prime-gap maximizer theorem: inside any prime gap with a nonempty interior, the comparison function `F(n)` is maximized exactly at the leftmost interior integer with minimum divisor count. In zero-excess coordinates, `F(n)=-E(n)`, so the same theorem says that this integer is the leftmost minimum-excess interior integer.
 
-It proves universal bounded compression (2026-07-05): for every consecutive prime gap with nonempty interior, the GWR-selected witness `w` satisfies `w - p <= max(64, ceil(0.5 * log(q)^2))`. The Prime-Square Proximity Theorem closes the square branch at Cramér scale via near-root exclusion and modulus-link collision. This is a proved bound on the selected-witness offset; it does not by itself prove RH, PNT, or every classical formulation of Cramér's conjecture for raw gap size `q - p`.
-
-These are universal theorems. The finite verification surfaces are exhaustive for the stated ranges and complete the proofs. Audit tables record provenance.
+The [earlier comparison](../PROOF.md#earlier-integers) holds throughout every
+nonempty interval of consecutive composites and gives `B(k,w) < 1`.
+There is no finite premise in this proof.
 
 ## PGS-To-RH Reading Path
 
@@ -114,29 +114,25 @@ On the current verified surface, the transition rule is exact on `743,075 / 743,
 
 The No-Later-Simpler-Composite condition says that once the GWR-selected integer appears, no later interior composite with strictly smaller divisor count precedes the next prime. This is an exact corollary of the proved GWR theorem. The separate stress surface through `10^18` records zero observed violations.
 
-## Bounded Compression (Proved)
+## Bounded Compression (Open)
 
-Universal bounded compression is proved in [PROOF.md](PROOF.md) (2026-07-05). For every consecutive prime gap with nonempty interior, the GWR-selected witness `w` satisfies
+Universal bounded compression and Prime-Square Proximity remain open.
+For `C(x) = max(64, ceil(log(x)^2/2))` the targets are `w - p <= C(q)`
+and, for a winning prime square, `r^2 - p <= C(r^2)`. The latter implies
+the square case of the former. See [the three cases](../PROOF.md#witness-placement).
 
-```text
-w - p <= C(q) = max(64, ceil(0.5 * log(q)^2))
-```
-
-This bound sits at the Cramér scale, the same `(log q)^2` envelope as Cramér's conjecture. It is established deterministically from divisor-count invariants, not probabilistic models.
-
-Closure components:
-
-- **Finite base** (`q < e^16`): max selected-witness offset `60` (proved)
-- **Residual K=128 elimination**: odd-adjacent high-τ witness branches (proved under stated hypotheses)
-- **Prime-Square Proximity Theorem**: square branch `r^2 - p <= C(q)` (proved 2026-07-05)
-
-**Boundary.** This bounds the selected-witness offset `w - p`. It does not by itself prove RH, PNT, or every classical formulation of Cramér's conjecture for raw gap size `q - p`. A Lean 4 formalization is in progress as a machine-checked mirror.
+The [finite computations](../PROOF.md#finite-bounded-compression-condition)
+give maximum offset 60 over 595,339 nonempty gaps with `q < 8,886,111`.
+All 1,099 candidates in the three residual ranges are excluded. The
+universal `K=128` extension fails at [position 134](../PROOF.md#a-counterexample-to-the-fixed-window).
+In this example `C(q)=1589`.
 
 **Audit corroboration** (not proof boundaries): square-branch falsification sweeps remain clean through tested regimes. For example, prime roots `300M` to `400M` with `5,084,001` tested yielded no counterexample and a max utilization of `0.70`.
 
 The old fixed cutoff theorem `{2:44, 4:60, 6:60}` is false and invalidated. It fails at `q = 24,098,209`, where the square branch gives `E(q) = 72 > 60`.
 
-Under square exclusion, the GWR-selected integer is exactly the first interior integer with `d(n)=4`. This is exact on full scans through `2x10^7`.
+If a gap contains no prime square and has a four-divisor integer, its first
+such integer wins. If neither class occurs, the minimum is at least 5.
 
 ## Falsified interpretive claims (measured)
 
@@ -146,7 +142,8 @@ These rows record killed interpretive extensions of proved local structure. They
 | --- | --- | --- | --- |
 | 2026-07-24 | Residual-mean elevation after Gap Winner: mean `tau` on residual `(w, q)` strictly exceeds mean `tau` on pre-valve `(p, w)` for every both-sided nonempty gap (and residual/pre ratio increases with `tau(w)`) | **Falsified** (H1 and H2). About 60–64% of eligible gaps reverse on mid-scale surfaces. NLS undercuts remain 0. | `p ≤ 2e6`; package `experiments/gap-winner-one-way-complexity-valve-falsification-2026-07/` |
 
-Truncation of residual search for lower-complexity certificates continues to rest on GWR, No-Later-Simpler-Composite, and bounded compression alone. It does not require residual mean elevation.
+The minimum-divisor rule excludes any smaller count later in the gap.
+A fixed stopping position needs an independent bound or an exact fallback.
 
 ## Legacy Prefilter
 
@@ -168,34 +165,42 @@ RSA moduli do expose deterministic endpoint structure. The live RSA v2 law is
 reciprocal deadline-signature correction plus oriented endpoint-chain closure,
 a public PGS endpoint-class resolver.
 
-On the current committed RSA v2 ladder:
+On the current committed RSA ladder:
 
 - `rsa_v2_40bit_static_001`: public reciprocal deadline-signature correction
   resolves the endpoint class as `(1048559, 1048589)`.
-- `rsa_v2_50bit_static_001`: refined public closure rejects the historical
-  mutual-closure candidate and emits **no public endpoint class**. The row
-  remains **unresolved** before audit.
+- `rsa_v2_50bit_static_001`: V2 residual path remained unresolved under joint cell
+  `C1T2L1`. V3 carrier reciprocal closure (2026-08-07) finds the public pair
+  `(32047633, 32059651)` with `N//L == U` and `N//U == L`, remainder 6170868,
+  `delta_c = 30 ≤ boundD = 45`, deadline=tail signatures match, historical false
+  class blocked. Emitted under `resolved_by = carrier_reciprocal_closure` and
+  `closure_status = endpoint_class_by_reciprocal_deadline_signature_correction`.
+  Status: **measured-on-regime-only / hypothesis**. Not a theorem. Not a
+  factorisation claim. First-tail window fixed at `[-12, 6]`.
 - `rsa_v2_64bit_static_001`: public mutual certificate closure resolves the
   endpoint class as `(3221225473, 3221275501)`.
 
 **Residual code history (measured, not theorem):**
 
-| Layer | 50-bit residual code (same fixture, still unresolved) |
+| Layer | 50-bit residual / resolve path |
 | --- | --- |
 | RSA v2 refined runner pin | `unresolved_by_reciprocal_carrier_misalignment` |
 | rsa-v3 after dual-gap D | `unresolved_by_first_tail_misalignment` |
-| rsa-v3 live residual cell R | `unresolved_by_joint_cell_C1T2L1` (R = (1,2,1), pinch_S = 54) |
+| rsa-v3 joint residual cell R | `unresolved_by_joint_cell_C1T2L1` (R = (1,2,1), pinch_S = 54) |
+| rsa-v3 V3 carrier reciprocal (2026-08-07) | `resolved_by_carrier_reciprocal_closure` → endpoint class `[32047633, 32059651]` |
 
-The public story is unchanged: 40/64-bit resolve under public rules; 50-bit stays
-unresolved and never emits the historical false class `(32047651, 32059633)`.
-Residual-map status for dual-gap D and cell R remains **hypothesis**. Packages:
-`research/06-cryptology-rsa/experiments/live-solver/rsa-v3/output/discriminator_D/`,
-`.../output/residual_cell_C1T2L1/`.
+40/64-bit resolve under public rules. 50-bit now has a measured reciprocal
+candidate under the same closure_status used by the 40-bit golden. Historical
+false class `(32047651, 32059633)` stays anti-admitted. Residual-map status for
+dual-gap D and cell R remains **hypothesis**. Packages:
+`research/06-cryptology-rsa/experiments/live-solver/rsa-v3/residual_discriminator_v2/`,
+`.../output/DOCUMENTATION_LOCK_50BIT_V3.md`,
+`.../output/residual_discriminator_v3_resolve_report.html`.
 
 This is a measured RSA endpoint-structure result, not a universal RSA-scale
 theorem. Audit confirms the exact 40-bit and 64-bit factor pairs after public
-inference. The 50-bit row is unresolved before audit and emits no public
-endpoint class. Audit does not define the inference rule.
+inference. The 50-bit V3 path is a public reciprocal floor pair, not a claim of
+integer factorisation. Audit does not define the inference rule.
 
 Reference document:
 `research/06-cryptology-rsa/docs/endpoint_structure_law.md`.

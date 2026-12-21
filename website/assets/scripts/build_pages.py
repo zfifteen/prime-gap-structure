@@ -177,18 +177,18 @@ def build_home():
         <article class="card pillar">
           <span class="status status-proved">Proved</span>
           <h3>A distinguished composite</h3>
-          <p>Inside a nonempty gap, one interior integer is selected by a leftmost minimum-divisor rule.</p>
+          <p>The first interior integer with the fewest divisors uniquely maximizes the score.</p>
         </article>
         <article class="card pillar">
-          <span class="status status-proved">Proved</span>
+          <span class="status status-unresolved">Open</span>
           <h3>Bounded compression</h3>
-          <p>That selected witness cannot sit arbitrarily far from the left prime. The bound is on the witness offset.</p>
+          <p>How close must the winner be to the left prime? A proposed bound grows with the square of the logarithm.</p>
         </article>
       </div>
       {tile_grid("home", [
         ("03-pillar-nextprime.png","Fig. 00.02","Pillar I as a rising order-mark among quieter bars: the first pure two-divisor height after a known prime.","bars"),
         ("04-pillar-maximizer.png","Fig. 00.03","Pillar II as a highlighted interior landmark: the leftmost minimum-divisor composite in the chamber.","witness"),
-        ("05-pillar-compression.png","Fig. 00.04","Pillar III as a short gold measuring interval from the left wall: bounded witness offset, not raw gap mythology.","scan"),
+        ("05-pillar-compression.png","Fig. 00.04","The proposed window measures distance to the winner.","scan"),
       ])}
     </section>
 
@@ -245,7 +245,7 @@ def build_home():
       <div class="grid-3">
         <a class="card course-card" href="gaps.html"><div class="card-index">01</div><h3>What is a prime gap?</h3><p>The open stretch between consecutive primes.</p></a>
         <a class="card course-card" href="mechanism.html"><div class="card-index">02</div><h3>How PGS works</h3><p>Divisor counts and leftmost minimum selection.</p></a>
-        <a class="card course-card" href="laws.html"><div class="card-index">03</div><h3>What is proved</h3><p>Three universal pillars, stated carefully.</p></a>
+        <a class="card course-card" href="laws.html"><div class="card-index">03</div><h3>What is proved</h3><p>Two proved rules and an open position bound.</p></a>
         <a class="card course-card" href="generator.html"><div class="card-index">04</div><h3>The generator</h3><p>Known prime in, next prime out.</p></a>
         <a class="card course-card" href="cryptology.html"><div class="card-index">05</div><h3>Cryptology front</h3><p>Endpoint chains and residual honesty.</p></a>
         <a class="card course-card" href="evidence.html"><div class="card-index">06</div><h3>Evidence surfaces</h3><p>Measured regimes, exact and labeled.</p></a>
@@ -429,13 +429,13 @@ def build_laws():
     body = chapter_shell(
         "03 · Laws",
         "What is proved",
-        "Three universal pillars stand in the formal proof reference. This page states them in public language. None is a heuristic, a benchmark slogan, or a probability claim.",
+        "Divisor counts identify the next prime and the unique score maximizer. How early the maximizer must occur remains open.",
         f"""
-      {fig("laws","01-hero-pillars.png","Fig. 03.01","Three-law constellation: the exhibition’s formal core rendered as linked structural nodes.","chain", True)}
+      {fig("laws","01-hero-pillars.png","Fig. 03.01","Two theorems and a question about position.","chain", True)}
       {process_strip("laws", [
         ("02-pillar-I.png","Fig. 03.02","Pillar I plate: ordered walk to the next prime.","scan"),
         ("03-pillar-II.png","Fig. 03.03","Pillar II plate: interior maximizer landmark.","witness"),
-        ("04-pillar-III.png","Fig. 03.04","Pillar III plate: bounded compression interval.","scan"),
+        ("04-pillar-III.png","Fig. 03.04","Proposed interval for bounded compression.","scan"),
       ], 3)}
       <div class="prose">
         <p><span class="status status-proved">Proved · universal</span></p>
@@ -447,27 +447,27 @@ def build_laws():
       <div class="prose">
         <h2>Pillar II · The interior maximizer</h2>
         <hr class="gold-rule">
-        <p>Inside a nonempty gap, the leftmost minimum-divisor interior integer uniquely maximizes the comparison score.</p>
+        <p>On any nonempty finite interval of consecutive composites, the first integer with the fewest divisors uniquely maximizes the score. The <a href="https://github.com/zfifteen/prime-gap-structure/blob/main/PROOF.md#earlier-integers">proof</a> counts divisor pairs to compare every earlier integer. It needs no finite base.</p>
       </div>
       {fig("laws","06-maximizer-law.png","Fig. 03.06","Law II as chamber geometry with a unique interior crown.","witness", True)}
       <div class="prose">
-        <h2>Pillar III · Universal bounded compression</h2>
+        <h2>Open question · Bounded compression</h2>
         <hr class="gold-rule">
-        <p>The selected witness offset from the left prime is bounded by a dynamic cutoff at logarithmic-square scale.</p>
+        <p>Write <code>C(x) = max(64, ceil(log(x)² / 2))</code>. Must the winner always satisfy <code>w − p ≤ C(q)</code>? Prime-Square Proximity asks for the stronger threshold <code>C(r²)</code> when the winner is a prime square. Both questions remain open.</p>
         <div class="callout callout-boundary">
-          <div class="callout-title">Boundary · read carefully</div>
-          <p>This bounds the selected-witness offset <code>w − p</code>. It does not by itself prove RH, PNT, or every classical formulation of Cramér’s conjecture for raw gap size <code>q − p</code>.</p>
+          <div class="callout-title">Why a fixed window fails</div>
+          <p>In a <a href="https://github.com/zfifteen/prime-gap-structure/blob/main/PROOF.md#a-counterexample-to-the-fixed-window">gap of 176</a> containing no square, the first four-divisor integer occurs at position 134. This exceeds 128 and is within the proposed limit of 1589. The proposed bound concerns the distance to the winner only.</p>
         </div>
       </div>
       {tile_grid("laws", [
-        ("07-compression-law.png","Fig. 03.07","Compression law as a short gold measure from the left wall.","scan"),
-        ("08-square-branch.png","Fig. 03.08","Square-branch closure as nested seals at the same scale language.","seal"),
+        ("07-compression-law.png","Fig. 03.07","A proposed bound on distance from the left prime.","scan"),
+        ("08-square-branch.png","Fig. 03.08","The square case requires its own proof.","seal"),
         ("09-boundary-rh.png","Fig. 03.09","Boundary plate: quiet restraint where claims stop.","scan"),
         ("10-dynamic-cutoff.png","Fig. 03.10","Dynamic cutoff as a finite gold interval, not an infinite leash.","scan"),
-        ("11-three-seals.png","Fig. 03.11","Three seals: formal completeness of the local pillar set.","seal"),
+        ("11-three-seals.png","Fig. 03.11","Separate the two proven rules from the position conjecture.","seal"),
         ("12-speak-carefully.png","Fig. 03.12","Speak carefully: status materials stay distinct.","seal"),
         ("13-universal-field.png","Fig. 03.13","Universal field atmosphere for theorems that hold under stated hypotheses.","residual"),
-        ("14-laws-recap.png","Fig. 03.14","Recap chain of the three pillars.","chain"),
+        ("14-laws-recap.png","Fig. 03.14","Finding the next prime, identifying the winner and bounding its position.","chain"),
       ], 2)}
       <div class="hero-actions" style="justify-content:flex-start;margin-top:2.5rem">
         <a class="btn btn-primary" href="generator.html">Next: Generator</a>
@@ -479,7 +479,7 @@ def build_laws():
         "laws.html",
         page(
             "What is proved · Prime Gap Structure",
-            "Three universal pillars of Prime Gap Structure with visual plates.",
+            "The successor rule, the interval maximizer and open bounds on witness position.",
             body,
             "Educational course · Chapter 03",
             extra_head='<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">',
@@ -673,7 +673,7 @@ def build_glossary():
         ("05-witness-term.png", "Fig. 07.05", "Selected witness", "Leftmost interior minimum-divisor integer.", "witness"),
         ("06-gwr-term.png", "Fig. 07.06", "Leftmost Minimum-Divisor Rule", "Selection rule for the witness; maximizer of F.", "witness"),
         ("07-dni-term.png", "Fig. 07.07", "DNI / zero excess", "Exact coordinate where primes sit at zero excess.", "seal"),
-        ("08-compression-term.png", "Fig. 07.08", "Bounded compression", "Proved bound on selected-witness offset.", "scan"),
+        ("08-compression-term.png", "Fig. 07.08", "Bounded compression", "Open conjecture about the distance from the left prime to the winner.", "scan"),
         ("09-generator-term.png", "Fig. 07.09", "Minimal generator", "Known prime in, next prime out.", "endpoints"),
         ("10-unresolved-term.png", "Fig. 07.10", "Unresolved state", "Explicit non-answer when structure does not close.", "residual"),
         ("11-endpoint-term.png", "Fig. 07.11", "Endpoint chain", "Ordered structural endpoints for traversal.", "chain"),
@@ -725,7 +725,8 @@ def build_about():
         ("06-open-band.png","Fig. 08.06","Open band: residual honesty where claims stop.","residual"),
       ], 5)}
       <div class="status-map">
-        <div class="status-map-row"><div><span class="status status-proved">Proved</span></div><div><h3 style="margin-top:0">Universal local pillars</h3><p>Direct next-prime rule, interior maximizer, universal bounded compression including Prime-Square Proximity.</p></div></div>
+        <div class="status-map-row"><div><span class="status status-proved">Proved</span></div><div><h3 style="margin-top:0">Local arithmetic</h3><p>The direct next-prime rule, the interval maximizer and the modular zero lemma.</p></div></div>
+        <div class="status-map-row"><div><span class="status status-unresolved">Open</span></div><div><h3 style="margin-top:0">Witness position</h3><p>Universal bounded compression and Prime-Square Proximity remain open.</p></div></div>
         <div class="status-map-row"><div><span class="status status-measured">Implemented</span></div><div><h3 style="margin-top:0">Minimal PGS Generator v1.1</h3><p>Production milestone, not the whole active project.</p></div></div>
         <div class="status-map-row"><div><span class="status status-measured">Measured</span></div><div><h3 style="margin-top:0">Generator and walk surfaces</h3><p>Including 11..1,000,000 full exact output and decade windows through 10^18.</p></div></div>
         <div class="status-map-row"><div><span class="status status-measured">Active research</span></div><div><h3 style="margin-top:0">Cryptology and modulus-link work</h3><p>Endpoint chains, transport, residual state, certificates on public ladders.</p></div></div>

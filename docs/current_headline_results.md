@@ -9,19 +9,16 @@
 - **The prime-gap maximizer theorem is universal under its stated hypotheses.**
   In every prime gap with a nonempty interior, the log-score maximizer is the
   first interior integer with the smallest divisor count.
-- **Universal bounded compression is proved (2026-07-05).** For every consecutive
-  prime gap with nonempty interior, the GWR-selected witness satisfies
-  `w - p <= max(64, ceil(0.5 * log(q)^2))`. The Prime-Square Proximity
-  Theorem closes the square branch at Cramér scale via near-root exclusion and
-  modulus-link collision. See [../PROOF.md](../PROOF.md). This bounds the
-  selected-witness offset; it does not by itself prove RH, PNT, or every
-  classical formulation of Cramér's conjecture for raw gap size `q - p`.
-- **Audit tables certify finite cases and preserve provenance.** They do not
-  limit the theorem. The proof status comes from `PROOF.md`, not from external
-  artifacts, old proof-chain notes, or generated summaries.
-- **The maximizer theorem supports deterministic next-prime inference.** It
-  identifies the selected interior integer used by the repository's direct
-  deterministic `p -> q` algorithm.
+  This holds for any nonempty finite interval of consecutive composites.
+  The [strict earlier margin](../PROOF.md#earlier-integers) gives `B(k,w) < 1` without a finite base.
+- **Universal bounded compression and Prime-Square Proximity remain open.**
+  The [square counting argument](../PROOF.md#why-the-square-counting-argument-remains-open)
+  does not establish the required exclusion. The proposed bound concerns
+  `w - p`. The raw length `q - p` is a separate question.
+- **The universal K=128 extension is false.** The first four-divisor integer
+  can occur at position [134](../PROOF.md#a-counterexample-to-the-fixed-window)
+  with no square in the gap. The [three finite residual checks](../PROOF.md#residual-k128-first-d4-branch-elimination-lemma)
+  still hold over their specified ranges.
 - **The exact DNI/GWR next-prime oracle remains exact by construction.** Given
   a known prime `p`, the unbounded walker recovers the next prime from the
   ordered divisor structure of the next-gap interior. See
@@ -42,19 +39,19 @@
   [../research/06-cryptology-rsa/docs/semiprime_branch/pgs_127_official_gate_breakthrough.md](../research/06-cryptology-rsa/docs/semiprime_branch/pgs_127_official_gate_breakthrough.md).
 - **The old fixed cutoff theorem is false and stays archived as false.** The
   fixed map `{2:44, 4:60, 6:60}` fails at `q = 24,098,209`.
-- **The bounded walker is backed by a proved theorem.** The cutoff
-  `C(q) = max(64, ceil(0.5 * log(q)^2))` is proved in `PROOF.md`. The live
-  compare scan in
-  [../research/04-bounded-compression/scripts/gwr_dni_cutoff_counterexample_scan.py](../research/04-bounded-compression/scripts/gwr_dni_cutoff_counterexample_scan.py)
-  provides ongoing audit corroboration on committed surfaces.
+- **The bounded walker tests a conjecture.** The [compare scan](../research/04-bounded-compression/scripts/gwr_dni_cutoff_counterexample_scan.py)
+  checks `C(q) = max(64, ceil(log(q)^2/2))` on finite ranges.
 - **Deterministic prefilter performance remains the practical payoff.** The
   current production Python path rejects about `91%` of tested odd candidates
   before Miller-Rabin and produced `2.09x` and `2.82x` end-to-end deterministic
   RSA key-generation speedups on the curated `2048`-bit and `4096`-bit corpora.
   See [research/06-cryptology-rsa/legacy-prefilter/docs/benchmarks.md](../research/06-cryptology-rsa/legacy-prefilter/docs/benchmarks.md).
 - **RSA moduli do expose deterministic endpoint structure on the measured RSA
-  v2 surface.** The resolved `40`-bit rung is emitted by reciprocal
+  v2/v3 surface.** The resolved `40`-bit rung is emitted by reciprocal
   deadline-signature correction as endpoint class `(1048559, 1048589)`. The
-  `50`-bit rung remains `unresolved_by_reset_endpoint_crosses_orientation`. This is a
-  measured endpoint-structure result, not a universal RSA-scale theorem.
+  `50`-bit rung is resolved under V3 carrier reciprocal closure as endpoint
+  class `(32047633, 32059651)` (`N//L == U`, `N//U == L`, remainder `6170868`,
+  `delta_c = 30 ≤ boundD = 45`, deadline=tail signatures match, historical
+  false class blocked). Status: measured-on-regime-only / hypothesis. Not a
+  theorem. Not a factorization claim. First-tail window fixed at `[-12, 6]`.
   See [research/06-cryptology-rsa/docs/endpoint_structure_law.md](../research/06-cryptology-rsa/docs/endpoint_structure_law.md).

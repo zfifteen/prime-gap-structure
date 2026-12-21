@@ -6,7 +6,8 @@
 | --- | --- |
 | Dual endpoint pin (multi-tie clearance) | **hypothesis** |
 | Local mid-scale pressure (\(q \le 2\cdot 10^6\)) | **measured on regime only** (session scan; not a committed ladder) |
-| GWR leftmost min-\(\tau\) / NLS / left compression \(w-p \le C(q)\) | **theorem** (`PROOF.md`; untouched) |
+| GWR leftmost min-\(\tau\) / NLS | **theorem** (`PROOF.md`; untouched) |
+| Left compression \(w-p \le C(q)\) | **open** (universal bounded compression conjecture, `PROOF.md`; untouched) |
 | Full level-set compression (every co-minimal in left \(C\)) | **invalidated** (see LSC package) |
 | Residual-mean elevation after Gap Winner | **falsified** (2026-07-24 valve package) |
 | Program verified / validated | **not claimed** (no executed \(10^{18}\) surface for this claim) |
@@ -43,9 +44,9 @@ Classical sieve / divisor accumulation is field prep only. It does not choose \(
 | \(L\) | co-minimal level set \(\{n : p < n < q,\ \tau(n) = m\}\) |
 | \(w\) | leftmost member of \(L\) (GWR witness) |
 | \(w_R\) | rightmost member of \(L\) |
-| \(\alpha = w - p\) | left offset (proved \(\alpha \le C(q)\)) |
+| \(\alpha = w - p\) | left offset (target \(\alpha \le C(q)\), open) |
 | \(\mathrm{clearance} = q - w_R\) | right distance from last floor hit to next prime |
-| \(C(q) = \max(64, \lceil 0.5 \log(q)^2 \rceil)\) | proved left compression window |
+| \(C(q) = \max(64, \lceil 0.5 \log(q)^2 \rceil)\) | proposed left compression window (universal bounded compression, open) |
 | multi-tie | \(\lvert L\rvert \ge 2\) |
 | singleton | \(\lvert L\rvert = 1\) (then \(w_R = w\)) |
 
@@ -55,7 +56,7 @@ Classical sieve / divisor accumulation is field prep only. It does not choose \(
 
 When \(\lvert L\rvert \ge 2\), the min-\(\tau\) level set is **dual-pinned**:
 
-1. **Left pin (theorem):** \(w - p \le C(q)\).
+1. **Left pin (open conjecture):** \(w - p \le C(q)\), the universal bounded compression target.
 2. **Right pin (hypothesis):** clearance \(q - w_R\) stays small and does not track full residual length after the first hit; multi-tie gaps stretch \(L\) as a **bridge** across the interior rather than a left-local clump only.
 
 ### Registered predictions (falsifiers)

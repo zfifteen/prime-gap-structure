@@ -2,13 +2,13 @@
 
 ## Executive summary
 
-**Hypothesis (not theorem):** when the min-\(\tau\) level set inside a prime gap has size at least 2, it is **dual-pinned**: the first floor hit is left-compressed near \(p\) (proved GWR + \(C(q)\)), and the last floor hit sits near \(q\) with **small right clearance** \(q - w_R\), so multi-tie gaps form a **bridge** of the floor class across the interior.
+**Hypothesis (not theorem):** when the min-\(\tau\) level set inside a prime gap has size at least 2, it is **dual-pinned**: the first floor hit is left-compressed near \(p\) (GWR; the bound \(w - p \le C(q)\) is the open universal bounded compression conjecture), and the last floor hit sits near \(q\) with **small right clearance** \(q - w_R\), so multi-tie gaps form a **bridge** of the floor class across the interior.
 
 This insight was produced by a Novel Insight Engine pass on the live codebase **after** residual-mean elevation was falsified. It deliberately replaces a killed mean-\(\tau\) story with **geometry of floor-class locations**.
 
 | Layer | Status |
 | --- | --- |
-| Left pin \(w - p \le C(q)\) | **theorem** |
+| Left pin \(w - p \le C(q)\) | **open** (universal bounded compression conjecture, `PROOF.md`) |
 | Right pin (multi-tie clearance tight) | **hypothesis** |
 | Session mid-scale pressure | **measured on regime only** (\(q \le 2e6\); max multi clearance 22) |
 | Residual-mean elevation after Gap Winner | **falsified** (separate package) |

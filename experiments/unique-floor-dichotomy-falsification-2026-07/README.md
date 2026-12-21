@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-**U2 is falsified on the executed \(10^8..10^{18}\) decade ladder** (multi-tie rate among \(m=4\), \(g\ge 20\) gaps = **0.9429**, below 0.99). U1 and U3 still hold under high-scale ceilings on that ladder. Mid-scale consecutive scans through \(p\le 10^7\) still pass U1–U3. The Core Insight’s hard “long non-square \(\Rightarrow\) multi-tie” arm is dead at high scale.
+**U2 is falsified on the executed \(10^8..10^{18}\) decade ladder** (multi-tie rate among \(m=4\), \(g\ge 20\) gaps = **0.9429**, below 0.99). U1 and U3 still hold under high-scale ceilings on that ladder. Mid-scale consecutive scans through \(p\le 10^7\) still pass U1 to U3. The Core Insight’s hard “long non-square \(\Rightarrow\) multi-tie” arm is dead at high scale.
 
 Full narrative: [FINDINGS.md](FINDINGS.md) · claims: [HYPOTHESIS.md](HYPOTHESIS.md)
 

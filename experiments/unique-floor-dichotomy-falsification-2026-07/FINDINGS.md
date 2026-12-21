@@ -4,7 +4,7 @@
 
 **U2 is falsified on the executed decade ladder \(10^8\) through \(10^{18}\).** Among ladder gaps with \(m=4\) and \(g \ge 20\), the multi-tie rate is **0.9429** (\(1421/1507\)), below the registered 0.99 floor. Unique semiprime floors with \(g \ge 20\) are common at high scale (86 such rows on the ladder), so “long non-square corridors are almost surely multi-tie” fails as a hard rule.
 
-**U1 and U3 still hold** under their high-scale ceilings on that ladder (unique \(m=4\) max \(g=52 \ll 0.5\,C(q)\); unique \(m \ge 8\) max \(g=16\)). Mid-scale consecutive scans through \(p \le 10^7\) still show U1–U3 hold under the original mid-scale schedule. U4 square contrast is **missing on the ladder sample** (zero unique \(m=3\) in 2805 gaps). Theorems untouched.
+**U1 and U3 still hold** under their high-scale ceilings on that ladder (unique \(m=4\) max \(g=52 \ll 0.5\,C(q)\); unique \(m \ge 8\) max \(g=16\)). Mid-scale consecutive scans through \(p \le 10^7\) still show U1 to U3 hold under the original mid-scale schedule. U4 square contrast is **missing on the ladder sample** (zero unique \(m=3\) in 2805 gaps). Theorems untouched.
 
 Status: **measured on executed surfaces including a \(10^{18}\) decade ladder**. Not theorem. Dichotomy is **partially falsified** (U2). Do not use verified/validated language for the dichotomy as a whole.
 
@@ -14,7 +14,7 @@ Status: **measured on executed surfaces including a \(10^{18}\) decade ladder**.
 
 | Surface | Form | Result |
 | --- | --- | --- |
-| Consecutive mid-scale | \(p \le 2\cdot 10^6, 5\cdot 10^6, 10^7\) | U1–U3 **hold**; U4 contrast ok |
+| Consecutive mid-scale | \(p \le 2\cdot 10^6, 5\cdot 10^6, 10^7\) | U1 to U3 **hold**; U4 contrast ok |
 | Decade ladder | 256 primes/decade, \(10^8..10^{18}\) (2805 gaps) | **U2 falsified**; U1/U3 hold; U4 missing |
 | Large-gap CSV supplement | 40 widest listed gaps \(g \ge 100\) near \(10^{12}..10^{18}\) | All 40 with \(m=4\) multi-tie (rate 1.0); 0 unique \(m=4\) |
 
@@ -67,7 +67,7 @@ Mid-scale artifacts: `artifacts/results_pmax_*.json`
 | \(10^{17}\) | 0.889 | 52 |
 | \(10^{18}\) | 0.916 | 36 |
 
-Rates fall below 0.99 from \(10^9\) onward and sit near 0.89–0.92 at the highest decades.
+Rates fall below 0.99 from \(10^9\) onward and sit near 0.89 to 0.92 at the highest decades.
 
 ### Extremal unique \(m=4\) on ladder
 

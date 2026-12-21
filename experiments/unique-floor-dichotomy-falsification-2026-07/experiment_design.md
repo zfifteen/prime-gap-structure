@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Attempt to falsify U1–U3 (and report U4 contrast) from the Unique Floor Dichotomy insight.
+Attempt to falsify U1 to U3 (and report U4 contrast) from the Unique Floor Dichotomy insight.
 
 ## Method
 
@@ -11,7 +11,7 @@ Attempt to falsify U1–U3 (and report U4 contrast) from the Unique Floor Dichot
 3. For each consecutive \((p,q)\) with \(p\in[p_{\min},p_{\max}]\):
    - compute \(m\), \(L\), \(w\), \(g\);
    - classify unique vs multi-tie;
-   - score U1–U4 aggregates.
+   - score U1 to U4 aggregates.
 4. Emit JSON + optional CE CSV for unique \(m=4\) long rows and U1/U3 violators.
 
 ## Regimes

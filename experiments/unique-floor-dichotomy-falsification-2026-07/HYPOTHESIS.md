@@ -24,7 +24,7 @@ gap (p, q) -> tau field on interior
 | **U1** | On \(11 \le p \le p_{\max}\), if \(\lvert L\rvert=1\) and \(m=4\), then \(g \le G_4(p_{\max})\). | Any unique \(m=4\) row with \(g > G_4\). |
 | **U2** | On the same regime, among gaps with \(g \ge 20\) and \(m=4\), multi-tie rate \(\lvert L\rvert\ge 2\) is \(\ge 0.99\). | Multi-tie rate \(< 0.99\) on that set (with \(n \ge 1000\)). |
 | **U3** | On the same regime, if \(\lvert L\rvert=1\) and \(m \ge 8\), then \(g \le 16\). | Any unique \(m\ge 8\) row with \(g > 16\). |
-| **U4** | Contrast arm (must remain true for the dichotomy): unique \(m=3\) may have \(g > 40\) on mid-scale regimes. | Failure of U4 does not falsify U1–U3; it weakens the “square is the long-unique exception” story. Report only. |
+| **U4** | Contrast arm (must remain true for the dichotomy): unique \(m=3\) may have \(g > 40\) on mid-scale regimes. | Failure of U4 does not falsify U1 to U3; it weakens the “square is the long-unique exception” story. Report only. |
 
 ### Bound schedule for U1
 
@@ -40,7 +40,7 @@ Unique \(m\ge 8\): \(g \le \max(16, \lfloor 0.15\cdot C(q)\rfloor)\).
 
 ### Mandatory high-scale surface
 
-Program-style decade ladder: **256 consecutive primes per decade**, decades **\(10^8\) through \(10^{18}\)** (11 anchors). This is the package’s executed \(10^{18}\) surface for U1–U4 pressure. It is a sampled ladder, not a full consecutive scan of all primes to \(10^{18}\).
+Program-style decade ladder: **256 consecutive primes per decade**, decades **\(10^8\) through \(10^{18}\)** (11 anchors). This is the package’s executed \(10^{18}\) surface for U1 to U4 pressure. It is a sampled ladder, not a full consecutive scan of all primes to \(10^{18}\).
 
 \(C(q)=\max(64,\lceil 0.5\log(q)^2\rceil)\).
 

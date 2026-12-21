@@ -1,15 +1,10 @@
 # Square Branch Reduction
 
-## Status: RESOLVED 2026-07-05
-
-The square branch is **proved**. The Prime-Square Proximity Theorem in
-[PROOF.md](../../../PROOF.md) §Prime-Square Proximity Theorem closes bounded
-prefix attainment on the square branch at Cramér scale.
-
-The finite base below `ceil(exp(16))` is closed in `PROOF.md`. The residual
-`K = 128` first-d4 branch-elimination lemma is also recorded in `PROOF.md`.
-Together with the Prime-Square Proximity Theorem, universal bounded compression
-is established across all prime-gap branches per `PROOF.md` Document Status.
+Universal bounded compression and Prime-Square Proximity remain open.
+[PROOF.md](../../../PROOF.md#witness-placement) separates the maximizer
+theorem from the proposed bounds on the winner's position. The
+[counterexample at position 134](../../../PROOF.md#a-counterexample-to-the-fixed-window)
+rules out a universal `K=128` for minimum 4 and satisfies `C(q)=1589`.
 
 ## PGS Object
 
@@ -61,8 +56,8 @@ Since `r^2 < q`, it is enough to prove the slightly stronger bound
 r^2 - p <= max(64, ceil(0.5 * log(r^2)^2)).
 ```
 
-This reduction identified the prime-square proximity theorem as the exact
-square-branch obligation. That theorem is now proved.
+The implication runs from `C(r^2)` to `C(q)`. The reverse requires
+additional information because the two ceilings can differ.
 
 ## Why GWR Alone Does Not Prove This
 
@@ -74,7 +69,7 @@ lower than every other composite divisor count.
 That theorem does not bound the distance from `p` to the first interior prime
 square. A later divisor-count-`4` integer cannot undercut a prime square. An
 earlier divisor-count-`4` integer also cannot undercut it. The square branch
-required a separate structural theorem, now proved as Prime-Square Proximity.
+requires a separate argument.
 
 ## Audit Corroboration
 
@@ -91,21 +86,12 @@ C(p) = 665
 utilization = 0.8120300751879699
 ```
 
-Later segments (e.g. `300M to 400M`, `5,084,001` roots, no counterexample) continue
-to corroborate the proved bound.
+The reported segment from 300 million to 400 million prime-root bounds
+tested 5,084,001 roots and found no counterexample.
 
-## Proved Theorem
+## Missing step
 
-The Prime-Square Proximity Theorem (PROOF.md, 2026-07-05):
-
-```text
-For every prime gap whose first interior prime square is r^2,
-r^2 - p <= max(64, ceil(0.5 * log(r^2)^2)).
-```
-
-Proof mechanism: root-straddling factorization of rows `r^2 - 2m`, nonsymmetric
-quotient equation, near-root exclusion bound, modulus-link collision.
-
-The proof acceptance criteria that guided this closure are recorded in
-[`square_branch_blocker_acceptance.md`](./square_branch_blocker_acceptance.md)
-(Historical section).
+A small prime may divide several active rows. In the nonsymmetric
+factorization, increasing the cofactor adjustment decreases the row index
+for fixed `h`. The [audit](../../../docs/proof-enhancements/psp-closure/README.md)
+explains both failures. See the [acceptance criteria](square_branch_blocker_acceptance.md).

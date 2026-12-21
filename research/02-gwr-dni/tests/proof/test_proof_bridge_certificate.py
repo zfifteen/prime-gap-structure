@@ -26,14 +26,17 @@ def load_module():
 
 
 def test_certificate_uses_actual_artifact_schema():
-    """The helper should load the committed bridge-load artifact correctly."""
+    """Use the full replay when available, otherwise its committed summary."""
     module = load_module()
+    artifact = module.DEFAULT_ARTIFACT
+    if not artifact.is_file():
+        artifact = Path(__file__).parent / "fixtures" / "bridge_2e7_summary.json"
     payload = module.build_report(
         theta=0.525,
         c=1.5379,
         gap_constant=1.0,
         verified_hi=20_000_001,
-        artifact_path=module.DEFAULT_ARTIFACT,
+        artifact_path=artifact,
     )
     assert payload["explicit_n0"] >= 16
     assert payload["finite_base"]["earlier_candidate_count"] == 3349874

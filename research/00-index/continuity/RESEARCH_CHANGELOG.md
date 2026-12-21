@@ -1,0 +1,58 @@
+# PGS research change log
+
+This is the running record of the daily adversarial research routine. Each dated entry explains what we tried, what survived, what did not, and where to go next. The detailed notes and reproducible checks are linked so that the next session can pick up without repeating settled work. PROOF.md and the status ledgers remain the canonical project references. New research findings do not change their status without the project's approval process.
+
+## December 18, 2026
+
+Today we went back to the foundations rather than building on an unexamined assumption. We worked from [the pinned repository snapshot](https://github.com/zfifteen/prime-gap-structure/commit/de69d812f1ebac9f36b137f0ccd9189ebee61aeb).
+
+The most encouraging result is a simpler way of closing the Gap Winner Rule. We reconstructed the earlier-side inequality and reduced the finite remainder to left boundary primes below 729, instead of the historical cutoff near five billion. A standard-library Python audit checked 128 nonempty gaps and all 474 competing positions exactly. It also checked 283 earlier competitors for a stronger result: the same winner rule works in every contiguous subinterval consisting only of composites. That gives us a useful route toward an exact representation of winner locations, although it does not yet recover unknown endpoints. Independent internal reviewers checked the argument.
+
+We also found that the square proximity argument needs attention earlier than we thought. It is not just the sign of the displacement term in Sub-lemma 4c.2b. Small primes necessarily occupy repeated rows, and a fixed modular count shows the proposed absorption cap in 4c.1 runs in the opposite direction under full activation. The familiar 83-squared fixture illustrates the local algebraic problem, but its actual prime gap is too short to be a counterexample to the full theorem. We recovered a stronger near-root inequality by using parity. We did not find a corrected proof of the global proximity cap.
+
+The Lean source makes several analytic closure assumptions explicit. We left the canonical theorem statements and status ledger unchanged. No fresh Lean build or program-scale run was performed. The short exact tests are proof-support checks, not production validation.
+
+Next time, formalize the smaller Gap Winner Rule closure, then look for a real global constraint on the first interior prime square at the growing cutoff. We should not repeat the disproved local one-prime/one-row argument.
+
+[Read the detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-18.md) and [run the exact audit script](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_18.py).
+
+After inspecting the published preview, we made a formatting-only correction to keep inequality signs and multiplication visible and added a direct link to the script. The mathematical conclusions and test inputs are unchanged.
+
+## December 19, 2026
+
+Today we picked up from [the revised source snapshot](https://github.com/zfifteen/prime-gap-structure/commit/717112d2de1c4746428b48f48563bcc2b280f2b7). The intervening commit removed the finite-base requirement from the Gap Winner Rule, explicitly reopened the two witness-position bounds, and certified the fixed-window counterexample at position 134. We independently replayed the arithmetic certificate and all three finite residual checks. We did not edit the canonical proof.
+
+We made two substantial deductions. First, using a published theorem of Matomäki, we showed that the proposed growing compression cutoff can fail in at most an order of X/log(X)^3 prime gaps starting below X. This is a mathematical density result, not a proof that there are no exceptions. Second, using Heath-Brown's large-gap estimate and fixed-modulus prime distribution, we showed that almost every prime square is the unique square in its gap, and almost every such square has no prime within any prescribed fixed distance on either side. The square-winning branch is itself vanishingly rare among all prime gaps. These two facts explain why high aggregate coverage cannot settle the square branch.
+
+The fixed-window obstruction now extends beyond the earlier r=83 local example. For every fixed M, there are infinitely many actual first-square winners with all M odd rows activated and a rough first row. The exact small control r=4909 has a square offset of 72, so all 32 fixed rows are activated. It still satisfies the growing cutoff. The missing condition is a quantitative argument at M growing with r, not another count of fixed local placements.
+
+We also sharpened the GWR score margin and proved an exact divisor-count descent for a truncated interval under unitary division. The descent does not preserve full prime-gap endpoints; a small exact counterexample shows why. No global PSP proof or endpoint-recovery algorithm survived. No Lean build or program-scale 10^18 run occurred.
+
+Next time, formalize the new GWR analytic proof, then attack the exceptional prefixes rather than the density-one bulk. Use dedicated square-root strata for PSP, and investigate which endpoint state is lost in the exact truncated descent.
+
+[Read today's detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-19.md) and [run the exact audit](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_19.py).
+
+## December 20, 2026
+
+We continued from [yesterday's source snapshot](https://github.com/zfifteen/prime-gap-structure/commit/eb884bcc184aa8d362f644b4c1dc6e6a03be2482). The main proof and status ledger have not changed.
+
+Today we found a stronger reason not to rely on the old local prime-square argument. Using published uniform sieve estimates and a lower bound for prime roots in residue classes, we proved that infinitely many genuine first-square winners have no prime within a growing almost-logarithmic window on either side. At the same time, the nearest odd row below the square can have its least prime factor above the actual growing PGS threshold, and of order log-squared in the root. That is much stronger than a fixed roughness control. An independent CRT construction also produces genuine square winners with both distances exceeding a fixed positive multiple of the logarithm. Neither construction reaches the proposed log-squared activation window.
+
+We used a different approach for nonsquare gaps, counting where small divisor counts can first appear rather than trying to derive a universal arrival bound from the score theorem. The resulting proof gives infinitely many genuine gaps with minimum divisor count between four and eight whose winner offsets grow without bound. The first unsupported step would be selecting divisor count four specifically, or extending the proof to the log-squared cutoff. The density-one upper bound from yesterday remains consistent with these lower bounds.
+
+The GWR formalization also became simpler. We replaced strict convexity by a two-point logarithm inequality and expressed the divisor average as an injective finite count. A Lean reviewer identified the actual Mathlib interfaces, but no Lean build was available. We replayed the K128 certificate and checked a new exact square-gap fixture above 10^18 with offset 72, a dynamically rough first row, and no cutoff violation. These are local proof-support checks, not a production validation run.
+
+Next time, attack the full growing square prefix at its actual endpoint, and compile the divisor-incidence bridge for GWR. A stronger Rankin-scale first-square construction is worth separately reviewing, but we did not promote a repaired argument today. No canonical theorem status, generator, or cryptographic claim changed.
+
+[Read today's detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-20.md) and [run the exact audit](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_20.py).
+
+
+## December 21, 2026
+
+Today we moved from individual prime-square rows to the arithmetic information carried by an entire block. We worked from [yesterday's source commit](https://github.com/zfifteen/prime-gap-structure/commit/461e0e97be7a1501c37d064aa24ee0d346673714). The [detailed note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-21.md) includes the proof chains and precise limits, and the [single-file audit](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_21.py) replays the exact controls.
+
+The most useful result is a rank bound. Assign every prime factor to a row where its valuation is largest; the product of its contributions to all other rows divides a factorial. A column-stochastic ownership matrix then shows that a log-squared square block has almost full rational-linear rank. This transfers to the DNI excess field when every row is genuinely composite. It does not forbid a compact algorithmic description or a nonlinear representation. Independently, the corrected near-root capacity lemma bounds the number of nonsymmetric rows with displacement confined to a chosen range. We cannot yet bound that range tightly enough to prove Prime-Square Proximity.
+
+We also strengthened yesterday's single rough row to a positive-proportion family of genuine square winners with a growing collection of nonsymmetric rough rows inside the gap. An independent comparison showed that every feasible small-prime incidence mask can occur in a genuine square-winning gap at a smaller logarithmic scale. Merging prime labels loses exponentially many distinct masks even though it leaves a compact Boolean coverage vector. This is a loss of labeled incidence, not a proof about endpoint ambiguity.
+
+Four independent agents reconstructed and cross-reviewed these arguments, including the uniformity, exact algebra, and representation assumptions. The Python checks replayed the old K128 certificate, the certified square gap above 10^18, the rank and capacity identities, and small CRT catalogs. Lean compilation and full generator regressions were not available. We changed no canonical proof or status. The log-squared activation step remains the exact missing inference; next we need a global mechanism distinguishing a rough prime row from a rough composite with a proper private factor in the full activated block, not another local capacity bound.

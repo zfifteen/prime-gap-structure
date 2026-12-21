@@ -1,5 +1,9 @@
 # PROOF.md Enhancement Goals
 
+Proof status: archived
+
+For the current assessment see the [proof dependencies](proof-spine.md).
+
 **Created:** 2026-07-07  
 **Parent:** [README.md](./README.md) · **Inputs:** [shortcomings.md](./shortcomings.md)
 

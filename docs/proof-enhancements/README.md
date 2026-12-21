@@ -1,55 +1,81 @@
-# PROOF.md Enhancement Sub-Project
+# Proofs and reproducible checks
 
-**Created:** 2026-07-07  
-**Authority:** Subordinate to `PROOF.md` (single live proof reference) and `docs/AGENTS.md`  
-**Status:** Active: audit and planning phase
+Proof status: non-authoritative research note
 
-## Purpose
+[PROOF.md](../../PROOF.md) controls theorem status. The [dependency map](proof-spine.md)
+and [Lean assumptions](lean-readiness.md) separate the analytic results from
+the checks below. The [square audit](psp-closure/README.md) records why
+the position bounds remain open.
 
-This folder tracks work to **harden and enhance** `PROOF.md` so that its claims are:
+## Reproduce the fixed-window counterexample
 
-1. **Mathematically complete**: no informal or density-heuristic steps presented as finished proofs
-2. **Epistemically honest**: clear separation of proved / finite-certified / measured / hypothesis
-3. **Formally portable**: structured so a gap-free Lean 4 mirror becomes feasible, not aspirational
-4. **Reproducible**: finite bases and audit tables tied to pinned artifacts and verification commands
+From the repository root, run
 
-`PROOF.md` remains the single live proof document. This sub-project does not fork authority; it produces audits, enhancement proposals, and (eventually) targeted patches to `PROOF.md` itself.
+```sh
+python3 -I -S -O docs/proof-enhancements/scripts/verify_k128.py
+```
 
-## Relationship to Other Tracks
+All certificate checks use integers and remain active with assertions
+disabled. The program verifies the primality certificates for both boundary
+primes and both factors of the winner, the absence of squares, and divisors
+at each of the other 174 interior positions. The first four-divisor position
+is 134. The proposed growing cutoff at this gap is 1589.
 
-| Track | Role relative to this effort |
-|-------|------------------------------|
-| `PROOF.md` | Source of truth; receives hardened content |
-| `lean-4/` | Downstream mirror; benefits from prose gaps being closed first |
-| `research/02-gwr-dni/scripts/proof/` | Finite-base and certificate generators, should align with enhancement specs |
-| `docs/lean-pgs-verification/` | Formalization status, should reflect honest prose status |
+## Replay the finite tables
 
-## Documents in This Folder
+```sh
+python3 docs/proof-enhancements/scripts/verify_k128.py --base --residual
+```
 
-| File | Contents |
-|------|----------|
-| [shortcomings.md](./shortcomings.md) | Identified gaps, overclaims, and structural weaknesses in current `PROOF.md` |
-| [goals.md](./goals.md) | Enhancement goals, acceptance criteria, and phased targets |
+The base check counts divisors in pairs. The residual check needs SymPy.
+It enumerates all possible exponent patterns, finds the containing gap for
+each candidate and evaluates every interior divisor count. See the
+[reported totals](../../PROOF.md#finite-bounded-compression-condition).
 
-## Guiding Principles
+## Origin and scope of 128
 
-- **PGS-first:** Objects → invariants → rule → resolved/unresolved/invalidated state
-- **No status inflation:** A finite enumeration is *certified*, not *proved by pure divisor arithmetic*
-- **Repair before formalize:** Close prose gaps before expecting Lean to close them
-- **Traceability:** Every enhancement links to `PROOF.md` line ranges and supporting artifacts
+The historical admissibility document [sets the window](https://github.com/zfifteen/prime-gap-structure/blob/48e24f54d20d9af33358d1ef9c05ad7446a3a4cb/gwr/findings/prime_gap_admissibility_theorem.md#L48),
+[assumes early arrival](https://github.com/zfifteen/prime-gap-structure/blob/48e24f54d20d9af33358d1ef9c05ad7446a3a4cb/gwr/findings/prime_gap_admissibility_theorem.md#L131)
+and [reports finite observations](https://github.com/zfifteen/prime-gap-structure/blob/48e24f54d20d9af33358d1ef9c05ad7446a3a4cb/gwr/findings/prime_gap_admissibility_theorem.md#L169).
+The conditional comparison survives. The universal arrival claim is false.
+A bound on position also differs from a statement that an early candidate
+beats later candidates when it is present.
 
-## Current Phase
+## Earlier comparison scan
 
-**Phase 1. Epistemic hygiene** (in progress)
+To replay the first historical row with the project's Python dependencies,
+run the following from the repository root.
 
-Completed in this folder:
-- Shortcomings audit (`shortcomings.md`)
-- Goals and phased roadmap (`goals.md`)
-- Certificate schema (`certificate-schema.md`)
-- Lean readiness gate stub (`lean-readiness.md`)
-- Certificate emitter (`scripts/emit_certificates.py`) with schema-conformant JSON artifacts
-- `PROOF.md` patch: Certified Finite Bases section + multi-axis theorem stack status
+```sh
+python3 research/02-gwr-dni/scripts/proof/asymptotic_bridge_load_scan.py --lo 2 --hi 20000001 --output research/02-gwr-dni/output/gwr_proof/asymptotic_bridge_load_scan_2e7.json
+python3 research/02-gwr-dni/scripts/proof/proof_bridge_certificate.py
+```
 
-Active collaboration: [Discussion #24: PGS Enhancements](https://github.com/zfifteen/prime-gap-structure/discussions/24) (Transformer Contract Protocol v1.0)
+The scan compares 3,349,874 earlier integers in 1,163,198 gaps of length
+at least 4. It reports zero failures and maximum `B` about 0.056642
+at `k=8, w=9`. The [test fixture](../../research/02-gwr-dni/tests/proof/fixtures/bridge_2e7_summary.json)
+contains the relevant summary fields from this replay.
 
-Next: classical lemma appendix (G6), reproduction commands in `PROOF.md` (G5), then Phase 3 mathematical closure (S1 PSP, S2 twin-prime).
+The second command reports `5,571,362,243,795` as the upper end of its
+Dusart estimate. That number comes from a calculated envelope. The scan
+does not enumerate every earlier integer up to that point. The
+[interval argument](../../PROOF.md#earlier-integers) bypasses the envelope.
+
+## Historical certificate integrity
+
+The [emitter](scripts/emit_certificates.py) uses stored totals. Running it
+overwrites files, so use the [tests](tests/test_emit_certificates.py) to
+exercise emission in a temporary directory. Replaying the calculations
+above requires no changes to the pinned files.
+
+Three of the four committed payloads reproduce their recorded hashes under
+`finalize_certificate`. The [residual metadata](certificates/residual_k128_v1.json)
+and [Lean identifier](../../lean-4/PGS/FiniteBases.lean#L72) record
+`ed3afeadc81475850a64331d1f008c8ac8af8afe084659f4b37f5a56f77e1e29`.
+Canonicalizing its current JSON body without `artifact_hash` gives
+`b77b480fb2f4765dd5c3171f503bdb98b570f18bb6d0b90eca35b2882174bc8f`.
+The original metadata is retained for provenance. Use the independent
+`--residual` enumeration to check the finite mathematical claim.
+
+See the [certificate format](certificate-schema.md), [earlier goals](goals.md)
+and [original audit list](shortcomings.md).

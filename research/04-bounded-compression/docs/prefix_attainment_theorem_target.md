@@ -1,33 +1,12 @@
-# Prefix Attainment Theorem
+# Prefix Attainment Theorem Target
 
-Proof status: **proved** (2026-07-05)
+Proof status: proof target
 
-## Status
-
-Universal bounded compression (prefix attainment) is **proved** in
-[PROOF.md](../../../PROOF.md).
-
-For every consecutive prime gap with nonempty interior, the GWR-selected
-witness `w` satisfies
-
-```text
-w - p <= C(q) = max(64, ceil(0.5 * log(q)^2))
-```
-
-Closure components (all proved per `PROOF.md`):
-
-- the direct divisor-count next-prime theorem;
-- the Interior Maximizer Theorem;
-- the finite bounded-compression base (`q < ceil(exp(16))`, max offset `60`);
-- the residual K=128 first-d4 branch-elimination lemma (stated finite hypotheses);
-- the Prime-Square Proximity Theorem (square branch, 2026-07-05).
-
-**Boundary.** This bounds the selected-witness offset `w - p`. It does not by
-itself prove RH, PNT, or every classical formulation of Cramér's conjecture for
-raw gap size `q - p`.
-
-The branch decomposition below records how the proof was structured before
-square-branch closure.
+Universal bounded compression and Prime-Square Proximity remain open.
+[PROOF.md](../../../PROOF.md#witness-placement) separates the maximizer
+theorem from the proposed bounds on the winner's position. The
+[counterexample at position 134](../../../PROOF.md#a-counterexample-to-the-fixed-window)
+rules out a universal `K=128` for minimum 4 and satisfies `C(q)=1589`.
 
 ## Theorem Target
 
@@ -88,40 +67,15 @@ Required lemma:
 If d_I = 4, then the smallest n in I with tau(n) = 4 satisfies n - p <= C(q).
 ```
 
-This is a genuine deterministic occupancy theorem for semiprime or prime-cube
-arrival inside the gap prefix. It is not a consequence of the Interior
-Maximizer Theorem alone.
+A four-divisor integer is either the product of two distinct primes or
+a prime cube. The [three finite checks](../../../PROOF.md#residual-k128-first-d4-branch-elimination-lemma)
+exclude specific larger divisor counts whenever a four-divisor integer
+occurs anywhere in the gap. Its order relative to the candidate is immaterial.
 
-Current extracted theorem:
-
-```text
-The residual K=128 first-d4 branch-elimination lemma is recorded in PROOF.md.
-```
-
-This is not the global first-d4 occupancy theorem. It applies to retained odd
-adjacent residual branches over explicit finite threshold windows. It shows
-that, when an exact containing gap has minimum divisor count `4` and the first
-`d(n) = 4` integer appears by offset `128`, a later odd candidate witness such
-as `tau=35`, `tau=39`, or `tau=55` cannot be selected.
-
-If a global first-d4 occupancy theorem is later proved, then Branch 2 is closed
-for every `q` with
-
-```text
-0.5 * log(q)^2 >= 128,
-```
-
-equivalently `q >= exp(16)`, because then `C(q) >= 128`.
-
-The remaining small side is finite:
-
-```text
-q < exp(16), where C(q) >= 64.
-```
-
-That side requires either a finite base proving first `d=4` arrival within
-`64`, or a direct sharpening of the first-d=4 window from `128` to `64` in the
-small regime.
+If all gaps of minimum 4 had such an integer by position 128, this branch
+would follow for `q >= exp(16)`. That sufficient condition is false.
+The growing cutoff could still hold. For `q < exp(16)` the exhaustive
+maximum in this branch is 30.
 
 ### Branch 3: `d_I >= 5`
 
@@ -136,20 +90,9 @@ If d_I >= 5, then the first occurrence of d_I in I satisfies w - p <= C(q).
 A stronger sufficient statement would be that the whole gap interior is already
 inside the cutoff in this branch.
 
-The residual `K = 128` theorem pressures this branch only inside the retained
-odd adjacent residual classes. If a universal first-d4 occupancy theorem holds
-beyond the finite base, then a gap whose minimum divisor count is at least `5`
-cannot extend beyond that window while still lacking a lower divisor-count
-prefix witness. The high-minimum branch would then reduce to:
-
-```text
-prove the first-d4 window theorem, or prove that every high-minimum exception
-is contained in the finite base where C(q) >= 64.
-```
-
-This reduction is conditional on the first-d4 window theorem being explicit. A
-high-minimum case still requires an independent finite-base check whenever the
-gap closes before a `d(n) = 4` integer appears.
+A statement conditional on the presence of a four-divisor integer says
+nothing about this case. The residual enumerations exclude specific
+candidates over their finite ranges only.
 
 ## Invalidated Or Insufficient Routes
 
@@ -182,21 +125,7 @@ smaller prefix divisor count. If the first `d=4` carrier is after the cutoff,
 the prefix simply has divisor counts at least `5`; that is the bad case to
 exclude.
 
-## Closure Record (2026-07-05)
+## Current assessment
 
-All branch obligations identified in this document are closed per
-[PROOF.md](../../../PROOF.md):
-
-- finite base (`q < e^16`, max offset `60`);
-- residual K=128 first-d4 branch-elimination (stated hypotheses);
-- Prime-Square Proximity Theorem (square branch);
-- universal bounded compression at `C(q) = max(64, ceil(0.5 * log(q)^2))`.
-
-The branch decomposition above records how the proof was structured. The
-reduction is recorded in
-[`square_branch_reduction.md`](./square_branch_reduction.md). The acceptance
-criteria that guided closure are in
-[`square_branch_blocker_acceptance.md`](./square_branch_blocker_acceptance.md).
-
-Square-branch falsification sweeps (e.g. through `400M` prime roots) provide
-audit corroboration on tested regimes, not proof boundaries.
+A proof needs all three branches. The square branch alone cannot settle
+the other two. See the [current audit](current_completion_audit.md).

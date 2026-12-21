@@ -20,9 +20,9 @@ That closure law lets the unbounded DNI/GWR walker recover the next prime exactl
 
 On the current verified surface, this supports an exact deterministic no-skip sequential walk. The transition rule is exact on `743,075 / 743,075` rows from the combined $10^6 + 10^7$ next-gap surface. The recursive walk records `664,578 / 664,578` exact consecutive next-prime recoveries from prime `11` through prime `10,000,121` with `0` skipped gaps. The sampled decade ladder from $10^2$ through $10^18$ also stayed at exact hit rate `1.0` with `0` skipped gaps across `860` measured recursive steps.
 
-The predictor note is documented in [research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md](research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md), and the live implementation is [research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py](research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py).
+The predictor note is documented in [research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md](../../research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md), and the live implementation is [research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py](../../research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py).
 
-![Exact DNI recursive-walk performance](research/02-gwr-dni/assets/gwr_dni_recursive_gap_scaling_performance.png)
+![Exact DNI recursive-walk performance](../../research/02-gwr-dni/assets/gwr_dni_recursive_gap_scaling_performance.png)
 
 ## No-Later-Simpler-Composite
 
@@ -42,31 +42,21 @@ $$q\le T_{<}(w)$$
 
 This is an exact corollary of the proved GWR theorem. A separate question is whether it can stand on its own as a direct prime-gap theorem without using GWR as the parent result. The current documented surface includes a deterministic even-band ladder at every decade from $10^8$ through $10^{18}$ with zero observed violations.
 
-See [PROOF.md](../../PROOF.md), [research/02-gwr-dni/docs/closure_constraint_findings.md](research/02-gwr-dni/docs/closure_constraint_findings.md), and [../current_headline_results.md](../current_headline_results.md).
+See [PROOF.md](../../PROOF.md), [research/02-gwr-dni/docs/closure_constraint_findings.md](../../research/02-gwr-dni/docs/closure_constraint_findings.md), and [../current_headline_results.md](../current_headline_results.md).
 
 ## Dynamic Cutoff and Square-Branch Falsification
 
-The exact walk does not need a cutoff theorem. The bounded walk does require one, and that
-theorem is now proved.
-
-Universal bounded compression is proved in [PROOF.md](../../PROOF.md) (2026-07-05).
-For every consecutive prime gap with nonempty interior, the GWR-selected witness satisfies
-
-```text
-C(q) = max(64, ceil(0.5 * log(q)^2))
-```
-
-The Prime-Square Proximity Theorem closes the square branch at Cramér scale.
-This bounds the selected-witness offset `w - p`; it does not by itself prove
-RH, PNT, or every classical formulation of Cramér's conjecture for raw gap
-size `q - p`.
+The exact walk has no cutoff premise. Universal bounded compression and
+Prime-Square Proximity remain open. A bounded walk that truncates at
+`C(q) = max(64, ceil(log(q)^2/2))` needs an independent justification
+or exact fallback. The [placement problem](../../PROOF.md#witness-placement)
+concerns the distance to `w`, not the entire gap.
 
 The old fixed cutoff theorem `{2:44, 4:60, 6:60}` is false and invalidated.
 It fails at `q = 24,098,209`, where the square branch gives `E(q) = 72 > 60`.
 The bounded walker no longer treats that fixed map as live.
 
-Falsification scripts provide **audit corroboration** of the proved bound, not
-proof boundaries. Through the direct square-branch audit at `p <= 10^6`, the
+In the finite square audit at `p <= 10^6`, the
 repository tested `78,498` prime squares, found `7,477` violations of the old
 fixed map, and observed maximum square offset `246`.
 
@@ -74,16 +64,19 @@ The compare mode in the recursive walker is the live audit instrument. It runs
 the bounded and unbounded walkers in lockstep and records any bounded miss
 immediately.
 
-See [research/04-bounded-compression/scripts/square_branch_gap_audit.py](research/04-bounded-compression/scripts/square_branch_gap_audit.py), [research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py](research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py), and [research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md](research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md).
+See [research/04-bounded-compression/scripts/square_branch_gap_audit.py](../../research/04-bounded-compression/scripts/square_branch_gap_audit.py), [research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py](../../research/02-gwr-dni/scripts/gwr_dni_recursive_walk.py), and [research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md](../../research/02-gwr-dni/docs/gwr_dni_exact_recursive_prime_walk_note.md).
 
 ## Dominant d=4 Reduction
 
-In the most common selected-integer regime, the gap interior has no prime square. When that square branch is excluded, the implemented score maximizer is exactly the first interior integer with divisor count `4`.
-
-That gives the leading regime a visible mechanism: square exclusion first, then first-`d=4` arrival.
+When the gap contains no prime square and does contain an integer with
+four divisors, the first such integer wins. If neither class occurs,
+the actual minimum is at least 5 and its first occurrence wins.
+The gap from 23 to 29 illustrates the square exception. The integer 25
+beats 26 because it has three divisors. In the gap from 113 to 127,
+the square 121 also beats the earlier four-divisor integer 115.
 
 The stricter semiprime-only slogan is false. A thin prime-cube exception family survives inside the broader `d=4` class.
 
 The dominant `d=4` reduction is exact on full scans through `2x10^7`.
 
-See [research/02-gwr-dni/docs/dominant_d4_arrival_reduction_findings.md](research/02-gwr-dni/docs/dominant_d4_arrival_reduction_findings.md) and [docs/current_headline_results.md](docs/current_headline_results.md).
+See [research/02-gwr-dni/docs/dominant_d4_arrival_reduction_findings.md](../../research/02-gwr-dni/docs/dominant_d4_arrival_reduction_findings.md) and [docs/current_headline_results.md](../current_headline_results.md).

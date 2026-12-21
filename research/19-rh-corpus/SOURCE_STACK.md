@@ -13,7 +13,7 @@ downstream *catalog* layers. They must not drive L1 to L4 research design.
 ```text
 ┌─────────────────────────────────────────────────────────────┐
 │ L1  DIVISOR SOURCE (proved local theorems)                  │
-│     τ(n), gap interiors, GWR, bounded compression, …      │
+│     τ(n), gap interiors, GWR, open position bounds       │
 │     Authority: PROOF.md                                     │
 └───────────────────────────┬─────────────────────────────────┘
                             │
@@ -68,7 +68,7 @@ downstream *catalog* layers. They must not drive L1 to L4 research design.
 
 | Layer | What you get | Typical status | Proves RH? | May drive new work? |
 |-------|--------------|----------------|------------|---------------------|
-| L1 | Integer mechanism | `proved` | No | **Yes** (source) |
+| L1 | Integer mechanism | `proved` / `unresolved` | No | **Yes** (source) |
 | L2 | Coordinate rewrite | `exact` | No | **Yes** (source coords) |
 | L3 | Zeta identities | `exact` | No | **Yes** (compression audit) |
 | L4 | Chamber geometry | `proved` / `measured` | No | **Yes** (source geometry) |

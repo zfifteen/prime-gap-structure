@@ -1,10 +1,13 @@
 # Certified Finite Base Schema (R2)
 
-This schema defines the standard JSON artifact required for any computational enumeration used as a premise in `PROOF.md`. A finite base is considered `finite-certified` only if a corresponding valid JSON certificate and its hashed artifact exist and are reproducible.
+Proof status: non-authoritative research note
+
+This page describes historical finite metadata. The current interval proof
+is independent of these records. See the [integrity note](README.md#historical-certificate-integrity).
 
 ## Objective
 
-To establish a strict epistemic boundary between analytic proofs and finite computations. The universal theorems in `PROOF.md` are completed by the analytic arguments together with the exhaustive verification recorded in the certificates.
+The emitter records supplied counts. An arithmetic replay is a separate check.
 
 ## JSON Schema Requirements
 
@@ -23,12 +26,12 @@ Every certificate must include the following fields:
   - `script_path`: Path to the verification script.
   - `commit_hash`: The Git commit hash of the script at the time of execution.
   - `params`: Any specific CLI arguments or parameters used.
-- `artifact_hash`: (string) The SHA256 hash of the full output table/artifact.
+- `artifact_hash` records the canonical payload digest as specified in `finalize_certificate`.
 - `verified_at`: (string) ISO-8601 timestamp of the verification run.
 
 ## Emission
 
-Regenerate all certificates from pinned `PROOF.md` audit counts:
+The following command overwrites historical files with metadata based on stored counts.
 
 ```bash
 python3 docs/proof-enhancements/scripts/emit_certificates.py

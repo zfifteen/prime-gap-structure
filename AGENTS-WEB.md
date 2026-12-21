@@ -41,8 +41,7 @@ analogies, or explanatory frames).
 - Direct deterministic next-prime theorem: universal under stated hypotheses.
 - GWR / leftmost minimum-divisor maximizer theorem: universal under stated
   hypotheses.
-- Prime-Square Proximity Theorem (dynamic cutoff bound): universal under stated
-  hypotheses; bounds selected-witness offset at Cramér scale.
+- Prime-Square Proximity and universal bounded compression remain open under `PROOF.md`.
 
 Do not re-prove these each session. Do not downgrade to empirical, conjecture,
 heuristic, finite benchmark, audit-only, conditional, "appears", "suggests", or

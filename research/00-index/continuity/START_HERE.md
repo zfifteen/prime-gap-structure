@@ -28,6 +28,17 @@ unchanged**. Pin:
 Other secondary: 50-bit residual pin; square-branch audit relay. Do not let those
 displace the top two without a new principal directive.
 
+## Bulk artifacts and slim clone surface (2026-08-05)
+
+Large experiment dumps, factor-brief evidence trees, and scan checkpoints
+**do not live in git**. They were moved to the sibling store
+`../prime-gap-structure-artifacts` (see its `MANIFEST.md` for sha256 rows).
+
+For tool imports with a 100 MB repo cap (for example Gemini), clone the slim
+surface documented in `docs/repo-size-reduction/SLIM_REMOTE.md` and
+`docs/repo-size-reduction/STATUS.md` (GitHub: `zfifteen/prime-gap-structure-slim`).
+Stay-thin gate: `python3 scripts/check_repo_thinness.py`.
+
 ## First 60 Seconds
 
 1. Read `Agents.md` (repo root).
@@ -130,9 +141,9 @@ The remaining chapter homes are mapped routing surfaces:
 - `research/02-gwr-dni/`: GWR, DNI, recursive walk, and proof/audit surfaces.
 - `research/03-gap-types/`: reduced gap-type model and visual grammar
   surfaces.
-- `research/04-bounded-compression/`: universal bounded compression (proved
-  2026-07-05), Prime-Square Proximity Theorem, fixed-cutoff invalidation, audit
-  corroboration surfaces. PSP 30/30/30 note:
+- `research/04-bounded-compression/` contains open position bounds,
+  fixed-window counterexamples and finite comparisons. The archived
+  July technical note is at
   `research/04-bounded-compression/30-30-30-technical-note/TECHNICAL_NOTE.md`.
 - `research/05-state-budget/`: `d4_count` and state-budget carrier evidence,
   measured only.
@@ -235,16 +246,20 @@ Strongest supported claim:
 RSA moduli do expose deterministic endpoint structure. The 40-bit RSA v2 ladder
 rung is audit-confirmed after reciprocal deadline-signature correction. The
 64-bit rung is audit-confirmed after public mutual certificate closure. The
-50-bit rung stays unresolved before audit and emits no public endpoint class.
+50-bit rung under the v2 runner stayed unresolved; rsa-v3 V3 carrier reciprocal
+closure (2026-08-07) finds the public pair (32047633, 32059651) under
+resolved_by_carrier_reciprocal_closure (measured-on-regime-only / hypothesis).
 ```
 
-Residual codes (measured history; 50-bit always unresolved):
+Residual codes (measured history; V3 resolve path):
 
 ```text
 rsa-v2 runner pin:     unresolved_by_reciprocal_carrier_misalignment
 rsa-v3 after dual-gap D: unresolved_by_first_tail_misalignment
-rsa-v3 live residual R:  unresolved_by_joint_cell_C1T2L1
-  package: research/06-cryptology-rsa/experiments/live-solver/rsa-v3/output/residual_cell_C1T2L1/
+rsa-v3 joint residual R: unresolved_by_joint_cell_C1T2L1
+rsa-v3 V3 carrier reciprocal (2026-08-07): resolved_by_carrier_reciprocal_closure
+  endpoint_class = [32047633, 32059651]
+  package: research/06-cryptology-rsa/experiments/live-solver/rsa-v3/residual_discriminator_v2/
   continuity: research/00-index/continuity/notes/ACTIVE_GOAL_50bit_residual_discriminator.md
 ```
 
@@ -252,7 +267,8 @@ Scope limit:
 
 ```text
 The live ladder is a measured RSA endpoint-structure result. It is not a
-universal RSA-scale theorem. Residual maps (D, residual cell R) are hypothesis.
+universal RSA-scale theorem. Residual maps (D, residual cell R) remain hypothesis.
+V3 path is measured-on-regime-only / hypothesis; not a factorisation claim.
 ```
 
 Live resolver predicate:
@@ -375,76 +391,20 @@ reframe GWR inference.
 
 ## Current Bounded Compression Branch State
 
-As of 2026-07-05, the square-branch bounded compression obligation is formally closed.
+Universal bounded compression and Prime-Square Proximity remain open.
+[PROOF.md](../../../PROOF.md#witness-placement) separates the maximizer
+theorem from the proposed bounds on the winner's position. The
+[counterexample at position 134](../../../PROOF.md#a-counterexample-to-the-fixed-window)
+rules out a universal `K=128` for minimum 4 and satisfies `C(q)=1589`.
 
-The theorem is PROVED via the near-root exclusion bound, mathematically establishing that nonsymmetric M-rough composite rows cannot perfectly tile the gap without occupying the forbidden continuous square-root-width band immediately below `r`. The modulus-link structure must intersect.
+The [interval comparison](../../../PROOF.md#earlier-integers) establishes
+the strict earlier score margin without a finite base. The Lean audit
+still assumes `EarlierSideClosed`. The old square argument does not
+establish `SquareBranchCapacityContra`. See the
+[assumptions](../../../docs/proof-enhancements/lean-readiness.md).
 
-Historical handoff (pre-2026-07-05):
-
-```text
-research/04-bounded-compression/docs/session_handoff_2026-05-09.md
-```
-
-The bounded GWR/DNI compression branch started from:
-
-```text
-research/04-bounded-compression/docs/dynamic_cutoff_conjecture/index.html
-```
-
-Strongest supported frame (2026-07-05):
-
-```text
-The unbounded DNI/GWR transition is exact by construction. Universal bounded
-compression is proved: every selected interior witness occurs before
-C(q) = max(64, ceil(0.5 * log(q)^2)). The Prime-Square Proximity Theorem
-closes the square branch. Authority: PROOF.md.
-```
-
-The branch spine is:
-
-```text
-square exclusion -> first-d=4 arrival -> dynamic cutoff extremal law ->
-bounded recursive prime walk
-```
-
-The first executable artifact for this branch is:
-
-```text
-research/04-bounded-compression/scripts/bounded_compression_falsification_runner.py
-```
-
-Its narrow contract is to compare each exact unbounded GWR/DNI witness against
-`C(q) = max(64, ceil(0.5 * log(q)^2))`, then emit the first failure or the
-finite certified surface with max witness offset, max cutoff utilization,
-extremal `q`, and square obstruction metadata.
-
-Preserve the state separation:
-
-- proved: divisor-count next-prime theorem and GWR selected-integer theorem in
-  `PROOF.md`;
-- proved: finite bounded-compression base below `exp(16)`, with max selected
-  witness offset `60`;
-- proved: residual `K = 128` first-d4 branch-elimination theorem for retained
-  odd adjacent residual classes;
-- proved: square-branch characterization
-  `s^2 < P(r^2) < r^2`;
-- measured: no bounded-vs-unbounded counterexample through `q <= 10^7`;
-- measured: no square dynamic-cutoff counterexample through odd prime-square
-  roots `r <= 100,000,000`;
-- measured: no square dynamic-cutoff counterexample through odd prime-square
-  roots `100,000,001 <= r <= 200,000,000`;
-- invalidated: fixed cutoff map `{2:44, 4:60, 6:60}`;
-- proved: the Prime-Square Proximity Theorem
-  `r^2 - p <= C(q)` (2026-07-05);
-- proved: universal bounded compression at Cramér scale across all branches
-  (`PROOF.md` Document Status); bounds selected-witness offset `w - p`, not RH/PNT
-  or every classical Cramér formulation for raw gap size `q - p`.
-
-PSP three-layer technical note (plain prose, SVG, formal treatment):
-
-```text
-research/04-bounded-compression/30-30-30-technical-note/TECHNICAL_NOTE.md
-```
+The [research chapter](../../04-bounded-compression/README.md) links the
+finite checks, failed fixed cutoffs and three outstanding placement cases.
 
 ## Current State-Budget Hidden-State Branch
 

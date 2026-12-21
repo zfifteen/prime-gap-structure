@@ -15,7 +15,8 @@ Full narrative: [FINDINGS.md](FINDINGS.md) · claims: [HYPOTHESIS.md](HYPOTHESIS
 | U3 unique high floor short | holds | **holds** |
 | U4 square long unique | contrast ok | missing on ladder sample |
 | Dichotomy as theorem | not claimed | not claimed |
-| GWR / NLS / compression | theorem | theorem |
+| GWR / NLS | theorem | theorem |
+| Left compression \(w - p \le C(q)\) | open (universal bounded compression conjecture) | open (universal bounded compression conjecture) |
 
 ---
 

@@ -46,7 +46,8 @@ Program-style decade ladder: **256 consecutive primes per decade**, decades **\(
 
 ## Non-claims
 
-- GWR / NLS / left compression: **theorem** (`PROOF.md`).
+- GWR / NLS: **theorem** (`PROOF.md`).
+- Left compression \(w - p \le C(q)\): **open** (universal bounded compression conjecture, `PROOF.md`).
 - Residual-mean elevation: **already falsified**.
 - Dual right-pin as universal rule: **already falsified**.
 - Program verified / validated: **forbidden** without executed \(10^{18}\) surface.

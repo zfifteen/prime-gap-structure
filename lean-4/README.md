@@ -1,10 +1,14 @@
 # PGS Lean 4 Formalization
 
-**✅ Status: Program DoD met (M0–M5, 2026-07-23). Build green and smoke test passing.**
+**Scope of the July 2026 audit.** M0 through M5 record the build and
+smoke tests at that time. See [the peer record](peer/M5_DOD_ACCEPT.md)
+and [current theorem status](../PROOF.md).
 
-`lake build` succeeds; `lake env lean smoke-test.lean` passes. Core path has 0 `sorry`. Finite bases live in `PGS/FiniteBases.lean`. Peer accept: `peer/M5_DOD_ACCEPT.md`. Mathlib `v4.30.0` pin.
-
-This directory contains the machine-checked Lean 4 formalization of the core Prime Gap Structure (PGS) theorems from `PROOF.md`.
+The interval argument now proves the earlier comparison in prose.
+`leftmost_min_tau_maximizer` still takes `EarlierSideClosed`. Universal
+bounded compression and Prime-Square Proximity remain open. The Lean
+implications take explicit hypotheses, including `AnalyticUBCClosure`
+and `SquareBranchCapacityContra`. See [the assumption map](../docs/proof-enhancements/lean-readiness.md).
 
 ## Guiding Principle (Non-Negotiable)
 
@@ -12,7 +16,7 @@ This is a **downstream verification and audit layer only**.
 
 - It translates proved statements from `PROOF.md` into dependent type theory for mechanical checking.
 - It **never** generates PGS outputs, selects primes, or participates in the active generator.
-- All work follows PGS-first reasoning and strict state separation per `docs/AGENTS.md` and the continuity contract.
+- All work follows PGS-first reasoning and strict state separation per `../AGENTS.md` and the continuity contract.
 
 ## Current Structure (Verified Working)
 
@@ -21,7 +25,7 @@ This is a **downstream verification and audit layer only**.
 - `PGS/ChamberReset.lean`. Rule X replay types; **L4 audit demotion proved**
 - `PGS/NextPrime.lean`: weak L_FCL exports; **L5 closed** (weak_lfcl_ruleX_forces_next_prime proved as Lean mirror under hypotheses)
 - `PGS/GWR.lean`. **M3 closed** — Ordered Comparison + Interior Maximizer (`leftmost_min_tau_maximizer`); earlier side named hyp / prime-square case discharged
-- `PGS/BoundedCompression.lean`. **M4 closed** — non-vacuous `dynamicCutoff`; UBC + Prime-Square Proximity under named finite-base / capacity premises (empty shell removed)
+- `PGS/BoundedCompression.lean` gives M4 implications under analytic, capacity and finite hypotheses.
 - `PGS/FiniteBases.lean`. **M5 closed** — certificate-aligned finite-base hypothesis bundles (`FiniteBaseBundle`)
 - `smoke-test.lean`. Automated verification that the library loads and basic defs work
 - `peer/M5_DOD_ACCEPT.md`. Program D1–D7 peer accept
@@ -32,16 +36,47 @@ This is a **downstream verification and audit layer only**.
 
 ## How to Build & Verify
 
-```bash
-# Recommended
-bash ../scripts/lean4-cache-build.sh
+**Fresh clone (default, zero extra configuration):**
 
-# Or manual
+```bash
+cd lean-4
+lake build
+lake env lean smoke-test.lean
+```
+
+Lake creates `lean-4/.lake/` inside the repo automatically. No symlinks, env vars,
+or external directories are required.
+
+**Recommended helper (same default paths):**
+
+```bash
+bash ../scripts/lean4-cache-build.sh
+```
+
+Or manual rebuild:
+
+```bash
 cd lean-4
 rm -rf .lake/build
 lake build
 lake env lean smoke-test.lean
 ```
+
+### Optional: park `.lake` outside the repo (disk / IDE only)
+
+Some machines keep Mathlib and Lake build trees outside the working tree via a
+symlink so the checkout stays smaller on disk. **This is optional.** New users
+must not run it unless they want that layout.
+
+```bash
+# From repo root — only if you want external bulk storage
+bash scripts/link-local-bulk.sh
+# optional: also link media/
+bash scripts/link-local-bulk.sh --with-media
+```
+
+Default bulk root: `~/IdeaProjects/pgs-local-bulk` (override with `PGS_LOCAL_BULK`).
+After linking, `lake build` still uses `lean-4/.lake` as usual (symlink target).
 
 ## Verified Smoke Test Output
 

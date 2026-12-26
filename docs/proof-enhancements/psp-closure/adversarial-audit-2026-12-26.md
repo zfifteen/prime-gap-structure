@@ -183,8 +183,37 @@ the activated prefix only, or `sqrt(row)` rather than `r` as plausible
 candidates, or the claim is narrower than its wording.
 
 This matters because the collision is the strongest argument on record that
-aggregate block data cannot determine the endpoint. **Unresolved.** Pinning the
-definitions is the first task for the next session.
+aggregate block data cannot determine the endpoint.
+
+### Reconciliation attempt, later the same day
+
+We tried to find a reading under which the two roots agree. Seven quantities
+were computed under two scopings, the full block of 94 rows and the activated
+prefix alone:
+
+| quantity | all 94 rows | activated prefix |
+| --- | --- | --- |
+| rows | 94 vs 94 | 24 vs 14 |
+| total prime power multiplicity | 282 vs 296 | 71 vs 51 |
+| components above the root | 72 vs 65 | 18 vs 8 |
+| components above the row square root | 72 vs 65 | 18 vs 8 |
+| total bit budget | 2772 vs 2788 | 707 vs 416 |
+| components above M | 139 vs 145 | 37 vs 22 |
+| distinct exponent patterns | 12 vs 14 | 6 vs 7 |
+
+**No reading agrees.** The only quantities that match are the dynamic cutoff
+189 and the row count 94, and every prime root in the sixteen thousands shares
+those, since `C` depends only on `ln(r^2)`. Two nearby roots agreeing on them
+says nothing. The activated prefixes differ in size outright, 24 rows against
+14, which follows from the offsets 50 and 30 and rules out that scoping
+directly.
+
+**Status: the claim appears overstated rather than merely underspecified.**
+Fourteen readings were tried and none reconciles the pair. The December 24 note
+may use a definition outside this set, so the item stays open rather than
+invalidated, but any argument leaning on the collision should be treated as
+unsupported until a definition is produced under which the two blocks agree on
+something that nearby roots do not share by construction.
 
 ## 6. Protocol and reproducibility
 

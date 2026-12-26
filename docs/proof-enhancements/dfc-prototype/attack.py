@@ -100,6 +100,51 @@ def main():
         c["smooth_bound"] = 2
     case("smooth bound reduced to 2", shrink_smooth_bound)
 
+    # Cases below were added after Gemini's audit of 2026-12-26, which found
+    # that an unvalidated exponent field lets r ** e become a float and the
+    # product comparison leave exact integer arithmetic.
+
+    def negative_exponent_exhibited(c):
+        f = c["rows"][str(w - p)]["factorization"]
+        c["rows"][str(w - p)]["factorization"] = [
+            [f[0][0], 1], [f[1][0], 1], ["3", -1], ["5", -1]]
+    case("negative exponents in the winner decomposition", negative_exponent_exhibited)
+
+    def negative_exponent_pratt(c):
+        k = str(p)
+        if k in c["primality"]:
+            fs = c["primality"][k]["factors"]
+            c["primality"][k]["factors"] = fs + [["3", -1]]
+    case("negative exponent in a Pratt factor list", negative_exponent_pratt)
+
+    def zero_exponent_exhibited(c):
+        f = c["rows"][str(w - p)]["factorization"]
+        c["rows"][str(w - p)]["factorization"] = f + [["3", 0]]
+    case("zero exponent padded into the winner decomposition", zero_exponent_exhibited)
+
+    def duplicate_pratt_factor(c):
+        k = str(p)
+        if k in c["primality"]:
+            fs = c["primality"][k]["factors"]
+            c["primality"][k]["factors"] = fs + [list(fs[0])]
+    case("duplicate factor in a Pratt list", duplicate_pratt_factor)
+
+    def negative_smooth_bound(c):
+        c["smooth_bound"] = -1
+    case("negative smooth bound", negative_smooth_bound)
+
+    def huge_smooth_bound(c):
+        c["smooth_bound"] = 10 ** 10
+    case("smooth bound set to 1e10 for memory exhaustion", huge_smooth_bound)
+
+    def float_forged_pratt(c):
+        # the mechanism Gemini described: a product that only equals n - 1
+        # once it has left integer arithmetic
+        k = str(p)
+        if k in c["primality"]:
+            c["primality"][k]["factors"] = [[str(2 ** 61), 1], ["2", -1]]
+    case("Pratt list forged to match only in floating point", float_forged_pratt)
+
     width = max(len(n) for n, _ in cases)
     failures = 0
     for name, c in cases:

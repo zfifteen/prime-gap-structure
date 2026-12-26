@@ -55,8 +55,20 @@ Repository pinned at
 <div class="card warn">
 <h3>Your job is to break this</h3>
 <p>The claims below are stated so they can be falsified individually. Section 6 lists the attacks
-worth trying and names the two most likely to succeed. Section 7 records two errors made during
-the build so you can confirm they were actually fixed.</p>
+worth trying. Section 7 records the errors found so far, including one soundness bug found by an
+outside reviewer, so you can confirm each was actually fixed.</p>
+</div>
+
+<div class="card good">
+<h3>Revision 2, after an audit by Gemini</h3>
+<p>Gemini audited revision 1 on 2026-12-26 and found a genuine soundness bug: the exponent field in
+<code>pratt_verify</code> and <code>exhibited_tau_exact</code> was unvalidated, so a negative
+exponent made <code>r ** e</code> a float, carried the running product out of exact integer
+arithmetic, and let a forged factor list compare equal to the target whenever that target was
+exactly representable. Confirmed, fixed, and now covered by the tamper suite. Gemini also
+reported two denial of service vectors through an unvalidated smooth bound. Details in Section 7.
+Its audit of the other five attack vectors in Section 6 found them sound, and those verdicts are
+recorded inline there.</p>
 </div>
 
 <h2>1. What is being prototyped</h2>
@@ -193,33 +205,55 @@ bytes. That gap is the repository's own fixture from
 <a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md#L465-L470">PROOF.md L465-L470</a>.</p>
 </div>
 
-<p>Tamper suite: 11 of 11 corrupted certificates rejected, including a non-coprime decomposition
-crafted to inflate the L5 bound, a truncated Pratt factor list, and a reduced smooth bound.</p>
+<p>Tamper suite: <strong>18 of 18</strong> corrupted certificates rejected, including a
+non-coprime decomposition crafted to inflate the L5 bound, a truncated Pratt factor list, negative
+and zero exponents in both certificate positions, a Pratt list forged to match only in floating
+point, and both smooth bound denial of service vectors.</p>
 
 <h2>6. What to attack</h2>
-<p>Ranked by estimated likelihood of finding something.</p>
+<p>Ranked by estimated likelihood of finding something. Gemini's audit verdicts from 2026-12-26 are
+recorded inline. Those marked sound have had one independent review and are the harder targets;
+a second reviewer disagreeing with any of them is a useful finding.</p>
 
 <ol class="rank">
 <li><strong>The threshold encoding.</strong> Is <code>tau &gt;= d+1</code> before <code>w</code> and
 <code>tau &gt;= d</code> after <code>w</code>, plus <code>tau(w) = d</code>, exactly equivalent to the
-Gap Winner Rule statement? If it is not, everything above certifies the wrong thing.</li>
+Gap Winner Rule statement? If it is not, everything above certifies the wrong thing.
+<em>Gemini: sound. With <code>d &gt;= 3</code> every interior row is composite, so the endpoints are
+strictly consecutive, <code>d</code> is the global interior minimum and <code>w</code> is its first
+attainment.</em></li>
 <li><strong><code>smooth_split</code> early exit.</strong> The loop breaks when <code>p*p &gt; m</code>
 with <code>m &gt; 1</code>. The argument for soundness is that all smaller primes were fully divided
 out, so <code>m</code> is then prime and the reported <code>tau_s</code> is complete. Check that
-against the code, including the case where <code>m</code> reaches 1.</li>
+against the code, including the case where <code>m</code> reaches 1.
+<em>Gemini: sound. All primes below <code>p</code> are fully divided out, so
+<code>gcd(s, m) = 1</code> holds unconditionally and L1 is preserved even when <code>m</code> is
+itself a prime in the sieve list. The <code>m == 1</code> case was a performance nit only and is
+now an early break.</em></li>
 <li><strong>L5 with repeated or nested parts.</strong> The verifier checks pairwise gcd and the
 product. Construct a decomposition that passes both and still overstates <code>tau</code>. This is
-the newest lemma in the stack.</li>
+the newest lemma in the stack.
+<em>Gemini: sound. The four checks together force disjoint prime supports, so the bound holds with
+no primality check.</em></li>
 <li><strong>Fermat direction.</strong> <code>fermat_composite</code> returns true only when some base
 fails. Confirm no path treats a Fermat <em>pass</em> as evidence of primality. A Carmichael number
-should still be handled correctly, since passing simply yields the L4 bound of 2.</li>
+should still be handled correctly, since passing simply yields the L4 bound of 2.
+<em>Gemini: sound. A Fermat failure is a complete compositeness witness, and a pass falls back to
+L4.</em></li>
 <li><strong>Pratt recursion.</strong> Depth limit, the leaf cutoff at <code>2^20</code>, and whether
-a malicious certificate can make the leaf test accept a composite.</li>
+a malicious certificate can make the leaf test accept a composite.
+<em>Gemini: this is where the soundness bug was. The leaf cutoff uses exact trial division to
+<code>isqrt</code> and the depth cap fails closed; the exponent field was the hole. Fixed in
+revision 2.</em></li>
 <li><strong>Claim-level substitution.</strong> <code>p</code>, <code>q</code>, <code>w</code>,
-<code>d</code> are the statement, not evidence. The tamper suite covers four such cases; find a fifth.</li>
+<code>d</code> are the statement, not evidence. The tamper suite covers four such cases; find a fifth.
+<em>Gemini: sound. <code>p &lt; w &lt; q</code>, <code>q &gt; p + 1</code> and <code>d &gt;= 3</code>
+are all enforced and the endpoints are verified directly.</em></li>
 </ol>
 
-<h2>7. Two errors made during the build</h2>
+<h2>7. Errors found so far</h2>
+
+<h3>Found during the build, by the author</h3>
 <div class="card warn">
 <p>The first draft emitted a Pratt certificate for every cofactor that looked prime, producing 164
 primality trees and a 34,666 byte certificate, larger than the baseline. Both errors were the same
@@ -227,6 +261,32 @@ mistake in different places: <strong>proving a lower bound never requires knowin
 prime.</strong> L4 gives 2 for free, and L5 needs coprimality rather than primality. Fixing both
 took the certificate to 13 Pratt trees and 4,595 bytes. If that confusion is still present anywhere,
 that is a real finding.</p>
+</div>
+
+<h3>Found by Gemini in revision 1: a soundness bug</h3>
+<div class="card warn">
+<p><strong>Unvalidated exponents allowed a float-rounding forgery.</strong>
+<code>coprime_tau_lower</code> checked <code>e &gt;= 1</code>, but <code>pratt_verify</code> and
+<code>exhibited_tau_exact</code> did not. In Python <code>r ** e</code> with <code>e &lt; 0</code>
+returns a float, which silently carries the running product out of integer arithmetic. The
+comparison <code>prod == n - 1</code> then succeeds for any target exactly representable as a
+double, letting a forged factor list stand in for the real factorization of <code>n - 1</code> and
+defeating the Pratt order argument. A negative exponent also corrupts <code>tau *= e + 1</code>,
+since two parts at <code>e = -2</code> leave the product positive.</p>
+<p>Confirmed directly before fixing. A negative exponent does coerce the accumulator to float, and
+<code>(2**61) * (2**-1)</code> does compare exactly equal to <code>2**60</code>, which is above the
+53 bit line.</p>
+<p><strong>Fix:</strong> both functions now require <code>e &gt;= 1</code> and assert the product
+never left <code>int</code>. <code>pratt_verify</code> also rejects a repeated factor, keeping the
+format canonical. Three tamper cases cover the vector, including a Pratt list forged to match only
+in floating point.</p>
+</div>
+
+<h3>Also found by Gemini: two denial of service vectors</h3>
+<div class="card warn">
+<p><code>smooth_bound</code> went straight to <code>sieve</code> unvalidated, so a negative value
+crashed <code>isqrt</code> and a large one exhausted memory. The verifier now requires
+<code>2 &lt;= bound &lt;= 10^6</code>. Both vectors are in the tamper suite.</p>
 </div>
 
 <h2>8. The open question this raises</h2>
@@ -251,12 +311,13 @@ affected.
 controls theorem status and is untouched by this work. The Prime-Square Proximity and universal
 bounded compression conjectures remain open and nothing here bears on them.</p>
 
-<p>Not done: no formal proof of completeness or soundness, no Lean, no adversarial review beyond the
-11 cases in <code>attack.py</code>, no testing at the <code>10^18</code> evidence surface the
-repository requires for program-level language, and no human review.</p>
+<p>Not done: no formal proof of completeness or soundness, no Lean, no adversarial review beyond
+one outside audit and the 18 cases in <code>attack.py</code>, no testing at the <code>10^18</code>
+evidence surface the repository requires for program-level language, and no human review.</p>
 
-<p class="meta">Generated 2026-12-26. Measured results in Section 5 are reproducible with the three
-commands in Section 4.</p>
+<p class="meta">Revision 2, 2026-12-26, incorporating an audit by Gemini whose soundness finding is
+recorded in Section 7. Measured results in Section 5 are reproducible with the three commands in
+Section 4.</p>
 
 </main>
 </body>

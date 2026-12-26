@@ -25,6 +25,7 @@ import sys
 from math import gcd, isqrt
 
 FERMAT_BASES = (2, 3, 5, 7, 11, 13)
+MAX_SMOOTH_BOUND = 10 ** 6
 
 
 # ---------------------------------------------------------------- utilities
@@ -81,9 +82,21 @@ def pratt_verify(n, certs, depth=0):
     a = int(entry["base"])
     factors = [(int(r), int(e)) for r, e in entry["factors"]]
 
+    # Exponents must be positive integers. A negative exponent makes r ** e a
+    # float, which silently turns the product below into floating point and
+    # lets a forged factor list compare equal to n - 1 whenever n - 1 happens
+    # to be exactly representable. Reported by Gemini, 2026-12-26.
     prod = 1
+    seen = set()
     for r, e in factors:
+        require(e >= 1, "pratt exponent %d for factor %d of %d - 1 is not "
+                        "a positive integer" % (e, r, n))
+        require(r > 1, "pratt factor %d of %d - 1 is not above 1" % (r, n))
+        require(r not in seen,
+                "pratt factor %d of %d - 1 is listed twice" % (r, n))
+        seen.add(r)
         prod *= r ** e
+    require(isinstance(prod, int), "pratt product for %d left integer arithmetic" % n)
     require(prod == n - 1,
             "pratt factors of %d - 1 multiply to %d, not %d" % (n, prod, n - 1))
 
@@ -118,7 +131,9 @@ def smooth_split(n, primes):
     tau_s = 1
     m = n
     for p in primes:
-        if p * p > m and m > 1:
+        if m == 1:
+            break
+        if p * p > m:
             break
         if m % p == 0:
             e = 0
@@ -178,6 +193,8 @@ def coprime_tau_lower(n, entry):
                     "parts %d and %d of %d share a factor" % (b, b2, n))
         prod *= b ** e
         bound *= e + 1
+    require(isinstance(prod, int),
+            "the product for %d left integer arithmetic" % n)
     require(prod == n,
             "the decomposition of %d multiplies to %d" % (n, prod))
     return bound
@@ -195,12 +212,18 @@ def exhibited_tau_exact(n, entry, certs):
     seen = set()
     for b, e in factors:
         require(b > 1, "exhibited factor %d of %d is not above 1" % (b, n))
+        # Same float coercion hazard as in pratt_verify, and a negative
+        # exponent also corrupts the running tau through e + 1.
+        require(e >= 1, "exhibited exponent %d for factor %d of %d is not "
+                        "a positive integer" % (e, b, n))
         require(b not in seen, "exhibited factor %d of %d repeats" % (b, n))
         seen.add(b)
         require(pratt_verify(b, certs),
                 "exhibited factor %d of %d is not proved prime" % (b, n))
         prod *= b ** e
         tau *= e + 1
+    require(isinstance(prod, int),
+            "exhibited product for %d left integer arithmetic" % n)
     require(prod == n,
             "exhibited factorization of %d multiplies to %d" % (n, prod))
     return tau
@@ -217,6 +240,12 @@ def verify(cert):
     certs = cert["primality"]
     rows = cert.get("rows", {})
     bound = int(cert["smooth_bound"])
+
+    # An unvalidated bound is a denial of service: a negative value crashes
+    # isqrt and a huge one exhausts memory in sieve. Reported by Gemini.
+    require(2 <= bound <= MAX_SMOOTH_BOUND,
+            "smooth bound %d is outside the permitted range 2 to %d"
+            % (bound, MAX_SMOOTH_BOUND))
 
     require(p < w < q, "w is outside the open interval")
     require(q > p + 1, "the interval is empty")

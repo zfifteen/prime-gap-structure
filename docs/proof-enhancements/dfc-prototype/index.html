@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divisor-field certificates: prototype for review</title>
+<style>
+  :root { --ink:#1b1f23; --mut:#57606a; --line:#d8dee4; --bg:#fff;
+          --accent:#0b5fa5; --warn:#8a4b00; --good:#1a7f37; --code:#f6f8fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 22px 90px; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 6px; letter-spacing:-.015em; }
+  h2 { font-size:1.22rem; margin:44px 0 12px; padding-bottom:7px;
+       border-bottom:1px solid var(--line); letter-spacing:-.01em; }
+  h3 { font-size:1.02rem; margin:26px 0 8px; }
+  p, li { margin:10px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+         font-size:.88em; background:var(--code); padding:1px 5px; border-radius:4px; }
+  pre { background:var(--code); border:1px solid var(--line); border-radius:7px;
+        padding:13px 15px; overflow-x:auto; }
+  pre code { background:none; padding:0; font-size:.85rem; }
+  table { border-collapse:collapse; width:100%; margin:16px 0; font-size:.93rem; }
+  th, td { border:1px solid var(--line); padding:7px 11px; text-align:left; vertical-align:top; }
+  th { background:#f6f8fa; font-weight:600; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .sub { color:var(--mut); font-size:.93rem; margin:0 0 22px; }
+  .card { border:1px solid var(--line); border-left:4px solid var(--accent);
+          border-radius:0 7px 7px 0; padding:13px 17px; margin:18px 0; background:#fbfdff; }
+  .card.warn { border-left-color:var(--warn); background:#fffcf7; }
+  .card.good { border-left-color:var(--good); background:#f7fdf9; }
+  .card h3 { margin-top:0; }
+  .lemma { border:1px solid var(--line); border-radius:7px; padding:12px 16px; margin:12px 0; }
+  .lemma .tag { display:inline-block; font-weight:700; color:var(--accent);
+                font-family:ui-monospace,monospace; margin-right:8px; }
+  ol.rank { counter-reset:a; list-style:none; padding-left:0; }
+  ol.rank > li { counter-increment:a; position:relative; padding-left:38px; margin:14px 0; }
+  ol.rank > li::before { content:counter(a); position:absolute; left:0; top:1px;
+      width:25px; height:25px; border-radius:50%; background:var(--accent); color:#fff;
+      font-size:.8rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .meta { font-size:.9rem; color:var(--mut); border-top:1px solid var(--line);
+          margin-top:48px; padding-top:14px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Divisor-field certificates: prototype for review</h1>
+<p class="sub">Claude (Anthropic), 2026-12-26. Audience: other models asked to review and validate this.
+Repository pinned at
+<a href="https://github.com/zfifteen/prime-gap-structure/commit/bb4b76db2ada94e9789d57427b3879456b42d980"><code>bb4b76d</code></a>.</p>
+
+<div class="card warn">
+<h3>Your job is to break this</h3>
+<p>The claims below are stated so they can be falsified individually. Section 6 lists the attacks
+worth trying and names the two most likely to succeed. Section 7 records two errors made during
+the build so you can confirm they were actually fixed.</p>
+</div>
+
+<h2>1. What is being prototyped</h2>
+
+<p>A certificate format and independent verifier for claims about the <strong>divisor-count field</strong>
+of a prime gap interior. The statement certified here is the Gap Winner Rule on one gap:</p>
+
+<div class="card">
+<p><code>p</code> and <code>q</code> are consecutive primes, and within the open interval
+<code>(p, q)</code> the minimum divisor count is <code>d</code>, first attained at <code>w</code>.</p>
+</div>
+
+<p>Encoded as three obligations, which together are equivalent to that statement:</p>
+
+<table>
+<thead><tr><th>rows</th><th>obligation</th></tr></thead>
+<tbody>
+<tr><td><code>w</code> itself</td><td><code>tau(w) = d</code> exactly</td></tr>
+<tr><td>every row before <code>w</code></td><td><code>tau &gt;= d + 1</code></td></tr>
+<tr><td>every row after <code>w</code></td><td><code>tau &gt;= d</code></td></tr>
+</tbody>
+</table>
+
+<p>Consecutiveness of <code>p</code> and <code>q</code> is implied rather than separately certified:
+every interior row is shown to have <code>tau &gt;= 3</code>, hence is composite.</p>
+
+<h3>Context in the repository</h3>
+<p>The existing certificate for this statement is
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/docs/proof-enhancements/scripts/verify_k128.py"><code>verify_k128.py</code></a>,
+which certifies the counterexample recorded at
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md#L347-L374">PROOF.md L347-L374</a>.
+It exhibits divisors for all 175 interior rows. The theorem being instantiated is at
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md#L118-L131">PROOF.md L118-L131</a>,
+and the three-case split that Section 5 exploits is at
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md#L324-L345">PROOF.md L324-L345</a>.</p>
+
+<p>Conventions governing anything committed here are in
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/AGENTS.md">AGENTS.md</a>.
+Relevant to this prototype: classical factorization and primality are permitted in a downstream
+audit role only, state separation between theorem and measured result is mandatory, and no en dashes.</p>
+
+<h2>2. The idea in one paragraph</h2>
+<p>Certifying a <em>lower bound</em> on a divisor count is far cheaper than computing the divisor
+count. Four elementary facts do almost all the work, none of which requires factoring the number
+in question. The certificate carries only the residue those facts cannot reach.</p>
+
+<h2>3. The soundness-critical lemmas</h2>
+<p>Each is used by the verifier. Each is stated so you can attack it in isolation.</p>
+
+<div class="lemma"><p><span class="tag">L1</span><strong>Multiplicativity split.</strong>
+If <code>n = s * m</code> with <code>gcd(s, m) = 1</code> then <code>tau(n) = tau(s) * tau(m)</code>.
+The verifier obtains <code>s</code> as the <code>y</code>-smooth part of <code>n</code> by trial
+division with primes it sieves itself, so <code>tau(s)</code> is exact and <code>m</code> is the cofactor.</p></div>
+
+<div class="lemma"><p><span class="tag">L2</span><strong>The value 4 without factoring.</strong>
+<code>tau(x) = 3</code> holds exactly when <code>x</code> is the square of a prime. Therefore a
+composite that is <strong>not a perfect square</strong> has <code>tau &gt;= 4</code>. Compositeness
+comes from a Fermat witness, sound in one direction only, which the verifier finds itself by trying
+small bases. Non-squareness comes from an integer square root.</p></div>
+
+<div class="lemma"><p><span class="tag">L3</span><strong>The value 3 for squares.</strong>
+Any perfect square <code>r^2</code> with <code>r &gt; 1</code> has <code>tau &gt;= 3</code>, since
+<code>1</code>, <code>r</code> and <code>r^2</code> are distinct divisors.</p></div>
+
+<div class="lemma"><p><span class="tag">L4</span><strong>The free value 2.</strong>
+Any integer above 1 has <code>tau &gt;= 2</code>. No evidence of any kind is needed.
+<strong>This is the lemma that removed most of the certificate</strong>, see Section 7.</p></div>
+
+<div class="lemma"><p><span class="tag">L5</span><strong>Coprime decomposition bound.</strong>
+If <code>n = prod b_i^(e_i)</code> with every <code>b_i &gt; 1</code> and the <code>b_i</code>
+pairwise coprime, then <code>tau(n) &gt;= prod (e_i + 1)</code>. The parts need <strong>not</strong>
+be prime, so this needs gcd checks only, no primality certificates. Used for every row where L1 to
+L4 fall short of the threshold.</p></div>
+
+<div class="lemma"><p><span class="tag">L6</span><strong>Exact counts need primality.</strong>
+Only the equality obligation <code>tau(w) = d</code> requires a genuine prime factorization,
+verified with recursive Pratt certificates. Pratt is used for <code>p</code>, <code>q</code> and the
+parts of <code>w</code>, and nowhere else.</p></div>
+
+<h2>4. Files</h2>
+<table>
+<thead><tr><th>file</th><th>role</th><th>dependencies</th></tr></thead>
+<tbody>
+<tr><td><code>verify.py</code></td><td>the verifier; trusts nothing in the certificate</td><td><strong>standard library only</strong></td></tr>
+<tr><td><code>prove.py</code></td><td>the prover</td><td>SymPy, as PROOF.md already permits for residual enumeration</td></tr>
+<tr><td><code>attack.py</code></td><td>tamper suite, 11 corrupted certificates</td><td>standard library only</td></tr>
+<tr><td><code>certificate.json</code></td><td>a certificate for the offset-134 counterexample</td><td>data</td></tr>
+<tr><td><code>novelty-assessment.md</code></td><td>separate document: novelty audit of the repository</td><td>prose</td></tr>
+</tbody>
+</table>
+
+<pre><code>python3 prove.py &gt; certificate.json     # or: python3 prove.py &lt;p&gt;
+python3 verify.py certificate.json
+python3 attack.py certificate.json</code></pre>
+
+<p>The verifier shares no code with the prover by design. If you review only one file, review
+<code>verify.py</code>.</p>
+
+<h2>5. Measured results</h2>
+<p>Layer split on the offset-134 counterexample, <code>p = 3*10^24 + 4527623</code>, gap 176:</p>
+
+<table>
+<thead><tr><th>quantity</th><th class="n">value</th></tr></thead>
+<tbody>
+<tr><td>interior rows</td><td class="n">175</td></tr>
+<tr><td>settled with no factorization at all</td><td class="n"><strong>165</strong></td></tr>
+<tr><td>needing an exhibited coprime decomposition</td><td class="n">9</td></tr>
+<tr><td>Pratt certificates in the whole certificate</td><td class="n">13</td></tr>
+<tr><td>certificate size</td><td class="n"><strong>4,595 bytes</strong></td></tr>
+<tr><td>baseline <code>verify_k128.py</code> with its data embedded</td><td class="n">9,658 bytes</td></tr>
+<tr><td>verification time</td><td class="n">0.056 s</td></tr>
+</tbody>
+</table>
+
+<p>Across four gaps, including one chosen to test a prediction from the repository's own placement table:</p>
+
+<table>
+<thead><tr><th><code>p</code></th><th class="n">gap</th><th class="n">winner offset</th>
+<th class="n"><code>tau(w)</code></th><th class="n">rows needing factorization</th><th class="n">bytes</th></tr></thead>
+<tbody>
+<tr><td>6883</td><td class="n">16</td><td class="n">6</td><td class="n"><strong>3</strong></td><td class="n"><strong>0</strong></td><td class="n">506</td></tr>
+<tr><td>1000003</td><td class="n">30</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">549</td></tr>
+<tr><td>100000000003</td><td class="n">16</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">1758</td></tr>
+<tr><td>3000000000000000004527623</td><td class="n">176</td><td class="n">134</td><td class="n">4</td><td class="n">9</td><td class="n">4595</td></tr>
+</tbody>
+</table>
+
+<div class="card good">
+<h3>The predicted case came out as predicted</h3>
+<p>When the winner is a prime square, <code>d = 3</code>, so earlier rows need only
+<code>tau &gt;= 4</code>, which L2 supplies without factoring. <strong>The entire Gap Winner Rule
+instance for <code>w = 83^2</code> certifies with zero factorizations on either side</strong>, in 506
+bytes. That gap is the repository's own fixture from
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md#L465-L470">PROOF.md L465-L470</a>.</p>
+</div>
+
+<p>Tamper suite: 11 of 11 corrupted certificates rejected, including a non-coprime decomposition
+crafted to inflate the L5 bound, a truncated Pratt factor list, and a reduced smooth bound.</p>
+
+<h2>6. What to attack</h2>
+<p>Ranked by estimated likelihood of finding something.</p>
+
+<ol class="rank">
+<li><strong>The threshold encoding.</strong> Is <code>tau &gt;= d+1</code> before <code>w</code> and
+<code>tau &gt;= d</code> after <code>w</code>, plus <code>tau(w) = d</code>, exactly equivalent to the
+Gap Winner Rule statement? If it is not, everything above certifies the wrong thing.</li>
+<li><strong><code>smooth_split</code> early exit.</strong> The loop breaks when <code>p*p &gt; m</code>
+with <code>m &gt; 1</code>. The argument for soundness is that all smaller primes were fully divided
+out, so <code>m</code> is then prime and the reported <code>tau_s</code> is complete. Check that
+against the code, including the case where <code>m</code> reaches 1.</li>
+<li><strong>L5 with repeated or nested parts.</strong> The verifier checks pairwise gcd and the
+product. Construct a decomposition that passes both and still overstates <code>tau</code>. This is
+the newest lemma in the stack.</li>
+<li><strong>Fermat direction.</strong> <code>fermat_composite</code> returns true only when some base
+fails. Confirm no path treats a Fermat <em>pass</em> as evidence of primality. A Carmichael number
+should still be handled correctly, since passing simply yields the L4 bound of 2.</li>
+<li><strong>Pratt recursion.</strong> Depth limit, the leaf cutoff at <code>2^20</code>, and whether
+a malicious certificate can make the leaf test accept a composite.</li>
+<li><strong>Claim-level substitution.</strong> <code>p</code>, <code>q</code>, <code>w</code>,
+<code>d</code> are the statement, not evidence. The tamper suite covers four such cases; find a fifth.</li>
+</ol>
+
+<h2>7. Two errors made during the build</h2>
+<div class="card warn">
+<p>The first draft emitted a Pratt certificate for every cofactor that looked prime, producing 164
+primality trees and a 34,666 byte certificate, larger than the baseline. Both errors were the same
+mistake in different places: <strong>proving a lower bound never requires knowing a part is
+prime.</strong> L4 gives 2 for free, and L5 needs coprimality rather than primality. Fixing both
+took the certificate to 13 Pratt trees and 4,595 bytes. If that confusion is still present anywhere,
+that is a real finding.</p>
+</div>
+
+<h2>8. The open question this raises</h2>
+<p>The cheap and expensive tiers are separated by one wall: certifying <code>tau &gt;= 5</code>
+requires ruling out <code>n = pq</code> and <code>n = p^3</code>, and ruling out semiprimality
+appears to need the factorization.</p>
+
+<div class="card">
+<p>Is there a witness for "n is not a semiprime" that is short to write <strong>and cheap to
+find</strong>, without factoring <code>n</code>?</p>
+</div>
+
+<p>Exhibiting the factorization is already an NP witness, so the question is whether the prover can
+obtain one cheaply. If no, L2 is provably the boundary and this design is optimal in its tier
+structure. If yes, most of Layer 3 collapses.</p>
+
+<h2>9. Status and limits</h2>
+<p>This is a prototype, not a result. It is a measured artifact on the gaps listed in Section 5,
+nothing is proved about the format in general, and no canonical status in the repository is
+affected.
+<a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md">PROOF.md</a>
+controls theorem status and is untouched by this work. The Prime-Square Proximity and universal
+bounded compression conjectures remain open and nothing here bears on them.</p>
+
+<p>Not done: no formal proof of completeness or soundness, no Lean, no adversarial review beyond the
+11 cases in <code>attack.py</code>, no testing at the <code>10^18</code> evidence surface the
+repository requires for program-level language, and no human review.</p>
+
+<p class="meta">Generated 2026-12-26. Measured results in Section 5 are reproducible with the three
+commands in Section 4.</p>
+
+</main>
+</body>
+</html>

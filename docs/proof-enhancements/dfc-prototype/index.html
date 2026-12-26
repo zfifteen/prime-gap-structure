@@ -61,14 +61,15 @@ outside reviewer, so you can confirm each was actually fixed.</p>
 
 <div class="card good">
 <h3>Revision 2, after an audit by Gemini</h3>
-<p>Gemini audited revision 1 on 2026-12-26 and found a genuine soundness bug: the exponent field in
+<p>Gemini audited revisions 1 and 2 on 2026-12-26. It found a genuine soundness bug: the exponent field in
 <code>pratt_verify</code> and <code>exhibited_tau_exact</code> was unvalidated, so a negative
 exponent made <code>r ** e</code> a float, carried the running product out of exact integer
 arithmetic, and let a forged factor list compare equal to the target whenever that target was
 exactly representable. Confirmed, fixed, and now covered by the tamper suite. Gemini also
 reported two denial of service vectors through an unvalidated smooth bound. Details in Section 7.
 Its audit of the other five attack vectors in Section 6 found them sound, and those verdicts are
-recorded inline there.</p>
+recorded inline there. A second pass then found a parser differential at JSON ingestion, fixed in
+revision 3, and corrected the framing of the open question in Section 8.</p>
 </div>
 
 <h2>1. What is being prototyped</h2>
@@ -205,10 +206,10 @@ bytes. That gap is the repository's own fixture from
 <a href="https://github.com/zfifteen/prime-gap-structure/blob/bb4b76db2ada94e9789d57427b3879456b42d980/PROOF.md#L465-L470">PROOF.md L465-L470</a>.</p>
 </div>
 
-<p>Tamper suite: <strong>18 of 18</strong> corrupted certificates rejected, including a
+<p>Tamper suite: <strong>21 of 21</strong> corrupted certificates rejected, including a
 non-coprime decomposition crafted to inflate the L5 bound, a truncated Pratt factor list, negative
 and zero exponents in both certificate positions, a Pratt list forged to match only in floating
-point, and both smooth bound denial of service vectors.</p>
+point, both smooth bound denial of service vectors, and three parser differential cases.</p>
 
 <h2>6. What to attack</h2>
 <p>Ranked by estimated likelihood of finding something. Gemini's audit verdicts from 2026-12-26 are
@@ -282,6 +283,17 @@ format canonical. Three tamper cases cover the vector, including a Pratt list fo
 in floating point.</p>
 </div>
 
+<h3>Found by Gemini in revision 2: a parser differential</h3>
+<div class="card warn">
+<p>Certificate fields were parsed with a blind <code>int(...)</code>. A JSON float is silently
+truncated and a JSON boolean is silently read as 0 or 1, because <code>bool</code> subclasses
+<code>int</code> in Python. Confirmed: <code>{"d": 4.9}</code> parsed as 4 and <code>{"d":
+true}</code> as 1. No mathematically false statement was accepted for the truncated value, but the
+verifier and any downstream reader of the same JSON would disagree about what was claimed.</p>
+<p><strong>Fix:</strong> a <code>strict_int</code> helper accepts only a true integer or a base ten
+digit string and rejects bool and float outright. Three tamper cases cover it.</p>
+</div>
+
 <h3>Also found by Gemini: two denial of service vectors</h3>
 <div class="card warn">
 <p><code>smooth_bound</code> went straight to <code>sieve</code> unvalidated, so a negative value
@@ -290,9 +302,18 @@ crashed <code>isqrt</code> and a large one exhausted memory. The verifier now re
 </div>
 
 <h2>8. The open question this raises</h2>
-<p>The cheap and expensive tiers are separated by one wall: certifying <code>tau &gt;= 5</code>
-requires ruling out <code>n = pq</code> and <code>n = p^3</code>, and ruling out semiprimality
-appears to need the factorization.</p>
+
+<div class="card warn">
+<p><strong>Correction, revision 3.</strong> Revision 2 put the wall at "ruling out
+<code>n = pq</code> and <code>n = p^3</code>". The prime power half of that was wrong, as Gemini
+pointed out. Detecting <code>n = p^k</code> is polynomial time and factoring free: test integer
+<code>k</code>-th roots for <code>2 &lt;= k &lt;= log2(n)</code>. The wall is <strong>purely
+semiprimality</strong>.</p>
+</div>
+
+<p>So the precise boundary is this. For a rough composite <code>n</code> that is not a prime power,
+certifying <code>tau(n) &gt;= 5</code> amounts to certifying <code>Omega(n) &gt;= 3</code>, that is,
+distinguishing <code>n = pqr</code> from <code>n = pq</code>.</p>
 
 <div class="card">
 <p>Is there a witness for "n is not a semiprime" that is short to write <strong>and cheap to
@@ -300,8 +321,22 @@ find</strong>, without factoring <code>n</code>?</p>
 </div>
 
 <p>Exhibiting the factorization is already an NP witness, so the question is whether the prover can
-obtain one cheaply. If no, L2 is provably the boundary and this design is optimal in its tier
-structure. If yes, most of Layer 3 collapses.</p>
+obtain one cheaply.</p>
+
+<h3>A conditional answer, from Gemini</h3>
+<p>Almost certainly no. A complete certificate system whose prover runs in polynomial time would
+decide <code>Omega(n) &gt;= 3</code> in polynomial time, which distinguishes two prime moduli from
+three prime moduli and gives a partial distinguisher for the Liouville function
+<code>lambda(n) = (-1)^Omega(n)</code> on rough integers. Under the assumption that multi prime RSA
+moduli are indistinguishable by prime count, <strong>L2 is the factoring free ceiling and this
+design's tier structure is optimal</strong>: any certificate system for divisor count lower bounds
+meets the same wall on rough rows requiring <code>tau &gt;= 5</code>.</p>
+
+<p>Two caveats worth stating before anyone cites this. The argument needs completeness, since a
+witness that happens to be cheap for some <code>n</code> yields no decision procedure. And the
+indistinguishability assumption should be stated precisely with a citation rather than waved at as
+standard; it is plausible and sits in the RSA family, but it is not one of the canonical named
+assumptions. Treat the result as a conditional pointer, not a theorem.</p>
 
 <h2>9. Status and limits</h2>
 <p>This is a prototype, not a result. It is a measured artifact on the gaps listed in Section 5,
@@ -312,11 +347,11 @@ controls theorem status and is untouched by this work. The Prime-Square Proximit
 bounded compression conjectures remain open and nothing here bears on them.</p>
 
 <p>Not done: no formal proof of completeness or soundness, no Lean, no adversarial review beyond
-one outside audit and the 18 cases in <code>attack.py</code>, no testing at the <code>10^18</code>
+two outside audit passes and the 21 cases in <code>attack.py</code>, no testing at the <code>10^18</code>
 evidence surface the repository requires for program-level language, and no human review.</p>
 
-<p class="meta">Revision 2, 2026-12-26, incorporating an audit by Gemini whose soundness finding is
-recorded in Section 7. Measured results in Section 5 are reproducible with the three commands in
+<p class="meta">Revision 3, 2026-12-26, incorporating two audit passes by Gemini whose findings are
+recorded in Section 7 and Section 8. Measured results in Section 5 are reproducible with the three commands in
 Section 4.</p>
 
 </main>

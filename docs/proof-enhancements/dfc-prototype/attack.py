@@ -137,6 +137,19 @@ def main():
         c["smooth_bound"] = 10 ** 10
     case("smooth bound set to 1e10 for memory exhaustion", huge_smooth_bound)
 
+    def float_claim_d(c):
+        c["claim"]["d"] = 4.9
+    case("claim d supplied as the float 4.9", float_claim_d)
+
+    def bool_claim_d(c):
+        c["claim"]["d"] = True
+    case("claim d supplied as the boolean true", bool_claim_d)
+
+    def float_exponent_field(c):
+        f = c["rows"][str(w - p)]["factorization"]
+        c["rows"][str(w - p)]["factorization"] = [[f[0][0], 1.0], [f[1][0], 1]]
+    case("an exponent supplied as the float 1.0", float_exponent_field)
+
     def float_forged_pratt(c):
         # the mechanism Gemini described: a product that only equals n - 1
         # once it has left integer arithmetic

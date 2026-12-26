@@ -17,10 +17,10 @@ python3 attack.py certificate.json
 | [`index.html`](index.html) | review document, lemmas, measured results, attack list | none |
 | [`verify.py`](verify.py) | verifier; trusts nothing in the certificate | standard library only |
 | [`prove.py`](prove.py) | prover | SymPy |
-| [`attack.py`](attack.py) | tamper suite, 18 corrupted certificates | standard library only |
+| [`attack.py`](attack.py) | tamper suite, 21 corrupted certificates | standard library only |
 | [`certificate.json`](certificate.json) | certificate for the offset-134 counterexample | data |
 | [`novelty-assessment.md`](novelty-assessment.md) | separate document: an outside novelty audit of this repository | prose |
 
-Revision 2 incorporates an audit by Gemini, which found a soundness bug in the exponent handling of `pratt_verify` and `exhibited_tau_exact` and two denial of service vectors through an unvalidated smooth bound. All are fixed and covered by the tamper suite; see section 7 of `index.html`.
+Revision 3 incorporates two audit passes by Gemini. The first found a soundness bug in the exponent handling of `pratt_verify` and `exhibited_tau_exact`, plus two denial of service vectors through an unvalidated smooth bound. The second found a parser differential at JSON ingestion and corrected the framing of the open question. All are fixed and covered by the tamper suite; see sections 7 and 8 of `index.html`.
 
 Status: research prototype. Measured on the gaps listed in `index.html`. No canonical status is affected and [PROOF.md](../../../PROOF.md) is untouched.

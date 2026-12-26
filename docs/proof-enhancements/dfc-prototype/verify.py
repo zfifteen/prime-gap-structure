@@ -54,6 +54,29 @@ def require(cond, msg):
         raise Reject(msg)
 
 
+def strict_int(x, what):
+    """Parse an integer from the certificate without silent coercion.
+
+    A plain int(x) accepts a JSON float and truncates it, and accepts a JSON
+    boolean as 0 or 1, because bool is a subclass of int in Python. Either
+    creates a parser differential: this verifier would check one value while
+    a downstream reader of the same JSON sees another. Only a true integer
+    or a base ten digit string is accepted here. Reported by Gemini,
+    2026-12-26.
+    """
+    if isinstance(x, bool):
+        raise Reject("%s is a boolean, not an integer" % what)
+    if type(x) is int:
+        return x
+    if isinstance(x, str):
+        body = x[1:] if x[:1] == "-" else x
+        if body.isdigit() and body == body.lstrip("0") or body == "0":
+            return int(x)
+        raise Reject("%s is not a base ten integer string: %r" % (what, x))
+    raise Reject("%s has type %s, which is not an integer"
+                 % (what, type(x).__name__))
+
+
 # ------------------------------------------------------------ primality
 
 def pratt_verify(n, certs, depth=0):
@@ -79,8 +102,10 @@ def pratt_verify(n, certs, depth=0):
 
     entry = certs.get(str(n))
     require(entry is not None, "no primality certificate for %d" % n)
-    a = int(entry["base"])
-    factors = [(int(r), int(e)) for r, e in entry["factors"]]
+    a = strict_int(entry["base"], "pratt base for %d" % n)
+    factors = [(strict_int(r, "pratt factor of %d - 1" % n),
+                strict_int(e, "pratt exponent of %d - 1" % n))
+               for r, e in entry["factors"]]
 
     # Exponents must be positive integers. A negative exponent makes r ** e a
     # float, which silently turns the product below into floating point and
@@ -182,7 +207,9 @@ def coprime_tau_lower(n, entry):
     divisors of n. No b_i has to be prime, so this needs no primality
     certificate, only gcd checks the verifier runs itself.
     """
-    parts = [(int(b), int(e)) for b, e in entry["factorization"]]
+    parts = [(strict_int(b, "decomposition part of %d" % n),
+              strict_int(e, "decomposition exponent of %d" % n))
+             for b, e in entry["factorization"]]
     prod = 1
     bound = 1
     for idx, (b, e) in enumerate(parts):
@@ -206,7 +233,9 @@ def exhibited_tau_exact(n, entry, certs):
     Used only where the claim is an equality, which in this format is the
     winner alone.
     """
-    factors = [(int(b), int(e)) for b, e in entry["factorization"]]
+    factors = [(strict_int(b, "exhibited factor of %d" % n),
+                strict_int(e, "exhibited exponent of %d" % n))
+               for b, e in entry["factorization"]]
     prod = 1
     tau = 1
     seen = set()
@@ -233,13 +262,13 @@ def exhibited_tau_exact(n, entry, certs):
 
 def verify(cert):
     claim = cert["claim"]
-    p = int(claim["p"])
-    q = int(claim["q"])
-    w = int(claim["w"])
-    d = int(claim["d"])
+    p = strict_int(claim["p"], "claim p")
+    q = strict_int(claim["q"], "claim q")
+    w = strict_int(claim["w"], "claim w")
+    d = strict_int(claim["d"], "claim d")
     certs = cert["primality"]
     rows = cert.get("rows", {})
-    bound = int(cert["smooth_bound"])
+    bound = strict_int(cert["smooth_bound"], "smooth bound")
 
     # An unvalidated bound is a denial of service: a negative value crashes
     # isqrt and a huge one exhausts memory in sieve. Reported by Gemini.

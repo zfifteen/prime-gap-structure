@@ -163,7 +163,17 @@ Today's cross model exchange corrected the comparison recorded on December 25.
   over the family is what Lemma A is. The open question is the exponent, not
   whether the statement is known, and Section 3 is the first measurement of it.
 
-## 5. Open audit item against our own December 24 note
+## 5. December 24 comparison, resolved on December 26
+
+**Later correction.** The [row moment addendum](square-row-moments-2026-12-26.md)
+reproduced the original code and its output hash. The December 24 comparison
+selects the 21 rows with no prime divisor at most 94 from each full window.
+Both selected products have 589 bits, 35 exponent ones and 19 components
+larger than the root. Both scopes tested below missed that selection. The
+collision stands for the stated summary. We retain the earlier attempt below
+to make the discrepancy traceable.
+
+### Original audit question
 
 The roots `16453` and `16631` reproduce on their headline half: dynamic cutoff
 189 for both, preceding primes at offsets 50 and 30. Confirmed.
@@ -254,8 +264,9 @@ four-divisor offset of 134 stands.
 
 ## 7. Next direction
 
-Pin the December 24 invariant definitions and settle Section 5 before extending
-any argument that leans on the collision.
+Section 5 is now settled for the December 24 selection. The next question is
+whether a bound on the positional sums can be obtained without supplying
+the component data for each row.
 
 On the band, the measurement makes one target concrete: sharpen the exponent
 from the sampled interval `[2.5, 3.0]` toward a stated value with error bars,

@@ -126,3 +126,25 @@ The K128 certificate was replayed and also re-checked with an independent primal
 Next time, pin the December 24 invariant definitions, then sharpen the band exponent toward a stated value with error bars using more roots per decade and decades past ten billion, and check whether popular offsets concentrate the low tail.
 
 [Read today's detailed research note](../../../docs/proof-enhancements/psp-closure/adversarial-audit-2026-12-26.md) and [run the exact measurement](../../../docs/proof-enhancements/psp-closure/scripts/pgs_adversarial_audit_2026_12_26.py).
+
+### December 26 follow-up on the disputed square blocks
+
+We replayed the December 24 script and got the original output hash. The
+comparison takes 21 rows from each block of 94. Each selected row has no
+prime divisor at most 94. The two scopes we tried earlier today missed
+that selection. The collision stands. One block puts two units of load on
+row 19, so it can hold an extra prime despite identical totals.
+
+The 738-offset record gave us a way to test what position adds. The first
+three signed sums allow 3,195 whole-number allocations on the supplied
+mask. The fourth eliminates all of them. Fractional allocations survive
+through the fifth reading. With additional information about how the load
+is distributed, nine numbers recover all three known prime positions.
+
+We also recovered the full list of 395 divisor counts from 137 exact sums.
+Those sums took more than 18 times the original payload bits. The remaining
+problem is to obtain useful bounds on a few sums without first reading
+the rows. Both placement conjectures remain open.
+
+[Read the proof and limits](../../../docs/proof-enhancements/psp-closure/square-row-moments-2026-12-26.md)
+and [run the fixed comparisons](../../../docs/proof-enhancements/psp-closure/scripts/pgs_square_row_moments.py).

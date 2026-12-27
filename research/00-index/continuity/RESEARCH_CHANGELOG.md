@@ -148,3 +148,23 @@ the rows. Both placement conjectures remain open.
 
 [Read the proof and limits](../../../docs/proof-enhancements/psp-closure/square-row-moments-2026-12-26.md)
 and [run the fixed comparisons](../../../docs/proof-enhancements/psp-closure/scripts/pgs_square_row_moments.py).
+
+## December 27, 2026
+
+We returned to the 65 rows below 424171123² from [yesterday's experiment](https://github.com/zfifteen/prime-gap-structure/commit/8959e6c5ca0e017009f95b19ee445c15ceda97e8).
+The rows whose indices are multiples of three have a signed total of 2.
+If every row were composite, the multiples of six could contribute at
+most 2 and at least 0. Their total has remainder 3 modulo 4. That forces
+a prime in the larger group.
+
+The low bit alone left 68 possible allocations after our other checks.
+The next bit ruled them all out. With more information, period 12 also
+recovered all three known offsets. It undercounted in three other windows,
+including both near 10^18.
+
+We still read the weights to get the totals. Next we need to bound the
+larger sum and obtain the smaller sum's residue independently. Both
+placement questions stay open.
+
+[Read the argument and controls](../../../docs/proof-enhancements/psp-closure/periodic-rows-2026-12-27.md)
+and [run the replay](../../../docs/proof-enhancements/psp-closure/scripts/pgs_periodic_rows.py).
